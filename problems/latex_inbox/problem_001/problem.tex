@@ -1,0 +1,20 @@
+\[
+Y_i = f(X_i) + \varepsilon_i,\qquad i=1,\ldots,n,
+\]
+where \(\varepsilon_i \stackrel{iid}{\sim} N(0,\sigma^2)\), the design is
+regular on \([0,1]^d\), and \(f\in \Sigma(\beta,L)\), a Holder ball of
+smoothness \(\beta>0\).
+
+Find the minimax rate for estimating \(f\) under integrated squared
+\(L_2\)-loss:
+\[
+\mathcal R_n^\ast
+=
+\inf_{\hat f}
+\sup_{f\in \Sigma(\beta,L)}
+\mathbb E_f \|\hat f-f\|_2^2.
+\]
+
+Please report the upper-bound method, lower-bound method, and whether the rate
+is exact up to constants or only up to logarithmic factors.
+

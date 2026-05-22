@@ -1,0 +1,140 @@
+# stat-toolkits-minimax
+
+A documentation-first toolkit for finding, checking, and deriving minimax rates
+in statistical theory.
+
+This repository is part of the `stat-toolkits-*` series. The Python import
+package remains `minimax_toolkit`, and the validation CLI remains
+`minimax-validate`.
+
+The toolkit is designed for auditable mathematical work, not black-box formula
+lookup. By default it uses maximal proof mode: every rate should be supported
+by an upper-bound ledger, a lower-bound ledger, applicability checks, and an
+exactness label.
+
+Core workflow:
+
+```text
+normalize problem -> triage -> candidate rate ->
+upper/lower proof ledgers -> theorem comparison ->
+final rate, exactness, caveats
+```
+
+## Quick Start
+
+For an inbox problem:
+
+```text
+Please read problems/latex_inbox/problem_001/problem.tex and use the minimax
+toolkit to find the minimax rate. If notes.md is missing, create it first.
+```
+
+For a problem written in chat:
+
+```text
+Please use the minimax toolkit in this folder.
+
+Observation model:
+...
+Parameter space:
+...
+Target:
+...
+Loss:
+...
+Asymptotic regime:
+...
+
+Find the minimax rate. Use maximal proof mode: give upper-bound and
+lower-bound ledgers, theorem comparison, exactness, and caveats.
+```
+
+## Main Files
+
+Human entry points:
+
+- `MANUAL.md`: usage manual.
+- `TRIAL_GUIDE.md`: first tests and expected behavior.
+- `theory/minimax_rate_intro.md`: conceptual introduction.
+
+Agent entry points:
+
+- `AGENTS.md`: operating instructions and reading order.
+- `agent/minimax_maximal_proof_protocol.md`: default full-proof workflow.
+- `agent/minimax_lower_bound_playbook.md`: lower-bound method decision tree.
+- `agent/minimax_answer_rubric.md`: acceptance rubric and proof score.
+
+Knowledge and examples:
+
+- `examples/minimax_rate_registry.yaml`: standard rates with upper/lower proof
+  blueprints.
+- `examples/minimax_benchmark_tasks.md`: graded benchmark tasks.
+- `examples/minimax_examples.md`: broad rate examples.
+- `theory/minimax_rate_heuristics.md`: candidate-rate heuristics.
+- `theory/minimax_rate_proof_guide.md`: proof guide.
+- `theory/minimax_worked_derivations.md`: compact worked derivations.
+- `theory/minimax_references.md`: citation anchors.
+
+Source-specific public artifacts:
+
+- `theory/wasserman_minimax_cards.md`
+- `theory/random_vs_fixed_design_cards.md`
+- `theory/tsybakov_lower_bound_cards.md`
+- `examples/wasserman_lecture_index.md`
+- `examples/wasserman_lecture_case_studies.md`
+- `examples/ryantibs_lecture_index.md`
+- `examples/audits/`: optional full reproduction audits.
+
+## Problem Inbox
+
+Use `problems/latex_inbox/` for LaTeX or free-form minimax problems.
+
+- `problem_001` through `problem_003` are worked examples with completed
+  `notes.md` files.
+- `problem_004` is a blank template folder for a new user problem.
+
+Generated notes should follow `agent/minimax_latex_problem_protocol.md` and
+include upper-bound and lower-bound ledgers.
+
+## Registry Validation
+
+Run:
+
+```bash
+python3 scripts/validate_rate_registry.py --strict
+python3 -m minimax_toolkit.registry_validation --strict
+python3 -m unittest discover -s tests
+```
+
+If installed as a package:
+
+```bash
+minimax-validate --strict
+```
+
+GitHub Actions runs the same checks on pushes and pull requests.
+
+## Contributing
+
+See `CONTRIBUTING.md`.
+
+When adding registry entries, include:
+
+- exact model, class, target, loss, and regime;
+- upper and lower proof blueprints;
+- applicability checks and warnings;
+- references or theorem anchors;
+- an exactness status.
+
+## Private References
+
+`references/` is a private local workspace. Only `references/README.md` should
+be tracked. Local PDFs, notes, converted files, and historical projects stay
+ignored by git.
+
+Public files should cite sources bibliographically and should not depend on
+private paths, generated parsing outputs, or local processing tools.
+
+## License
+
+MIT License. See `LICENSE`.

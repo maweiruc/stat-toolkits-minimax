@@ -1,0 +1,195 @@
+# Minimax rate toolkit manual
+
+This toolkit helps a researcher or coding agent find, check, or derive minimax
+rates in statistical theory.
+
+The core workflow is:
+
+```text
+normalize problem -> triage task -> guess candidate rate ->
+build upper/lower proof ledgers -> match theorem or derive bounds ->
+verify applicability -> report rate, exactness, and gaps
+```
+
+It is intentionally documentation-first. The most important output is a clean,
+auditable mathematical record, not a black-box formula.
+
+## Quick start
+
+The shortest inbox prompt is:
+
+```text
+Please read problems/latex_inbox/problem_001/problem.tex and use the minimax
+toolkit to find the minimax rate. If notes.md is missing, create it first.
+```
+
+Chinese version:
+
+```text
+请读取 problems/latex_inbox/problem_001/problem.tex，
+使用 minimax toolkit 求 minimax rate。
+如果 notes.md 不存在，请先自动生成。
+```
+
+That is enough. The detailed reading order, notes format, triage rules, danger
+zones, and final answer format are encoded in `AGENTS.md` and `agent/`.
+
+For a standard task, ask:
+
+```text
+Please use the minimax toolkit in this folder.
+
+Observation model:
+...
+
+Parameter space:
+...
+
+Target:
+...
+
+Loss:
+...
+
+Asymptotic regime:
+...
+
+Find the minimax rate. Use maximal proof mode: build upper-bound and
+lower-bound ledgers, cite the closest theorem, and state whether the result is
+exact or up to log factors.
+```
+
+For a research problem, add:
+
+```text
+This may not match a standard theorem. Use research mode.
+Give a candidate rate, an upper-bound strategy, a lower-bound strategy, and
+clearly mark unresolved assumptions or gaps.
+```
+
+For a LaTeX problem in the inbox, use:
+
+```text
+Please read problems/latex_inbox/problem_001/problem.tex and use the minimax
+toolkit. If notes.md does not exist, generate it first. Then solve or triage the
+minimax-rate problem.
+```
+
+If you want the answer in Chinese, add:
+
+```text
+请用中文回答。
+```
+
+## What the agent should read
+
+For ordinary use:
+
+1. `AGENTS.md`
+2. `agent/minimax_agent_task_spec.md`
+3. `agent/minimax_rate_triage.md`
+4. `agent/minimax_maximal_proof_protocol.md`
+5. `agent/minimax_lower_bound_playbook.md`
+6. `agent/minimax_literature_search_protocol.md`
+7. `agent/minimax_rate_extraction_rules.md`
+8. `agent/minimax_danger_zone.md`
+9. `theory/minimax_rate_heuristics.md`
+10. `examples/minimax_rate_registry.yaml`
+11. `examples/minimax_examples.md`
+12. `theory/minimax_rate_proof_guide.md`
+13. `theory/minimax_worked_derivations.md`
+14. `theory/wasserman_minimax_cards.md`
+15. `theory/random_vs_fixed_design_cards.md`
+16. `agent/minimax_answer_rubric.md`
+
+For proof-heavy lower-bound tasks, also read:
+
+1. `agent/minimax_lower_bound_playbook.md`
+2. `theory/tsybakov_lower_bound_cards.md`
+3. `theory/wasserman_minimax_cards.md`
+4. `theory/random_vs_fixed_design_cards.md`
+5. `theory/minimax_references.md`
+
+For registry maintenance, read:
+
+1. `examples/minimax_rate_registry_schema.md`
+2. `scripts/validate_rate_registry.py`
+3. `tests/test_registry.py`
+
+For using a new source or citation to improve the public toolkit, read:
+
+1. `agent/minimax_reference_ingestion_protocol.md`
+
+## Modes
+
+### Maximal proof mode
+
+This is the default. Use it unless the user explicitly asks for a quick lookup.
+The agent must try to fill both an upper-bound ledger and a lower-bound ledger.
+If a complete proof is not possible, it should report the strongest justified
+status and the remaining gaps.
+
+### Fast mode
+
+Use when the problem exactly matches a known standard rate. The agent may use
+the registry after checking the full problem specification.
+
+Good fits:
+
+- normal mean estimation
+- Holder regression or density estimation
+- Sobolev white-noise model
+- sparse linear regression under squared prediction or parameter loss
+- sparse normal means
+- low-rank matrix denoising
+
+### Comparison mode
+
+Use when several rates are plausible. Common ambiguities include:
+
+- error rate vs squared risk rate
+- pointwise vs global loss
+- estimation vs testing
+- fixed dimension vs growing dimension
+- operator norm vs Frobenius norm
+- exact sparsity vs weak sparsity
+- known support vs unknown support
+
+### Hard mode
+
+Use when a familiar-looking theorem may not apply. Hard mode should include an
+assumption ledger and a method ledger for upper and lower bounds.
+
+### Research mode
+
+Use when no exact theorem is found. The result should be a derivation record,
+not an overconfident final formula.
+
+## A good final answer
+
+A good answer contains:
+
+1. Problem specification.
+2. Task type and triage route.
+3. Candidate rate and heuristic.
+4. Known theorem or closest result.
+5. Upper bound, with estimator or proof strategy.
+6. Lower bound, with Le Cam/Fano/Assouad/van Trees/etc.
+7. Applicability checks.
+8. Final rate statement.
+9. Exactness status.
+10. Proof completeness score.
+11. References and caveats.
+
+## Red flags
+
+Do not accept an answer if it:
+
+- gives a rate without stating the loss;
+- confuses L2 error with squared L2 risk;
+- claims minimax optimality with only an upper bound;
+- copies a theorem under the wrong design or parameter class;
+- ignores growing dimensions;
+- treats a testing separation radius as an estimation risk;
+- hides logarithmic gaps;
+- ignores regularity, margin, overlap, eigenvalue, or signal conditions.

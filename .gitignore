@@ -1,0 +1,26 @@
+# Local app/tool settings.
+.claude/
+.DS_Store
+
+# Local environment and secrets.
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.crt
+*.log
+
+# Python build/test artifacts.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Optional local source/reference archives.
+references/*
+!references/README.md
