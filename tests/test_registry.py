@@ -33,6 +33,14 @@ class RegistryTests(unittest.TestCase):
                 with self.subTest(key=key):
                     self.assertIn("separation_rate", entry)
                     self.assertNotIn("risk_rate", entry)
+                    self.assertNotIn("error_rate", entry)
+
+    def test_mixed_entries_have_risk_and_error_rates(self):
+        for key, entry in self.registry.items():
+            if entry.get("risk_scale") == "mixed":
+                with self.subTest(key=key):
+                    self.assertIn("risk_rate", entry)
+                    self.assertIn("error_rate", entry)
 
     def test_warning_and_applicability_checks_are_nonempty(self):
         for key, entry in self.registry.items():
@@ -54,6 +62,12 @@ class RegistryTests(unittest.TestCase):
             with self.subTest(key=key):
                 refs = " ".join(entry.get("references", [])).lower()
                 self.assertFalse(any(token in refs for token in banned))
+
+    def test_quadratic_functional_entry_is_registered(self):
+        entry = self.registry["quadratic_functional_holder_regression"]
+        self.assertIn("functional", entry["tags"])
+        self.assertIn("n^{-1}", entry["risk_rate"])
+        self.assertIn("n^{-8 beta", entry["risk_rate"])
 
 
 if __name__ == "__main__":

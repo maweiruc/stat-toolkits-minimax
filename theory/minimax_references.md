@@ -145,6 +145,22 @@ Typical anchors:
 - Pinsker constant;
 - exact minimax asymptotics.
 
+### Quadratic and nonlinear functionals
+
+Use for scalar nonlinear functional estimation where the minimax rate may have
+an elbow and may be faster than full-function estimation.
+
+Typical anchors:
+
+- Bickel and Ritov for quadratic functional estimation ideas;
+- Laurent for projection/model-selection estimators for quadratic functionals;
+- Cai and Low for minimax estimation of linear and nonlinear functionals;
+- fuzzy hypotheses or modulus lower bounds for elbow phenomena.
+
+Toolkit anchor:
+
+- `examples/minimax_rate_registry.yaml: quadratic_functional_holder_regression`
+
 ### Robins, Tchetgen Tchetgen, Li, and van der Vaart
 
 Use for nonlinear semiparametric functional minimax rates and lower bounds

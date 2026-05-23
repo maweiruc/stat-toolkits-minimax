@@ -174,6 +174,49 @@ holder_regression_sup_norm:
   warnings:
     - "The log n factor is essential for sup-norm loss."
 
+quadratic_functional_holder_regression:
+  model: "Y_i = f(X_i) + epsilon_i with regular design and Gaussian noise"
+  parameter_class: "Holder ball Sigma(beta, L) on [0,1]^d"
+  target: "quadratic functional psi(f)=int f(x)^2 dx"
+  loss: "squared error for the scalar functional"
+  risk_rate: "n^{-1} vee n^{-8 beta / (4 beta + d)}"
+  error_rate: "n^{-1/2} vee n^{-4 beta / (4 beta + d)}"
+  upper_bound: "projection or basis quadratic estimator with bias correction, sample splitting, or U-statistic construction"
+  lower_bound: "parametric submodel plus fuzzy hypotheses or quadratic-functional modulus lower bound"
+  upper_blueprint:
+    - "Project onto K basis terms and estimate the finite-dimensional quadratic part with a bias-corrected quadratic estimator."
+    - "Bound squared truncation bias by K^{-4 beta/d}."
+    - "Control the parametric linear variance term n^{-1} and quadratic noise term K/n^2."
+    - "Choose K asymp n^{2d/(4 beta+d)} and combine with the n^{-1} term."
+  lower_blueprint:
+    - "Construct a local parametric submodel around a nonzero function to force squared-risk separation n^{-1}."
+    - "Construct fuzzy high-frequency alternatives inside the Holder ball for the nonlinear term."
+    - "Separate the quadratic functional on error scale n^{-4 beta/(4 beta+d)}."
+    - "Control chi-square or Hellinger distance between the induced mixtures and apply a testing lower bound."
+  exactness: "rate up to constants away from boundary/log refinements at beta=d/4"
+  tags:
+    - "nonparametric"
+    - "regression"
+    - "functional"
+    - "holder"
+  risk_scale: "mixed"
+  source_status: "standard"
+  theorem_anchor: "quadratic functional minimax theory; Bickel-Ritov and Laurent-style projection/U-statistic arguments"
+  applicability_checks:
+    - "scalar quadratic functional rather than full-function L2 estimation"
+    - "regular design and Gaussian or equivalent noise"
+    - "Holder smoothness beta and dimension d specified"
+    - "squared-error risk distinguished from error scale"
+    - "boundary beta=d/4 may require checking logarithmic refinements"
+  references:
+    - "Bickel and Ritov, estimating integrated squared density derivatives and quadratic functionals"
+    - "Laurent, adaptive estimation of a quadratic functional by model selection"
+    - "Cai and Low, minimax estimation of linear and nonlinear functionals"
+  warnings:
+    - "Do not copy the full-function integrated L2 rate."
+    - "The rate has an elbow: n^{-1} dominates for beta>d/4, while n^{-8 beta/(4 beta+d)} dominates for beta<d/4."
+    - "Report both error scale and squared-risk scale when comparing sources."
+
 density_estimation_l2:
   model: "X_i iid with density p"
   parameter_class: "Holder or Sobolev smooth density class with smoothness beta on [0,1]^d"
@@ -188,6 +231,7 @@ density_estimation_l2:
     - "Balance integrated squared bias h^{2 beta} and variance 1/(n h^d)."
   lower_blueprint:
     - "Construct density perturbations around a bounded base density."
+    - "Ensure integrated L2 loss separation among the alternatives."
     - "Verify nonnegativity, normalization, and smoothness membership."
     - "Use Fano or Assouad with Hellinger/KL control."
   exactness: "rate up to constants"
@@ -466,6 +510,7 @@ matrix_completion_frobenius_normalized:
     - "Track incoherence/spikiness and loss normalization explicitly."
   lower_blueprint:
     - "Build a low-rank packing satisfying the same incoherence/spikiness constraints."
+    - "Ensure normalized Frobenius loss separation across packed matrices."
     - "Compute KL under the specified entry-sampling model."
     - "State log-factor or normalization gaps instead of forcing one universal rate."
   exactness: "often up to log factors and sampling assumptions"
@@ -531,6 +576,7 @@ multinomial_uniformity_testing_l1:
     - "Show it separates the uniform null from L1 alternatives above d^{1/4}/sqrt(n)."
   lower_blueprint:
     - "Construct a Rademacher mixture of perturbations around the uniform distribution."
+    - "Keep L1 separation at the candidate testing radius."
     - "Bound the likelihood-ratio second moment."
     - "Translate bounded chi-square distance into a testing lower bound."
   exactness: "rate up to constants"

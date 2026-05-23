@@ -2,6 +2,21 @@
 
 All notable changes to the minimax rate toolkit are recorded here.
 
+## Unreleased
+
+Added:
+
+- Quadratic functional Holder-regression registry entry.
+- Project hygiene validator for public-doc privacy, mode terminology, and
+  worked-example consistency.
+- Research-Discovery worked example for first-principles proof generation.
+
+Changed:
+
+- Registry validation now checks risk-scale semantics and lower-bound blueprint
+  proof ingredients.
+- CI now runs project hygiene validation in addition to registry and unit tests.
+
 ## v0.3.0 - Engineering and evaluation pass
 
 Added:

@@ -124,6 +124,13 @@ testing or Bayes inequality.
 - If the entry is not a complete minimax theorem, set `source_status: partial`
   or `source_status: heuristic` in strict-mode entries.
 - If upper and lower bounds differ by log factors, say so in `exactness`.
+- If `risk_scale: mixed`, include both `risk_rate` and `error_rate`.
+- If `risk_scale: separation`, use `separation_rate` and do not add risk or
+  error rates.
+- Lower-bound blueprints should explicitly name the construction, the
+  separation, and the testing/Bayes/distance control.
+- Functional entries should warn about risk scale, error scale, elbow/regime
+  behavior, or nonlinear structure.
 
 ## Minimal valid entry
 

@@ -34,12 +34,13 @@ For any minimax-rate task, read these files first:
 12. `agent/minimax_answer_rubric.md`
 13. `theory/minimax_rate_heuristics.md`
 14. `examples/minimax_examples.md`
-15. `theory/minimax_rate_proof_guide.md`
-16. `theory/minimax_worked_derivations.md`
-17. `theory/tsybakov_lower_bound_cards.md`
-18. `theory/wasserman_minimax_cards.md`
-19. `theory/random_vs_fixed_design_cards.md`
-20. `theory/robins_semiparametric_minimax_cards.md`
+15. `examples/research_discovery_worked_example.md`
+16. `theory/minimax_rate_proof_guide.md`
+17. `theory/minimax_worked_derivations.md`
+18. `theory/tsybakov_lower_bound_cards.md`
+19. `theory/wasserman_minimax_cards.md`
+20. `theory/random_vs_fixed_design_cards.md`
+21. `theory/robins_semiparametric_minimax_cards.md`
 
 Use `examples/minimax_rate_registry.yaml` only after checking that the
 observation model, parameter space, target, loss, and asymptotic regime match.
@@ -77,6 +78,7 @@ For repository validation, run:
 ```text
 python3 scripts/validate_rate_registry.py --strict
 python3 -m minimax_toolkit.registry_validation --strict
+python3 scripts/validate_project_hygiene.py
 python3 -m unittest discover -s tests
 ```
 

@@ -70,6 +70,8 @@ Knowledge and examples:
   blueprints.
 - `examples/minimax_benchmark_tasks.md`: graded benchmark tasks.
 - `examples/minimax_examples.md`: broad rate examples.
+- `examples/research_discovery_worked_example.md`: first-principles proof
+  worksheet for nonstandard problems.
 - `theory/minimax_rate_heuristics.md`: candidate-rate heuristics.
 - `theory/minimax_rate_proof_guide.md`: proof guide.
 - `theory/minimax_worked_derivations.md`: compact worked derivations.
@@ -106,6 +108,7 @@ Run:
 ```bash
 python3 scripts/validate_rate_registry.py --strict
 python3 -m minimax_toolkit.registry_validation --strict
+python3 scripts/validate_project_hygiene.py
 python3 -m unittest discover -s tests
 ```
 

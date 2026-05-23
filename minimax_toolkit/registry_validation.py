@@ -59,9 +59,85 @@ VALID_SOURCE_STATUS = {
 
 KEY_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 
+LOWER_CONSTRUCTION_TERMS = {
+    "construct",
+    "packing",
+    "prior",
+    "submodel",
+    "perturb",
+    "mixture",
+    "points",
+    "hypercube",
+    "path",
+    "embed",
+    "place",
+    "build",
+    "bump",
+    "alternative",
+    "alternatives",
+}
+
+LOWER_SEPARATION_TERMS = {
+    "separation",
+    "separated",
+    "separate",
+    "target",
+    "loss",
+    "hamming",
+    "risk",
+    "error",
+    "differ",
+}
+
+LOWER_DISTANCE_TERMS = {
+    "kl",
+    "chi-square",
+    "hellinger",
+    "affinity",
+    "tv",
+    "total variation",
+    "information",
+    "likelihood",
+    "testing",
+    "bayes",
+    "fano",
+    "assouad",
+    "le cam",
+    "van trees",
+    "second moment",
+    "close",
+    "distance",
+}
+
+PARTIAL_CAVEAT_TERMS = {
+    "partial",
+    "depends",
+    "gap",
+    "assumption",
+    "heuristic",
+    "model-dependent",
+    "not a complete",
+    "check",
+}
+
+FUNCTIONAL_CAVEAT_TERMS = {
+    "risk",
+    "error",
+    "elbow",
+    "root-mse",
+    "squared",
+    "functional",
+    "regime",
+    "nonlinear",
+}
+
 
 def is_nonempty_string(value: object) -> bool:
     return isinstance(value, str) and bool(value.strip())
+
+
+def contains_any(text: str, terms: set[str]) -> bool:
+    return any(term in text for term in terms)
 
 
 def validate_entry(key: str, entry: object, *, strict: bool) -> list[str]:
@@ -109,6 +185,70 @@ def validate_entry(key: str, entry: object, *, strict: bool) -> list[str]:
             errors.append(
                 f"{key}: `source_status` must be one of "
                 + ", ".join(sorted(VALID_SOURCE_STATUS))
+            )
+
+        risk_scale = entry.get("risk_scale")
+        if risk_scale == "mixed":
+            for field in ("risk_rate", "error_rate"):
+                if field not in entry:
+                    errors.append(f"{key}: mixed risk scale requires `{field}`")
+        elif risk_scale == "risk" and "risk_rate" not in entry:
+            errors.append(f"{key}: risk scale requires `risk_rate`")
+        elif risk_scale == "error" and "error_rate" not in entry:
+            errors.append(f"{key}: error scale requires `error_rate`")
+        elif risk_scale == "separation":
+            if "separation_rate" not in entry:
+                errors.append(f"{key}: separation scale requires `separation_rate`")
+            for field in ("risk_rate", "error_rate", "regret_rate"):
+                if field in entry:
+                    errors.append(
+                        f"{key}: separation scale should not include `{field}`"
+                    )
+        elif risk_scale == "regret" and "regret_rate" not in entry:
+            errors.append(f"{key}: regret scale requires `regret_rate`")
+
+        lower_text = " ".join(entry.get("lower_blueprint", [])).lower()
+        if lower_text:
+            if not contains_any(lower_text, LOWER_CONSTRUCTION_TERMS):
+                errors.append(
+                    f"{key}: lower_blueprint should name a construction, prior, "
+                    "packing, submodel, or perturbation"
+                )
+            if not contains_any(lower_text, LOWER_SEPARATION_TERMS):
+                errors.append(
+                    f"{key}: lower_blueprint should mention separation, loss, "
+                    "risk, error, target, or Hamming distance"
+                )
+            if not contains_any(lower_text, LOWER_DISTANCE_TERMS):
+                errors.append(
+                    f"{key}: lower_blueprint should mention a testing, Bayes, "
+                    "or distribution-distance control"
+                )
+
+        caveat_text = " ".join(
+            str(item)
+            for field in ("exactness", "warnings", "applicability_checks")
+            for item in (
+                entry.get(field, [])
+                if isinstance(entry.get(field), list)
+                else [entry.get(field, "")]
+            )
+        ).lower()
+        if source_status in {"partial", "heuristic"} and not contains_any(
+            caveat_text, PARTIAL_CAVEAT_TERMS
+        ):
+            errors.append(
+                f"{key}: partial or heuristic entries must state their caveat "
+                "in exactness, warnings, or applicability checks"
+            )
+
+        tags = set(entry.get("tags", []))
+        if "functional" in tags and not contains_any(
+            caveat_text, FUNCTIONAL_CAVEAT_TERMS
+        ):
+            errors.append(
+                f"{key}: functional entries should warn about risk scale, "
+                "error scale, elbow/regime behavior, or nonlinear structure"
             )
 
     return errors

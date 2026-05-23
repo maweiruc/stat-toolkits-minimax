@@ -7,17 +7,19 @@ Current version: **v0.3.0**.
 This version is a documentation-first toolkit for:
 
 - normalizing minimax-rate problems;
-- triaging known-result, proof, comparison, hard, and research tasks;
+- triaging tasks into Known, Hard, and Research-Discovery Mode;
 - proposing candidate rates from structural heuristics;
 - checking theorem applicability;
 - reporting upper and lower bounds separately;
-- using maximal proof mode by default for minimax-rate tasks;
+- using the Maximal Proof Principle by default for minimax-rate tasks;
 - maintaining upper-bound and lower-bound proof ledgers;
 - maintaining a small machine-readable registry of standard rates;
 - using registry proof blueprints as proof starting points;
 - checking common danger zones before overclaiming minimax optimality;
 - validating registry entries against a lightweight schema;
+- validating project hygiene before public pushes;
 - using worked derivations as proof templates;
+- using Research-Discovery worksheets for first-principles proof attempts;
 - running registry tests through a lightweight Python package;
 - using graded benchmark and LaTeX inbox examples.
 

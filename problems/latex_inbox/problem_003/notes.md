@@ -62,7 +62,8 @@ should not be solved by copying the full-function integrated L2 rate.
 Research-Discovery support:
 
 The proof uses first-principles rate algebra and functional-specific lower
-bound reasoning because there is no dedicated registry entry yet.
+bound reasoning to verify that the dedicated registry entry is being applied
+under the right model, loss, and regime.
 
 Proof standard:
 
@@ -286,15 +287,14 @@ standard quadratic functional minimax theory for smooth nonparametric models
 Registry match:
 
 ```text
-No dedicated registry entry yet. This problem is covered by Hard Mode and
-Research-Discovery style functional-estimation benchmark guidance.
+examples/minimax_rate_registry.yaml: quadratic_functional_holder_regression
 ```
 
 Match quality:
 
 ```text
-standard rate-level match, but formal theorem matching depends on the precise
-Holder/Sobolev/Besov class, design convention, and boundary regime
+standard rate-level match; formal theorem matching still depends on the
+precise Holder/Sobolev/Besov class, design convention, and boundary regime
 ```
 
 Mismatches:

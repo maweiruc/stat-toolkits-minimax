@@ -96,12 +96,13 @@ For ordinary use:
 9. `theory/minimax_rate_heuristics.md`
 10. `examples/minimax_rate_registry.yaml`
 11. `examples/minimax_examples.md`
-12. `theory/minimax_rate_proof_guide.md`
-13. `theory/minimax_worked_derivations.md`
-14. `theory/wasserman_minimax_cards.md`
-15. `theory/random_vs_fixed_design_cards.md`
-16. `theory/robins_semiparametric_minimax_cards.md`
-17. `agent/minimax_answer_rubric.md`
+12. `examples/research_discovery_worked_example.md`
+13. `theory/minimax_rate_proof_guide.md`
+14. `theory/minimax_worked_derivations.md`
+15. `theory/wasserman_minimax_cards.md`
+16. `theory/random_vs_fixed_design_cards.md`
+17. `theory/robins_semiparametric_minimax_cards.md`
+18. `agent/minimax_answer_rubric.md`
 
 For proof-heavy lower-bound tasks, also read:
 
