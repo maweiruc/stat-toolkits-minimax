@@ -27,6 +27,7 @@ For an inbox problem:
 ```text
 Please read problems/latex_inbox/problem_001/problem.tex and use the minimax
 toolkit to find the minimax rate. If notes.md is missing, create it first.
+Write the detailed proof to solution.md.
 ```
 
 For a problem written in chat:
@@ -60,6 +61,8 @@ Human entry points:
 Agent entry points:
 
 - `AGENTS.md`: operating instructions and reading order.
+- `agent/minimax_problem_artifacts.md`: `problem.tex`, `notes.md`, and
+  `solution.md` artifact contract.
 - `agent/minimax_maximal_proof_protocol.md`: default full-proof workflow.
 - `agent/minimax_lower_bound_playbook.md`: lower-bound method decision tree.
 - `agent/minimax_answer_rubric.md`: acceptance rubric and proof score.
@@ -94,12 +97,21 @@ Source-specific public artifacts:
 
 Use `problems/latex_inbox/` for LaTeX or free-form minimax problems.
 
-- `problem_001` through `problem_003` are worked examples with completed
-  `notes.md` files.
+- `problem_001` through `problem_003` are worked examples with compact
+  `notes.md` proof checkpoints and detailed `solution.md` files.
+- `problem_003` is the Research-Discovery worked example and includes tracked
+  `solution.tex` and `solution.pdf` exports.
 - `problem_004` is a blank template folder for a new user problem.
 
-Generated notes should follow `agent/minimax_latex_problem_protocol.md` and
-include upper-bound and lower-bound ledgers.
+Generated artifacts should follow `agent/minimax_problem_artifacts.md` and
+`agent/minimax_latex_problem_protocol.md`: keep `notes.md` as a compact proof
+state and put the detailed final proof in `solution.md`.
+
+Optional exports:
+
+- `solution.tex`: generated only on request for LaTeX/paper-style output.
+- `solution.pdf`: generated only on request and ignored by default as a
+  compiled artifact, except explicitly tracked worked-example exports.
 
 ## Registry Validation
 

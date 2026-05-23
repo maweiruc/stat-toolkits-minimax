@@ -46,73 +46,82 @@ Common missing items:
 If the missing item changes the rate, state alternatives instead of pretending
 it is known.
 
-## 3. Generate notes.md for inbox tasks
+## 3. Generate problem artifacts for inbox tasks
 
-For `problems/latex_inbox/problem_*/problem.tex`, if `notes.md` does not exist,
-generate a digest with:
+For `problems/latex_inbox/problem_*/problem.tex`, follow
+`agent/minimax_problem_artifacts.md`.
+
+Read artifacts in this order:
+
+```text
+problem.tex
+notes.md, if present
+solution.md, if present
+solution.tex, if present and relevant
+```
+
+If `notes.md` does not exist, generate a proof-state checkpoint with:
 
 ```text
 # Problem notes
 
+## Status
+
+Problem ID:
+Solution file: solution.md
+Optional TeX file:
+Optional PDF file:
+Mode:
+Proof standard: Maximal Proof Principle
+Current status:
+Proof completeness score:
+
 ## Normalized problem
+
+Observation model:
+Parameter space:
+Target:
+Loss:
+Asymptotic regime:
 
 ## Symbol table
 
-## Parameter class
+## Candidate/final rate
 
-## Target and loss
+Risk scale:
+Error/separation/regret scale, if different:
+Final or candidate rate:
+Regime split:
 
-## Asymptotic regime
+## Key assumptions
 
-## Triage
+Locked assumptions:
+Missing or ambiguous assumptions:
+Assumptions that change the rate:
 
-## Candidate rate
+## Registry / theorem matches
 
-## Upper-bound ledger
+Matched registry entry or theorem:
+Match quality:
+Mismatches:
+Nearby but rejected entries:
+
+## Upper-bound route
 
 Estimator/procedure:
-
 Risk decomposition:
-
-Approximation/bias term:
-
-Stochastic/variance term:
-
 Tuning parameter:
-
 Uniformity over the parameter class:
-
-Assumptions needed:
-
 Upper-bound status:
 
-## Lower-bound ledger
+## Lower-bound route
 
 Method:
-
 Alternatives/prior/packing:
-
-Membership in the parameter class:
-
-Separation under the stated loss:
-
+Separation:
 Distributional closeness:
-
-Sample-size scaling:
-
 Testing/Bayes inequality:
-
-Optimized construction parameters:
-
 Lower-bound status:
-
-## Theorem/registry comparison
-
-Closest theorem or registry entry:
-
-Match quality:
-
-Mismatches:
 
 ## Proof gaps
 
@@ -121,7 +130,16 @@ Mismatches:
 ## Open questions
 ```
 
-Do not overwrite existing `notes.md` unless the user explicitly asks.
+After solving, write or update `solution.md` with the detailed proof. The
+solution should follow the full report shape in
+`agent/minimax_final_report_template.md`.
+
+If the user asks for a LaTeX or PDF export, also generate `solution.tex`. If a
+TeX engine is available and the user asked for PDF, compile `solution.pdf`.
+Do not make PDF generation a default requirement.
+
+Update `notes.md` as a compact checkpoint. Do not silently delete proof detail:
+move detailed proof material to `solution.md` before shortening notes.
 
 ## 4. Triage after normalization
 

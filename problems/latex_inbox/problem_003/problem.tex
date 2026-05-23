@@ -1,20 +1,27 @@
-In the nonparametric regression model
+Consider the nonparametric regression model
 \[
 Y_i = f(X_i) + \varepsilon_i,\qquad i=1,\ldots,n,
 \]
-assume \(f\in \Sigma(\beta,L)\) on \([0,1]^d\), the design is regular, and
-\(\varepsilon_i\) are Gaussian.
+where the design is regular on \([0,1]^d\), the noise is Gaussian, and
+\(f\in\Sigma(\beta,L)\), a Holder ball.
 
-Study estimation of the quadratic functional
+Let \(w:[0,1]^d\to[0,\infty)\) be known and bounded. Study estimation of the
+weighted quadratic functional
 \[
-\psi(f)=\int_{[0,1]^d} f(x)^2\,dx
+\psi_w(f)=\int_{[0,1]^d} w(x) f(x)^2\,dx
 \]
-under squared error loss:
+under squared error loss
 \[
-\mathbb E_f\{\hat\psi-\psi(f)\}^2.
+\mathbb E_f\{\widehat\psi-\psi_w(f)\}^2.
 \]
 
-Use Hard Mode under the Maximal Proof Principle. In particular, do not simply
-copy the global function-estimation \(L_2\) rate. State the candidate rate,
-possible elbow phenomena, an upper-bound strategy, and a lower-bound strategy
-such as fuzzy hypotheses or another functional-specific argument.
+Assume that \(w\) may vanish on a nontrivial subset of the domain. The problem
+does not specify whether \(w\) is bounded away from zero on a full-dimensional
+open set, whether its support has lower-dimensional geometry, or whether it is
+irregular near its zero set.
+
+Use Research-Discovery Mode under the Maximal Proof Principle. State a
+candidate rate, explain when it reduces to the ordinary quadratic-functional
+rate, and identify what additional assumptions on \(w\) are needed for a full
+minimax theorem. Also generate `solution.tex` and, if possible, compile
+`solution.pdf`.

@@ -20,6 +20,9 @@ This version is a documentation-first toolkit for:
 - validating project hygiene before public pushes;
 - using worked derivations as proof templates;
 - using Research-Discovery worksheets for first-principles proof attempts;
+- separating inbox problem artifacts into `problem.tex`, compact `notes.md`,
+  and detailed `solution.md`;
+- supporting optional `solution.tex` and `solution.pdf` exports on request;
 - running registry tests through a lightweight Python package;
 - using graded benchmark and LaTeX inbox examples.
 

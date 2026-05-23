@@ -1,0 +1,262 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Holder}{\Sigma(\beta,L)}
+\newcommand{\psiw}{\psi_w}
+
+\title{Problem 003: Weighted Quadratic Functional\\Research-Discovery Solution}
+\author{stat-toolkits-minimax}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Normalized problem}
+
+We observe
+\[
+Y_i=f(X_i)+\varepsilon_i,\qquad i=1,\ldots,n,
+\]
+with regular design on $[0,1]^d$ and Gaussian noise. The unknown regression
+function satisfies $f\in \Holder$, a Holder ball on $[0,1]^d$. The known
+weight $w:[0,1]^d\to[0,\infty)$ is bounded, but the problem does not assume
+that it is bounded away from zero on a full-dimensional open set.
+
+The target is
+\[
+\psiw(f)=\int_{[0,1]^d} w(x)f(x)^2\,dx,
+\]
+and the loss is squared scalar error,
+\[
+\E_f\{\widehat\psi-\psiw(f)\}^2.
+\]
+
+\section{Minimax risk}
+
+For a fixed known weight $w$, the risk over the Holder ball is
+\[
+R_n^\ast(\Holder,w)
+ =
+\inf_{\widehat\psi}
+\sup_{f\in\Holder}
+\E_f\{\widehat\psi-\psiw(f)\}^2 .
+\]
+The prompt specifies only boundedness and nonnegativity of $w$, so the exact
+rate is not determined without additional nondegeneracy or geometric
+assumptions on $w$.
+
+\section{Mode and status}
+
+The correct mode is \textbf{Research-Discovery}. The ordinary quadratic
+functional theorem applies to the unweighted or full-dimensional
+nondegenerate case. Here the weight may vanish on nontrivial sets, and the
+geometry of the region where $w$ is nonzero is not specified. Therefore the
+answer should give the strongest conditional proof strategy and explicitly
+mark the missing lemmas.
+
+\section{Candidate rate}
+
+If $w$ is bounded away from zero on a full-dimensional open region and is
+regular enough for the usual approximation bounds, the candidate minimax
+mean-squared-error rate is
+\[
+R_n^\ast \asymp n^{-1}\vee n^{-8\beta/(4\beta+d)}.
+\]
+Equivalently, on error scale,
+\[
+n^{-1/2}\vee n^{-4\beta/(4\beta+d)}.
+\]
+This is the same exponent as the ordinary quadratic functional because both
+the estimator and the lower-bound alternatives can be localized to a region
+where the weight carries full-dimensional signal.
+
+As stated with only bounded nonnegative $w$, there is no single unconditional
+rate. Degenerate, lower-dimensional, or highly localized weights can change
+the approximation and separation geometry.
+
+\section{Upper-bound proof strategy}
+
+Choose a basis or projection space of dimension $K$ and write
+$\theta_j=\langle f,\phi_j\rangle$. The finite-dimensional weighted quadratic
+part has coefficients
+\[
+A_{jk}=\int w(x)\phi_j(x)\phi_k(x)\,dx
+\]
+and target
+\[
+\sum_{j,k\le K} A_{jk}\theta_j\theta_k.
+\]
+A bias-corrected plug-in estimator, sample-splitting estimator, or equivalent
+$U$-statistic can estimate this finite-dimensional quadratic form.
+
+The risk decomposition is
+\[
+\mathrm{MSE}
+\le
+\text{weighted squared truncation bias}
++\text{parametric linear variance}
++\text{degenerate quadratic noise}.
+\]
+Under a full-dimensional regularity assumption on $w$, the weighted truncation
+bias has the same order as in the ordinary quadratic-functional problem:
+\[
+\text{weighted bias}^2 \le C K^{-4\beta/d}.
+\]
+The stochastic terms are
+\[
+n^{-1}\qquad\text{and}\qquad K/n^2.
+\]
+Balancing
+\[
+K^{-4\beta/d}=K/n^2
+\]
+gives
+\[
+K\asymp n^{2d/(4\beta+d)}
+\]
+and hence
+\[
+R_n^\ast
+\le
+C\{n^{-1}+n^{-8\beta/(4\beta+d)}\}.
+\]
+
+This upper bound is complete only after proving a weighted approximation lemma
+for the class of admissible weights. If $w$ is singular or effectively
+lower-dimensional, the approximation term may have a different dimension.
+
+\section{Lower-bound proof strategy}
+
+There are two lower-bound components.
+
+\subsection{Parametric component}
+
+Choose $f_0$ and a smooth direction $g$ such that
+\[
+\int w(x)f_0(x)g(x)\,dx\neq 0.
+\]
+Along the local path
+\[
+f_t=f_0+t g/\sqrt n,
+\]
+the Gaussian regression KL distance remains bounded for fixed $t$, while
+\[
+|\psiw(f_t)-\psiw(f_0)|\asymp n^{-1/2}.
+\]
+Thus squared-error risk is at least $c n^{-1}$ whenever the weighted
+functional is nontrivial in a regular direction.
+
+\subsection{Nonlinear fuzzy component}
+
+Assume there is an open set $U\subset [0,1]^d$ and a constant $c_w>0$ such
+that
+\[
+w(x)\ge c_w,\qquad x\in U.
+\]
+Then one can place the usual high-frequency Holder perturbations inside $U$.
+The alternatives remain in the Holder ball, the weighted functional
+separation has the ordinary quadratic-functional order, and the induced
+Gaussian mixtures can be kept close by a chi-square, Hellinger, or likelihood
+second-moment bound.
+
+The error-scale separation is
+\[
+n^{-4\beta/(4\beta+d)},
+\]
+so squared-error loss yields
+\[
+c n^{-8\beta/(4\beta+d)}.
+\]
+Combining the parametric and nonlinear components gives the conditional lower
+bound
+\[
+R_n^\ast\ge c\{n^{-1}\vee n^{-8\beta/(4\beta+d)}\}.
+\]
+
+\section{Research-Discovery branch for degenerate weights}
+
+If $w$ is localized or effectively supported on an $m$-dimensional regular
+region, a plausible candidate nonlinear term is
+\[
+n^{-8\beta/(4\beta+m)}.
+\]
+This is not a theorem under the prompt as stated. It requires a trace or
+localization lemma, a matching weighted approximation bound, and a localized
+lower-bound construction in the same effective geometry.
+
+If $w$ is very small near its support, the lower-bound separation may be
+weaker. If $w\equiv 0$, then $\psiw(f)\equiv 0$ and the risk is zero. These
+examples show why boundedness and nonnegativity alone do not determine a
+single minimax rate.
+
+\section{Theorem and registry comparison}
+
+The nearby registry entry is
+\[
+\texttt{quadratic\_functional\_holder\_regression}.
+\]
+It is only a conditional nearby match because the registry entry corresponds
+to the ordinary full-dimensional quadratic functional, whereas the current
+target is weighted and may be degenerate.
+
+\section{Ledger alignment}
+
+\begin{itemize}[leftmargin=*]
+\item Same model: yes, Gaussian nonparametric regression.
+\item Same parameter class: yes, Holder ball for $f$.
+\item Same target: no exact registry match; this is a weighted functional.
+\item Same loss: yes, squared scalar error.
+\item Same regime: conditional on fixed $\beta,d$ and specified weight
+geometry.
+\end{itemize}
+
+For full-dimensional nondegenerate $w$, the upper and lower ledgers align and
+recover the ordinary quadratic-functional rate. For degenerate $w$, the
+ledgers remain conditional.
+
+\section{Final statement}
+
+If $w$ is bounded away from zero on a full-dimensional open set and has enough
+regularity for weighted approximation, then
+\[
+R_n^\ast \asymp n^{-1}\vee n^{-8\beta/(4\beta+d)}.
+\]
+With only bounded nonnegative $w$, the problem does not have a single
+unconditional minimax rate. The correct status is a candidate rate with proof
+strategy plus explicit assumptions needed to turn the statement into a
+theorem.
+
+Proof completeness score:
+\[
+\text{3/5 as stated, and 4/5 under full-dimensional nondegenerate } w.
+\]
+
+\section{Caveats}
+
+\begin{itemize}[leftmargin=*]
+\item Do not blindly apply the unweighted quadratic-functional theorem.
+\item Do not replace $d$ by an effective dimension without proving weighted
+approximation and localized lower-bound lemmas.
+\item Keep risk scale and error scale separate.
+\item The case $w\equiv0$ shows that no nonzero lower bound is possible under
+bounded nonnegativity alone.
+\item A publication-level theorem must specify the admissible class of weights.
+\end{itemize}
+
+\section{Source anchors}
+
+\begin{itemize}[leftmargin=*]
+\item \texttt{examples/minimax\_rate\_registry.yaml:
+quadratic\_functional\_holder\_regression}
+\item \texttt{examples/research\_discovery\_worked\_example.md}
+\item \texttt{agent/minimax\_research\_problem\_protocol.md}
+\item \texttt{agent/minimax\_lower\_bound\_playbook.md}
+\item \texttt{theory/minimax\_references.md}
+\end{itemize}
+
+\end{document}

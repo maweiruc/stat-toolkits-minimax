@@ -21,6 +21,16 @@ build/
 dist/
 *.egg-info/
 
+# Optional compiled solution artifacts.
+problems/latex_inbox/**/*.aux
+problems/latex_inbox/**/*.out
+problems/latex_inbox/**/*.toc
+problems/latex_inbox/**/*.fls
+problems/latex_inbox/**/*.fdb_latexmk
+problems/latex_inbox/**/*.synctex.gz
+problems/latex_inbox/**/solution.pdf
+!problems/latex_inbox/problem_003/solution.pdf
+
 # Optional local source/reference archives.
 references/*
 !references/README.md

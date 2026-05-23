@@ -1,69 +1,36 @@
 # Problem notes
 
-## Normalized problem
+## Status
 
-Observation model:
-
-```text
-Y_i = f(X_i) + epsilon_i, i = 1,...,n
-epsilon_i Gaussian
-regular design on [0,1]^d
-```
-
-Parameter class:
+Problem ID:
 
 ```text
-f in Sigma(beta, L), a Holder ball on [0,1]^d
+problem_003
 ```
 
-Target:
+Solution file:
 
 ```text
-psi(f) = int_{[0,1]^d} f(x)^2 dx = ||f||_2^2
+solution.md
 ```
 
-Loss:
+Optional TeX file:
 
 ```text
-E_f {hat psi - psi(f)}^2
+solution.tex
 ```
 
-Minimax risk:
+Optional PDF file:
 
 ```text
-R_n^* = inf_hat_psi sup_{f in Sigma(beta,L)}
-        E_f {hat psi - psi(f)}^2
+solution.pdf
 ```
-
-## Symbol table
-
-```text
-n: sample size
-d: domain dimension
-beta: Holder smoothness
-L: Holder radius
-sigma: Gaussian noise level
-psi(f): quadratic functional int f^2
-```
-
-## Triage
 
 Mode:
 
 ```text
-Hard
+Research-Discovery
 ```
-
-Reason:
-
-This is scalar nonlinear functional estimation. It has an elbow phenomenon and
-should not be solved by copying the full-function integrated L2 rate.
-
-Research-Discovery support:
-
-The proof uses first-principles rate algebra and functional-specific lower
-bound reasoning to verify that the dedicated registry entry is being applied
-under the right model, loss, and regime.
 
 Proof standard:
 
@@ -71,290 +38,264 @@ Proof standard:
 Maximal Proof Principle
 ```
 
-Toolkit anchors:
+Current status:
 
 ```text
-agent/minimax_lower_bound_playbook.md: functional estimation, fuzzy hypotheses
-agent/minimax_danger_zone.md: functional-estimation elbow warnings
-examples/minimax_benchmark_tasks.md: quadratic functional benchmark
-```
-
-## Candidate/final rate
-
-Canonical mean-squared-error rate:
-
-```text
-R_n^* asymp n^{-1} vee n^{-8 beta/(4 beta+d)}
-```
-
-Equivalently:
-
-```text
-if beta > d/4:  R_n^* asymp n^{-1}
-if beta < d/4:  R_n^* asymp n^{-8 beta/(4 beta+d)}
-if beta = d/4:  boundary case; often n^{-1}, with possible
-                 formulation/adaptation-specific logarithmic issues
-```
-
-The symbol `vee` means the larger/slower risk term.
-
-## Upper-bound ledger
-
-Estimator/procedure:
-
-```text
-projection/basis estimator with quadratic bias correction, often implemented
-with sample splitting or an equivalent U-statistic construction
-```
-
-Sequence-model heuristic:
-
-```text
-theta_j = <f, phi_j>
-psi(f) = sum_j theta_j^2
-```
-
-Estimator:
-
-```text
-estimate sum_{j <= K} theta_j^2 by a bias-corrected quadratic estimator,
-for example sum_{j <= K} (hat theta_j^2 - noise variance)
-```
-
-Risk decomposition:
-
-```text
-MSE <= squared truncation bias + parametric linear variance
-       + quadratic noise variance
-```
-
-Approximation/bias term:
-
-The tail of the quadratic functional satisfies:
-
-```text
-|sum_{j>K} theta_j^2| <= C K^{-2 beta/d}
-```
-
-so squared bias is:
-
-```text
-K^{-4 beta/d}
-```
-
-Stochastic terms:
-
-```text
-parametric term:       n^{-1}
-quadratic noise term:  K/n^2
-```
-
-Tuning parameter:
-
-Balance:
-
-```text
-K^{-4 beta/d} ~ K/n^2
-```
-
-so:
-
-```text
-K asymp n^{2d/(4 beta+d)}
-```
-
-Optimized rate:
-
-```text
-n^{-1} + n^{-8 beta/(4 beta+d)}
-```
-
-which is equivalent on the risk scale to:
-
-```text
-n^{-1} vee n^{-8 beta/(4 beta+d)}
-```
-
-Upper-bound conclusion:
-
-```text
-R_n^* <= C (n^{-1} vee n^{-8 beta/(4 beta+d)})
-```
-
-under standard regular-design and smoothness assumptions.
-
-## Lower-bound ledger
-
-Two lower-bound components are needed.
-
-### Component 1: parametric lower bound
-
-Method:
-
-```text
-local parametric submodel
-```
-
-Construction:
-
-Choose a fixed nonzero `f0` in the Holder ball and a smooth direction `g`. Let:
-
-```text
-f_t = f0 + t g / sqrt(n)
-```
-
-for small `t`, staying inside the Holder ball.
-
-Separation:
-
-Since the derivative of `psi(f)=||f||_2^2` at nonzero `f0` is nonzero in a
-suitable direction,
-
-```text
-|psi(f_t) - psi(f_0)| asymp n^{-1/2}
-```
-
-so squared separation is `n^{-1}`.
-
-Distributional closeness:
-
-The Gaussian regression KL is constant order for `t=O(1)`.
-
-Conclusion:
-
-```text
-R_n^* >= c n^{-1}
-```
-
-### Component 2: nonparametric/fuzzy lower bound
-
-Method:
-
-```text
-fuzzy hypotheses, mixture chi-square, or quadratic-functional modulus argument
-```
-
-Construction:
-
-Use high-frequency localized perturbations or basis coefficients inside the
-Holder ball. Build two priors/mixtures that are statistically close but have
-different quadratic functional values.
-
-Membership:
-
-Coefficient amplitudes or bump heights are chosen so all functions remain in
-`Sigma(beta,L)`.
-
-Functional separation:
-
-The construction separates `psi(f)` on the estimation-error scale:
-
-```text
-n^{-4 beta/(4 beta+d)}
-```
-
-so squared-error loss gives:
-
-```text
-n^{-8 beta/(4 beta+d)}
-```
-
-Distributional closeness:
-
-Choose the perturbation dimension/resolution so the chi-square or likelihood
-second moment remains bounded.
-
-Conclusion:
-
-```text
-R_n^* >= c n^{-8 beta/(4 beta+d)}
-```
-
-Combined lower bound:
-
-```text
-R_n^* >= c (n^{-1} vee n^{-8 beta/(4 beta+d)})
-```
-
-## Theorem/registry comparison
-
-Closest theorem:
-
-```text
-standard quadratic functional minimax theory for smooth nonparametric models
-```
-
-Registry match:
-
-```text
-examples/minimax_rate_registry.yaml: quadratic_functional_holder_regression
-```
-
-Match quality:
-
-```text
-standard rate-level match; formal theorem matching still depends on the
-precise Holder/Sobolev/Besov class, design convention, and boundary regime
-```
-
-Mismatches:
-
-```text
-The problem states Holder smoothness but not the exact theorem source or
-boundary convention. This does not change the canonical rate away from boundary
-log issues.
-```
-
-## Ledger alignment
-
-```text
-Same model: yes, regular Gaussian nonparametric regression
-Same parameter class: yes at rate level; exact theorem depends on class details
-Same target: yes, psi(f)=int f^2
-Same loss: yes, squared scalar error
-Same regime: yes, fixed beta and d unless stated otherwise
-```
-
-## Proof gaps
-
-- A publication-level proof should cite a precise quadratic-functional theorem
-  for the exact smoothness class.
-- Boundary behavior at `beta=d/4` may require checking for formulation-specific
-  logarithmic factors.
-- Adaptive estimation over unknown `beta` is not addressed by the prompt and
-  may add complications.
-
-## Danger zones
-
-- Do not use the full-function integrated L2 risk `n^{-2 beta/(2 beta+d)}`.
-- This is scalar functional estimation and can be faster than estimating `f`.
-- The rate has an elbow at `beta=d/4`.
-- The lower bound is functional-specific; ordinary global L2 Fano is not the
-  right proof by itself.
-- The statement is rate up to constants, not a sharp-constant theorem.
-
-## Final statement
-
-Canonical minimax MSE rate:
-
-```text
-R_n^* asymp n^{-1} vee n^{-8 beta/(4 beta+d)}
-```
-
-Exactness:
-
-```text
-complete standard rate up to constants away from boundary/log refinements
+candidate rate with proof strategy; complete theorem only under additional
+regularity/nondegeneracy assumptions on w
 ```
 
 Proof completeness score:
 
 ```text
-4/5
+3/5 as stated; 4/5 under full-dimensional nondegenerate w
 ```
 
-Reason for not scoring 5:
+## Normalized problem
 
-The proof ledgers identify the standard estimator and lower-bound mechanisms,
-but a formal publication-level proof still needs a precise theorem source for
-the exact Holder-class convention and boundary case.
+Observation model:
+
+```text
+Y_i = f(X_i) + epsilon_i, i=1,...,n
+regular design on [0,1]^d
+Gaussian noise
+```
+
+Parameter space:
+
+```text
+f in Sigma(beta,L), a Holder ball on [0,1]^d
+```
+
+Target:
+
+```text
+psi_w(f) = int w(x) f(x)^2 dx
+```
+
+Loss:
+
+```text
+E_f {hat psi - psi_w(f)}^2
+```
+
+Asymptotic regime:
+
+```text
+n -> infinity, beta and d fixed unless otherwise stated
+```
+
+## Symbol table
+
+```text
+n: sample size
+d: ambient domain dimension
+beta: Holder smoothness
+L: Holder radius
+sigma: Gaussian noise scale
+w: known bounded nonnegative weight
+S_w: effective region where w gives signal
+```
+
+## Candidate/final rate
+
+Risk scale under full-dimensional nondegenerate `w`:
+
+```text
+R_n^* candidate/asymp n^{-1} vee n^{-8 beta/(4 beta+d)}
+```
+
+Error scale:
+
+```text
+n^{-1/2} vee n^{-4 beta/(4 beta+d)}
+```
+
+Conditional regimes:
+
+```text
+if w is bounded away from zero on a full-dimensional open set:
+  ordinary quadratic-functional rate is expected and can be proved by
+  localizing the standard construction to that set
+
+if w is degenerate, highly localized, or has lower-dimensional support:
+  the nonlinear term may depend on effective support geometry; no single
+  minimax theorem follows from the stated assumptions alone
+```
+
+## Key assumptions
+
+Locked assumptions:
+
+- Gaussian nonparametric regression;
+- regular design on `[0,1]^d`;
+- Holder ball for `f`;
+- known bounded nonnegative weight `w`;
+- squared scalar error.
+
+Missing or ambiguous assumptions:
+
+- whether `w >= c_w > 0` on a full-dimensional open set;
+- smoothness or regularity of `w`;
+- geometry and dimension of the support or nonzero region of `w`;
+- whether multiplication by `w` preserves the approximation bounds used in the
+  upper proof;
+- whether the lower-bound bumps can be placed where `w` gives enough signal.
+
+Assumptions that change the rate:
+
+- full-dimensional nondegenerate support gives the ordinary quadratic
+  functional rate;
+- lower-dimensional or singular support may replace `d` by an effective
+  dimension only after a trace/localization theorem is proved;
+- severe degeneracy of `w` can weaken the lower bound or make the functional
+  easier.
+
+## Registry / theorem matches
+
+Matched registry entry:
+
+```text
+none exactly
+```
+
+Nearby entry:
+
+```text
+quadratic_functional_holder_regression
+```
+
+Match quality:
+
+```text
+conditional nearby result only; exact match requires assumptions on w
+```
+
+Mismatches:
+
+- existing registry entry corresponds to `w=1` or full-dimensional
+  nondegenerate weighting;
+- current prompt permits zero sets, localization, and possible degeneracy;
+- theorem applicability depends on weighted approximation and lower-bound
+  localization lemmas.
+
+## Upper-bound route
+
+Estimator/procedure:
+
+```text
+weighted projection/U-statistic or bias-corrected quadratic estimator
+```
+
+Risk decomposition:
+
+```text
+weighted squared truncation bias
++ parametric linear variance
++ degenerate quadratic noise
+```
+
+Tuning:
+
+```text
+full-dimensional regular w: choose K asymp n^{2d/(4 beta+d)}
+```
+
+Uniformity:
+
+```text
+requires a weighted approximation bound for psi_w over Sigma(beta,L)
+```
+
+Upper-bound status:
+
+```text
+standard proof route under regular full-dimensional w; conditional or partial
+for irregular/degenerate w
+```
+
+## Lower-bound route
+
+Method:
+
+```text
+local parametric submodel plus localized fuzzy alternatives
+```
+
+Construction/prior/packing:
+
+```text
+place high-frequency Holder perturbations inside a region where w is bounded
+away from zero; if no such region is specified, derive only conditional lower
+bounds based on the effective support geometry
+```
+
+Separation:
+
+```text
+full-dimensional nondegenerate w: weighted functional separation on error
+scale n^{-4 beta/(4 beta+d)}
+```
+
+Distributional closeness:
+
+```text
+Gaussian KL for local paths; chi-square or Hellinger control for fuzzy mixtures
+```
+
+Testing/Bayes step:
+
+```text
+apply a two-point, Fano, Assouad, or fuzzy-hypotheses lower bound after
+verifying weighted separation and distributional closeness
+```
+
+Lower-bound status:
+
+```text
+complete at rate level only after nondegeneracy/localization assumptions on w
+are added
+```
+
+## Danger zones
+
+- Do not blindly copy the unweighted quadratic-functional theorem.
+- Do not replace `d` by an effective dimension without a trace/localization
+  lemma.
+- Track risk scale versus error scale.
+- A vanishing or singular `w` can change separation and lower-bound geometry.
+- As stated, this is a Research-Discovery problem, not a complete known theorem.
+
+## Proof gaps / TODO
+
+Remaining gaps:
+
+```text
+weighted approximation lemma for the upper bound;
+localized lower-bound lemma placing bumps in the nondegenerate part of w;
+effective-support geometry theorem for degenerate or lower-dimensional w
+```
+
+What would upgrade the proof:
+
+```text
+assume w is bounded above and below on a full-dimensional open region with
+regular boundary, or specify the effective support geometry and approximation
+space
+```
+
+## Final statement snapshot
+
+```text
+Under full-dimensional nondegenerate w:
+  R_n^* asymp n^{-1} vee n^{-8 beta/(4 beta+d)}.
+
+As stated with only bounded nonnegative w:
+  candidate rate with proof strategy; no unconditional single minimax rate.
+```
+
+Exactness:
+
+```text
+conditional rate-level statement; proof gaps remain for degenerate w
+```

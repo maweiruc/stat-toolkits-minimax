@@ -2,6 +2,10 @@
 
 Use this template for final answers to minimax-rate tasks.
 
+For inbox problems, place the full report in `solution.md`. Keep `notes.md` as
+the shorter proof-state checkpoint described in
+`agent/minimax_problem_artifacts.md`.
+
 ## Compact proof report
 
 ```text
@@ -82,6 +86,9 @@ Even the compact report should show the proof route. Do not return only a rate.
    Applicability:
    Caveats:
 ```
+
+This full report is the preferred `solution.md` structure for
+`problems/latex_inbox/problem_*`.
 
 ## Ambiguous problem response
 

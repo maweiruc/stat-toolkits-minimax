@@ -7,6 +7,13 @@ The shortest trial prompt is:
 ```text
 Please read problems/latex_inbox/problem_001/problem.tex and use the minimax
 toolkit to find the minimax rate. If notes.md is missing, create it first.
+Write the detailed proof to solution.md.
+```
+
+Optional:
+
+```text
+If useful, also generate solution.tex and compile solution.pdf.
 ```
 
 ## Trial A: Normal mean
@@ -92,7 +99,8 @@ Use:
 
 - `problem_001` for a standard Holder regression task;
 - `problem_002` for ambiguity and triage in sparse linear regression;
-- `problem_003` for hard-mode quadratic functional estimation.
+- `problem_003` for Research-Discovery weighted quadratic functional
+  estimation with TeX/PDF exports.
 
 ## Feedback template
 

@@ -21,26 +21,27 @@ lower bound, references, and caveats.
 For any minimax-rate task, read these files first:
 
 1. `agent/minimax_agent_task_spec.md`
-2. `agent/minimax_rate_triage.md`
-3. `agent/minimax_maximal_proof_protocol.md`
-4. `agent/minimax_lower_bound_playbook.md`
-5. `agent/minimax_known_result_protocol.md`
-6. `agent/minimax_literature_search_protocol.md`
-7. `agent/minimax_rate_extraction_rules.md`
-8. `agent/minimax_reference_ingestion_protocol.md`
-9. `agent/minimax_research_problem_protocol.md`
-10. `agent/minimax_hard_problem_protocol.md`
-11. `agent/minimax_danger_zone.md`
-12. `agent/minimax_answer_rubric.md`
-13. `theory/minimax_rate_heuristics.md`
-14. `examples/minimax_examples.md`
-15. `examples/research_discovery_worked_example.md`
-16. `theory/minimax_rate_proof_guide.md`
-17. `theory/minimax_worked_derivations.md`
-18. `theory/tsybakov_lower_bound_cards.md`
-19. `theory/wasserman_minimax_cards.md`
-20. `theory/random_vs_fixed_design_cards.md`
-21. `theory/robins_semiparametric_minimax_cards.md`
+2. `agent/minimax_problem_artifacts.md`
+3. `agent/minimax_rate_triage.md`
+4. `agent/minimax_maximal_proof_protocol.md`
+5. `agent/minimax_lower_bound_playbook.md`
+6. `agent/minimax_known_result_protocol.md`
+7. `agent/minimax_literature_search_protocol.md`
+8. `agent/minimax_rate_extraction_rules.md`
+9. `agent/minimax_reference_ingestion_protocol.md`
+10. `agent/minimax_research_problem_protocol.md`
+11. `agent/minimax_hard_problem_protocol.md`
+12. `agent/minimax_danger_zone.md`
+13. `agent/minimax_answer_rubric.md`
+14. `theory/minimax_rate_heuristics.md`
+15. `examples/minimax_examples.md`
+16. `examples/research_discovery_worked_example.md`
+17. `theory/minimax_rate_proof_guide.md`
+18. `theory/minimax_worked_derivations.md`
+19. `theory/tsybakov_lower_bound_cards.md`
+20. `theory/wasserman_minimax_cards.md`
+21. `theory/random_vs_fixed_design_cards.md`
+22. `theory/robins_semiparametric_minimax_cards.md`
 
 Use `examples/minimax_rate_registry.yaml` only after checking that the
 observation model, parameter space, target, loss, and asymptotic regime match.
@@ -89,6 +90,7 @@ Users may give a very short prompt such as:
 ```text
 Please read problems/latex_inbox/problem_001/problem.tex and use the minimax
 toolkit to find the minimax rate. If notes.md is missing, create it first.
+Write the detailed proof to solution.md.
 ```
 
 Treat that as sufficient instruction to follow the full workflow in this file
@@ -126,10 +128,23 @@ When the user gives a statistical problem:
 
 When the user asks to process a LaTeX problem under
 `problems/latex_inbox/problem_*/problem.tex`, check whether `notes.md` exists in
-the same folder.
+the same folder, and also check for `solution.md`.
 
-If `notes.md` does not exist, create it before solving. The generated notes
-should include:
+Use the artifact contract in `agent/minimax_problem_artifacts.md`:
+
+- `problem.tex` is the user problem and should not be rewritten unless asked.
+- `notes.md` is a concise proof-state checkpoint.
+- `solution.md` is the detailed final proof.
+- `solution.tex` and `solution.pdf` are optional exports generated only when
+  requested.
+- the chat response is a user-facing summary, not the only durable answer.
+
+If `notes.md` does not exist, create it before solving. If `solution.md`
+exists, read it before revising or summarizing. After solving, update
+`notes.md` as a compact proof-state checkpoint and write the detailed proof to
+`solution.md`.
+
+The generated or updated notes should include:
 
 1. observation model
 2. parameter space
@@ -140,11 +155,15 @@ should include:
 7. candidate rate
 8. upper-bound ledger
 9. lower-bound ledger
-10. proof gaps
-11. danger zones and unresolved assumptions
+10. registry/theorem match
+11. proof gaps
+12. danger zones and unresolved assumptions
+13. `Solution file: solution.md`
+14. optional artifact status for `solution.tex` and `solution.pdf`
 
-If `notes.md` already exists, read it and treat it as user/context guidance. Do
-not overwrite existing notes unless the user asks.
+If `notes.md` already exists, read it and treat it as user/context guidance.
+Do not delete useful proof detail; move detailed proof material to
+`solution.md` before shortening `notes.md`.
 
 ## Proof principle and core modes
 

@@ -21,6 +21,7 @@ The shortest inbox prompt is:
 ```text
 Please read problems/latex_inbox/problem_001/problem.tex and use the minimax
 toolkit to find the minimax rate. If notes.md is missing, create it first.
+Write the detailed proof to solution.md.
 ```
 
 Chinese version:
@@ -29,10 +30,11 @@ Chinese version:
 请读取 problems/latex_inbox/problem_001/problem.tex，
 使用 minimax toolkit 求 minimax rate。
 如果 notes.md 不存在，请先自动生成。
+请将详细证明写入 solution.md。
 ```
 
-That is enough. The detailed reading order, notes format, triage rules, danger
-zones, and final answer format are encoded in `AGENTS.md` and `agent/`.
+That is enough. The detailed reading order, artifact roles, triage rules,
+danger zones, and final answer format are encoded in `AGENTS.md` and `agent/`.
 
 For a standard task, ask:
 
@@ -72,7 +74,8 @@ For a LaTeX problem in the inbox, use:
 ```text
 Please read problems/latex_inbox/problem_001/problem.tex and use the minimax
 toolkit. If notes.md does not exist, generate it first. Then solve or triage the
-minimax-rate problem.
+minimax-rate problem, write the detailed proof to solution.md, and keep
+notes.md as the proof-state checkpoint.
 ```
 
 If you want the answer in Chinese, add:
@@ -81,28 +84,35 @@ If you want the answer in Chinese, add:
 请用中文回答。
 ```
 
+If you also want a paper-style export, add:
+
+```text
+如果需要，也请生成 solution.tex；如果可以编译，也生成 solution.pdf。
+```
+
 ## What the agent should read
 
 For ordinary use:
 
 1. `AGENTS.md`
 2. `agent/minimax_agent_task_spec.md`
-3. `agent/minimax_rate_triage.md`
-4. `agent/minimax_maximal_proof_protocol.md`
-5. `agent/minimax_lower_bound_playbook.md`
-6. `agent/minimax_literature_search_protocol.md`
-7. `agent/minimax_rate_extraction_rules.md`
-8. `agent/minimax_danger_zone.md`
-9. `theory/minimax_rate_heuristics.md`
-10. `examples/minimax_rate_registry.yaml`
-11. `examples/minimax_examples.md`
-12. `examples/research_discovery_worked_example.md`
-13. `theory/minimax_rate_proof_guide.md`
-14. `theory/minimax_worked_derivations.md`
-15. `theory/wasserman_minimax_cards.md`
-16. `theory/random_vs_fixed_design_cards.md`
-17. `theory/robins_semiparametric_minimax_cards.md`
-18. `agent/minimax_answer_rubric.md`
+3. `agent/minimax_problem_artifacts.md`
+4. `agent/minimax_rate_triage.md`
+5. `agent/minimax_maximal_proof_protocol.md`
+6. `agent/minimax_lower_bound_playbook.md`
+7. `agent/minimax_literature_search_protocol.md`
+8. `agent/minimax_rate_extraction_rules.md`
+9. `agent/minimax_danger_zone.md`
+10. `theory/minimax_rate_heuristics.md`
+11. `examples/minimax_rate_registry.yaml`
+12. `examples/minimax_examples.md`
+13. `examples/research_discovery_worked_example.md`
+14. `theory/minimax_rate_proof_guide.md`
+15. `theory/minimax_worked_derivations.md`
+16. `theory/wasserman_minimax_cards.md`
+17. `theory/random_vs_fixed_design_cards.md`
+18. `theory/robins_semiparametric_minimax_cards.md`
+19. `agent/minimax_answer_rubric.md`
 
 For proof-heavy lower-bound tasks, also read:
 
@@ -195,6 +205,16 @@ A good answer contains:
 9. Exactness status.
 10. Proof completeness score.
 11. References and caveats.
+
+For inbox problems, the durable artifacts should also be updated:
+
+- `notes.md`: compact proof state, assumptions, ledgers, danger zones, and
+  link to `solution.md`.
+- `solution.md`: detailed final proof and formal answer.
+- `solution.tex`: optional LaTeX export when requested.
+- `solution.pdf`: optional compiled export when requested; ignored by default
+  unless explicitly allowed for a worked example.
+- chat: concise user-facing summary.
 
 ## Red flags
 

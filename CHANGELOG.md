@@ -10,12 +10,24 @@ Added:
 - Project hygiene validator for public-doc privacy, mode terminology, and
   worked-example consistency.
 - Research-Discovery worked example for first-principles proof generation.
+- `agent/minimax_problem_artifacts.md` defining `problem.tex`, `notes.md`, and
+  `solution.md` roles.
+- Inbox templates for proof-state notes and detailed solutions.
+- Optional `solution.tex` exports and PDF export policy for inbox problems,
+  including a tracked Research-Discovery PDF example.
 
 Changed:
 
 - Registry validation now checks risk-scale semantics and lower-bound blueprint
   proof ingredients.
 - CI now runs project hygiene validation in addition to registry and unit tests.
+- Worked inbox examples now keep compact `notes.md` checkpoints and detailed
+  `solution.md` proofs.
+- Project hygiene validation now prevents tracked `solution.pdf` build
+- artifacts except explicit allowlisted examples, and checks optional tracked
+  `solution.tex` files.
+- `problem_003` is now a Research-Discovery weighted quadratic functional
+  example with `solution.md`, `solution.tex`, and `solution.pdf`.
 
 ## v0.3.0 - Engineering and evaluation pass
 
