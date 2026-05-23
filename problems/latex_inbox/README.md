@@ -35,12 +35,14 @@ Chinese version:
 ## Included Examples
 
 The first three folders are worked examples. They include completed `notes.md`
-files showing the maximal proof-mode format:
+files showing the Maximal Proof Principle under the current three-mode system:
 
-- `problem_001/`: Holder regression under integrated squared L2 loss.
+- `problem_001/`: Known Mode; Holder regression under integrated squared L2
+  loss.
 - `problem_002/`: sparse linear regression with intentionally missing
-  loss/design assumptions.
-- `problem_003/`: quadratic functional estimation hard-mode task.
+  loss/design assumptions; Hard Mode with Known Mode subcases.
+- `problem_003/`: Hard Mode; quadratic functional estimation with
+  Research-Discovery support.
 
 The fourth folder is intentionally blank except for a template:
 

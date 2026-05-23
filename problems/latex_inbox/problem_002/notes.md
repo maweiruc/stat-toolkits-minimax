@@ -45,13 +45,23 @@ W: Gaussian noise
 Mode:
 
 ```text
-comparison / hard mode with maximal proof ledgers
+Hard
 ```
 
 Reason:
 
 There is no single minimax rate for "sparse linear regression" until the loss,
 target, and design assumptions are fixed.
+
+Known Mode subcases apply after the target, loss, and design assumptions are
+specified. The overall problem remains Hard Mode because the prompt is
+intentionally underspecified.
+
+Proof standard:
+
+```text
+Maximal Proof Principle
+```
 
 Registry matches:
 
@@ -361,4 +371,3 @@ Proof completeness score:
 3/5 for the underspecified problem as stated
 4/5 for the conditional prediction and parameter-estimation rates
 ```
-

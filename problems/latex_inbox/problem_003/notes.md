@@ -51,13 +51,24 @@ psi(f): quadratic functional int f^2
 Mode:
 
 ```text
-hard / research mode with maximal proof ledgers
+Hard
 ```
 
 Reason:
 
 This is scalar nonlinear functional estimation. It has an elbow phenomenon and
 should not be solved by copying the full-function integrated L2 rate.
+
+Research-Discovery support:
+
+The proof uses first-principles rate algebra and functional-specific lower
+bound reasoning because there is no dedicated registry entry yet.
+
+Proof standard:
+
+```text
+Maximal Proof Principle
+```
 
 Toolkit anchors:
 
@@ -275,8 +286,8 @@ standard quadratic functional minimax theory for smooth nonparametric models
 Registry match:
 
 ```text
-No dedicated registry entry yet. This problem is covered by hard/research mode
-and by the functional-estimation benchmark guidance.
+No dedicated registry entry yet. This problem is covered by Hard Mode and
+Research-Discovery style functional-estimation benchmark guidance.
 ```
 
 Match quality:

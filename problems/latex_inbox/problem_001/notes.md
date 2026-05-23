@@ -51,7 +51,7 @@ X_i: regular fixed or random design points on [0,1]^d
 Mode:
 
 ```text
-fast known-result plus maximal proof mode
+Known
 ```
 
 Reason:
@@ -59,6 +59,12 @@ Reason:
 This exactly matches standard Holder nonparametric regression under integrated
 squared L2 risk. The answer should still include both upper and lower proof
 ledgers.
+
+Proof standard:
+
+```text
+Maximal Proof Principle
+```
 
 Registry match:
 
@@ -268,4 +274,3 @@ Proof completeness score:
 ```text
 5/5
 ```
-
