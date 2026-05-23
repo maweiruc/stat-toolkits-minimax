@@ -57,13 +57,13 @@ the source at a high level and avoids copying the lecture notes.
 
 ## High-value entries for toolkit tests
 
-- Fast known-result mode: 1, 19, 35.
+- Known Mode examples: 1, 19, 35.
 - Pointwise lower-bound mode: 8.
 - Fano/global nonparametric mode: 11-16.
 - Testing mode: 21-24.
 - Distance-conversion mode: 25-26.
 - Bayes/minimax mode: 31-35.
-- Entropy/Le Cam equation mode: 36-39.
+- Entropy/Le Cam equation examples: 36-39.
 
 ## Citation and scale caveats
 

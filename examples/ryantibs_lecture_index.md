@@ -23,7 +23,7 @@ the source at a high level and avoids copying the lecture notes.
 | Fano's method | 6 | Many-hypotheses lower bound | Global L2 lower-bound template |
 | Varshamov-Gilbert lemma | 7 | Pruned hypercube construction | Fano packing for localized bumps |
 | Lipschitz L2 estimation, Random-X | 7 | Fano lower bound for integrated squared L2 loss | Reproduces `n^{-2/(2+d)}` squared risk |
-| Fixed-X minimax theory | 9 | Design-sensitive minimax behavior | Hard-mode trigger for regression design assumptions |
+| Fixed-X minimax theory | 9 | Design-sensitive minimax behavior | Hard Mode trigger for regression design assumptions |
 | Lipschitz point estimation, Fixed-X | 9 | Fixed-grid pointwise regression | Same rate as Random-X under regular grid |
 | Lipschitz L2 estimation, Fixed-X | 10 | Fixed-grid global L2 regression | Same rate as Random-X under regular grid |
 | Sobolev regression, Random-X | 10 | Random-design Sobolev L2 estimation | Reproduces `n^{-2s/(2s+d)}` |

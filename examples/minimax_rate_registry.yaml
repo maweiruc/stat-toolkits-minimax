@@ -649,3 +649,90 @@ epsilon_contaminated_mean:
     - "robust mean estimation minimax literature"
   warnings:
     - "Heavy-tailed and contamination models have different rates and assumptions."
+
+missing_at_random_mean_response_holder_nuisance:
+  model: "Observed data X=(Y A, A, Z), Y and A binary, conditionally independent given Z, with Z in [0,1]^d"
+  parameter_class: "Missing-at-random model with inverse propensity nuisance a in Holder(alpha), outcome nuisance b in Holder(beta), bounded overlap and bounded outcome regression; lower-bound submodel fixes the covariate-density nuisance, matching upper bound requires density smoothness gamma with gamma/(2 gamma+d) > (max(alpha,beta)/d) * ((d-2 alpha-2 beta)/(d+2 alpha+2 beta))"
+  target: "mean response E Y, represented as a nonlinear nuisance product integral"
+  loss: "squared error"
+  risk_rate: "n^{-2(2 alpha + 2 beta)/(2 alpha + 2 beta + d)}"
+  error_rate: "n^{-(2 alpha + 2 beta)/(2 alpha + 2 beta + d)}"
+  upper_bound: "higher-order influence-function estimator under the smooth-enough covariate-density nuisance condition"
+  lower_bound: "two-mixture fuzzy hypotheses with paired Holder nuisance perturbations"
+  upper_blueprint:
+    - "Use a higher-order influence-function estimator for the nonlinear missing-data functional."
+    - "Control nuisance-estimation bias using Holder smoothness of a and b plus the smooth-enough density nuisance condition."
+    - "Convert the root-MSE rate to squared risk when reporting registry risk."
+  lower_blueprint:
+    - "Restrict to a submodel with fixed covariate-density nuisance and bounded overlap."
+    - "Construct disjoint Rademacher bumps for a and b with amplitudes k^{-alpha/d} and k^{-beta/d}."
+    - "Use paired perturbations so the functional separation is k^{-alpha/d-beta/d}."
+    - "Apply the two-mixture Hellinger-affinity bound and choose k asymp n^{2d/(2 alpha + 2 beta + d)}."
+    - "Use testing convex hulls to convert indistinguishability into squared-risk lower bound."
+  exactness: "rate up to constants in the nuisance-limited regime, with root-n regime outside this range"
+  tags:
+    - "semiparametric"
+    - "missing-data"
+    - "functional"
+    - "holder"
+  risk_scale: "mixed"
+  source_status: "paper"
+  theorem_anchor: "Robins, Tchetgen Tchetgen, Li, and van der Vaart (2009), Theorem 3.1 lower bound; matching upper bound from higher-order influence-function theory under the stated density condition"
+  applicability_checks:
+    - "observed-data missing-at-random model with conditional independence given Z"
+    - "bounded overlap and bounded outcome regression"
+    - "Holder smoothness alpha and beta specified in dimension d"
+    - "nuisance-limited regime (alpha + beta)/2 < d/4"
+    - "density smoothness gamma satisfies gamma/(2 gamma+d) > (max(alpha,beta)/d) * ((d-2 alpha-2 beta)/(d+2 alpha+2 beta)) for the matching upper bound"
+    - "squared-error risk distinguished from root-MSE error rate"
+  references:
+    - "Robins, Tchetgen Tchetgen, Li, and van der Vaart (2009), Semiparametric minimax rates"
+    - "Robins, Li, Tchetgen, and van der Vaart (2008), higher-order influence functions and minimax estimation of nonlinear functionals"
+  warnings:
+    - "Do not use ordinary nonparametric regression rates without the observed-data model and nuisance-product structure."
+    - "The displayed paper rate is on the root-MSE/error scale; squared risk is its square."
+    - "When (alpha + beta)/2 >= d/4, a root-n regime may replace the nuisance-limited rate."
+
+expected_conditional_covariance_holder_nuisance:
+  model: "Observed data X=(Y,A,Z), Y and A binary, Z in [0,1]^d, with conditional mean nuisances and possible conditional dependence"
+  parameter_class: "Expected conditional covariance model with a=P(A=1|Z) in Holder(alpha), b=P(Y=1|Z) in Holder(beta), bounded away from degeneracy; lower-bound submodel fixes the covariate density and controls the dependence nuisance"
+  target: "expected conditional covariance component represented by integral a(z)b(z)f(z) dz"
+  loss: "squared error"
+  risk_rate: "n^{-2(2 alpha + 2 beta)/(2 alpha + 2 beta + d)}"
+  error_rate: "n^{-(2 alpha + 2 beta)/(2 alpha + 2 beta + d)}"
+  upper_bound: "higher-order influence-function estimator for the nonlinear nuisance-product component under the smooth-enough density nuisance condition"
+  lower_bound: "two-mixture fuzzy hypotheses with paired perturbations of the two conditional mean nuisances"
+  upper_blueprint:
+    - "Separate any empirical parametric-rate component from the nonlinear nuisance-product component."
+    - "Use a higher-order influence-function estimator for the nonlinear part."
+    - "Control the bias through Holder smoothness and the smooth-enough covariate-density nuisance condition."
+  lower_blueprint:
+    - "Restrict to a submodel with fixed covariate density and bounded binary probabilities."
+    - "Construct localized Holder bumps for a and b with amplitudes k^{-alpha/d} and k^{-beta/d}."
+    - "Choose the auxiliary dependence nuisance so the observed likelihood matches the paired-perturbation construction."
+    - "Apply the two-mixture affinity lower bound and optimize k asymp n^{2d/(2 alpha + 2 beta + d)}."
+    - "Convert the error-scale separation to a squared-risk lower bound through testing convex hulls."
+  exactness: "rate up to constants in the nuisance-limited regime, with root-n regime outside this range"
+  tags:
+    - "semiparametric"
+    - "causal"
+    - "covariance"
+    - "functional"
+    - "holder"
+  risk_scale: "mixed"
+  source_status: "paper"
+  theorem_anchor: "Robins, Tchetgen Tchetgen, Li, and van der Vaart (2009), Theorem 4.1 lower bound; matching upper bound from higher-order influence-function theory under the stated density condition"
+  applicability_checks:
+    - "binary Y and A observed with covariate Z in dimension d"
+    - "target is the nonlinear conditional covariance component, not just an empirical mean"
+    - "Holder smoothness alpha and beta specified"
+    - "nuisance-limited regime (alpha + beta)/2 < d/4"
+    - "density smoothness gamma satisfies gamma/(2 gamma+d) > (max(alpha,beta)/d) * ((d-2 alpha-2 beta)/(d+2 alpha+2 beta)) for the matching upper bound"
+    - "squared-error risk distinguished from root-MSE error rate"
+  references:
+    - "Robins, Tchetgen Tchetgen, Li, and van der Vaart (2009), Semiparametric minimax rates"
+    - "Robins, Li, Tchetgen, and van der Vaart (2008), higher-order influence functions and minimax estimation of nonlinear functionals"
+  warnings:
+    - "Do not treat this as ordinary covariance matrix estimation."
+    - "The paper's rate statement is on the root-MSE/error scale; the registry risk rate is squared."
+    - "The lower bound is proved on a restricted submodel; matching upper bounds require the stated smoothness conditions."

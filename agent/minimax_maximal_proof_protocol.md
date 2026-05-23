@@ -1,7 +1,8 @@
-# Maximal proof protocol
+# Maximal Proof Principle
 
-Use this protocol by default for minimax-rate tasks. A quick lookup is allowed
-only when the user explicitly asks for a brief answer.
+Use this protocol as the proof standard for all minimax-rate tasks. It is not a
+separate route competing with Known, Hard, or Research-Discovery Mode. Brief
+answers may be compact, but they should still contain the proof route.
 
 The goal is to push as far as possible toward a defensible minimax theorem:
 
@@ -22,7 +23,9 @@ Do not stop at:
 - the phrase "Fano gives the lower bound";
 - an analogy to a neighboring problem.
 
-Every answer should either prove or explicitly fail to prove both sides.
+Every answer should either prove or explicitly fail to prove both sides. This
+also applies in Known Mode: a known theorem supplies proof ingredients, but the
+answer should still state the upper and lower ledgers.
 
 ## 2. Maximal proof ladder
 
@@ -85,7 +88,8 @@ If a simple lower bound does not match the upper bound, escalate:
 two-point Le Cam
 -> local multiple testing or Assouad
 -> Fano packing / entropy
--> mixture chi-square or fuzzy hypotheses
+-> base-vs-mixture chi-square or ordinary fuzzy hypotheses
+-> two-mixture fuzzy hypotheses for nonlinear semiparametric functionals
 -> modulus / constrained risk / Bayes least favorable prior
 ```
 
@@ -95,6 +99,13 @@ Stop escalating only when:
 - a known theorem exactly resolves the gap;
 - the missing information makes the problem under-specified;
 - the remaining gap is clearly stated.
+
+Use the two-mixture fuzzy step when the target is a product, covariance, or
+interaction of nuisance functions and perturbing one nuisance alone does not
+separate the target. In that case the lower-bound ledger should name both
+mixtures, the perturbed nuisances, the local perturbation sizes, the
+affinity/testing-distance bound, and the conversion from error scale to
+squared-risk scale.
 
 ## 6. Theorem matching is not proof skipping
 

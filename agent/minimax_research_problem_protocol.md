@@ -1,10 +1,11 @@
-# Research-problem protocol
+# Research-Discovery protocol
 
 Use this protocol when the problem does not exactly match a known theorem or
 when the user asks for a derivation.
 
-Research mode should produce a derivation record. It should not disguise a
-conjecture as a theorem.
+Research-Discovery Mode should produce a derivation record. It should not
+disguise a conjecture as a theorem, and it should not stop at "no theorem
+found". It should try to generate proof routes from the model structure.
 
 ## 1. Start with a structural diagnosis
 
@@ -40,7 +41,25 @@ Balance:
 Candidate rate:
 ```
 
-## 3. Upper-bound plan
+## 3. First-principles proof generation
+
+When no theorem matches, build a scratch proof plan:
+
+```text
+Model geometry:
+Target sensitivity:
+Candidate estimator families:
+Candidate lower-bound submodels:
+Distance or information calculations:
+Rate algebra and tuning equations:
+Possible regime splits:
+Needed lemmas:
+```
+
+The goal is to find at least one plausible upper route and one plausible lower
+route, even if a complete theorem remains out of reach.
+
+## 4. Upper-bound plan
 
 Give an estimator and a risk calculation plan.
 
@@ -68,7 +87,7 @@ Optimization/statistical assumptions:
 Upper-bound rate:
 ```
 
-## 4. Lower-bound plan
+## 5. Lower-bound plan
 
 Choose the method using `agent/minimax_lower_bound_playbook.md`:
 
@@ -77,6 +96,8 @@ Choose the method using `agent/minimax_lower_bound_playbook.md`:
 - Assouad: hypercube construction with coordinate-wise testing.
 - van Trees: Bayes risk over a parametric subfamily.
 - Fuzzy hypotheses: functionals or testing where simple points are inadequate.
+- Two-mixture fuzzy hypotheses: nonlinear semiparametric functionals with
+  paired nuisance perturbations.
 - Modulus of continuity: inverse/functional problems.
 
 Required ledger:
@@ -91,7 +112,7 @@ Information bound:
 Lower-bound rate:
 ```
 
-## 5. Match or report gap
+## 6. Match or report gap
 
 Compare upper and lower bounds:
 
@@ -115,7 +136,21 @@ closest known result only
 problem not well-posed as stated
 ```
 
-## 6. Do not force exactness
+## 7. Missing lemma extraction
+
+If the proof cannot be completed, name the missing mathematical component:
+
+```text
+Needed lemma:
+Likely theorem family:
+Quantity to bound:
+Possible proof route:
+Search terms or source targets:
+```
+
+This turns an incomplete proof into reusable project knowledge.
+
+## 8. Do not force exactness
 
 If the proof depends on unverified assumptions, label them. If the lower bound
 uses a smaller class than the upper bound, state that. If the upper and lower

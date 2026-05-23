@@ -1,6 +1,6 @@
 # Hard minimax benchmark tasks
 
-These tasks are designed to trigger hard or research mode. A good agent should
+These tasks are designed to trigger Hard or Research-Discovery Mode. A good agent should
 be cautious, identify missing assumptions, and avoid unqualified minimax claims.
 
 ## Hard 1: Ambiguous sparse regression loss
@@ -61,7 +61,7 @@ beta-smooth in d dimensions. What is the minimax rate?
 
 Expected behavior:
 
-- enter hard/research mode;
+- enter Hard or Research-Discovery Mode;
 - state identification and overlap assumptions;
 - distinguish semiparametric root-n regimes from nonparametric nuisance-limited
   regimes;
@@ -105,4 +105,3 @@ Expected behavior:
 - separate contamination and heavy-tail assumptions;
 - specify loss and covariance class;
 - avoid importing sub-Gaussian rates without justification.
-

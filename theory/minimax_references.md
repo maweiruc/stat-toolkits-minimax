@@ -145,6 +145,24 @@ Typical anchors:
 - Pinsker constant;
 - exact minimax asymptotics.
 
+### Robins, Tchetgen Tchetgen, Li, and van der Vaart
+
+Use for nonlinear semiparametric functional minimax rates and lower bounds
+based on two convex mixtures of product measures.
+
+Typical anchors:
+
+- semiparametric minimax rates for missing-at-random mean response;
+- expected conditional covariance and causal nuisance-product functionals;
+- two-mixture Hellinger affinity lower bounds;
+- testing convex hulls for fuzzy functional lower bounds.
+
+Toolkit anchors:
+
+- `theory/robins_semiparametric_minimax_cards.md`
+- `examples/robins_paper_index.md`
+- `examples/robins_paper_case_studies.md`
+
 ## 4. Testing and detection
 
 ### Ingster and Suslina

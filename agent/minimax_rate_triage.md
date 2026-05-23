@@ -2,97 +2,74 @@
 
 Use this file to route a problem before attempting a rate statement.
 
-Maximal proof mode is the default route for all minimax-rate tasks. The routes
-below describe the mathematical shape of the problem, but each route should
-still attempt both an upper-bound ledger and a lower-bound ledger unless the
-user explicitly asks for a quick lookup.
+The Maximal Proof Principle applies to every route. Regardless of mode, the
+answer should attempt:
 
-## 1. Fast known-result route
+```text
+normalized problem
+candidate/final rate
+upper-bound ledger
+lower-bound ledger
+applicability checks
+exactness and proof completeness
+caveats or proof gaps
+```
 
-Use this route when all of the following are true:
+The only allowed mode labels are:
 
-- the observation model is standard;
-- the parameter class is standard;
-- the loss is one of the canonical losses;
-- the asymptotic regime is clear;
-- a registry entry or textbook theorem matches exactly.
+```text
+Known
+Hard
+Research-Discovery
+```
 
-Examples:
+## 1. Known route
 
-- normal mean under squared error;
-- Holder regression under integrated squared L2 risk;
-- Sobolev white-noise estimation under L2 risk;
-- sparse linear regression under squared prediction loss;
-- sparse normal means under squared L2 loss.
+Use Known Mode when a standard theorem, registry entry, or source result
+matches after checking the full specification.
+
+This route includes:
+
+- former fast lookup: one theorem matches cleanly;
+- former comparison mode: several standard rates are plausible and must be
+  compared before selecting one.
+
+Known-route triggers:
+
+- standard observation model;
+- standard parameter class;
+- canonical loss;
+- clear asymptotic regime;
+- known theorem or registry entry matches the model, class, target, loss, and
+  regime.
 
 Required output:
 
 ```text
-Matched theorem:
-Rate:
-Upper bound:
-Lower bound:
-Applicability:
+Mode: Known
+Matched theorem or registry entry:
+Normalized problem:
+Candidate/final rate:
+Upper-bound ledger:
+Lower-bound ledger:
+Applicability checks:
 Exactness:
 Proof completeness score:
+Caveats:
 ```
 
-## 2. Comparison route
-
-Use this route when the problem is standard but ambiguous.
-
-Common comparisons:
-
-- L2 error vs squared L2 risk;
-- pointwise vs integrated vs sup-norm loss;
-- estimation risk vs testing separation;
-- parameter loss vs prediction loss;
-- fixed p vs growing p;
-- exact sparse vs weak sparse;
-- operator norm vs Frobenius norm;
-- known design vs random design;
-- known support vs unknown support.
-
-Required output:
+If several rates are plausible, include:
 
 ```text
-Candidate 1:
-Candidate 2:
+Candidate rates:
 Which assumptions choose between them:
 Selected rate:
-Proof ledgers for selected rate:
+Proof ledgers for the selected rate:
 ```
 
-## 3. Proof route
+## 2. Hard route
 
-Use this route when the user asks to prove a rate or when no exact known theorem
-is found but the problem is mathematically tractable.
-
-Required upper-bound ledger:
-
-```text
-Estimator:
-Bias term:
-Variance/noise term:
-Complexity term:
-Tuning:
-Resulting rate:
-```
-
-Required lower-bound ledger:
-
-```text
-Lower-bound method:
-Hypotheses/prior/packing:
-Separation under loss:
-Distributional closeness:
-Membership in parameter class:
-Resulting rate:
-```
-
-## 4. Hard route
-
-Use this route when a familiar-looking formula may be wrong.
+Use Hard Mode when a familiar-looking formula may be wrong.
 
 Triggers:
 
@@ -103,26 +80,71 @@ Triggers:
 - robust contamination;
 - dependent/time-series/sequential data;
 - causal or missing-data model;
+- nonlinear semiparametric functional with multiple nuisance functions;
+- testing or detection separation rather than estimation risk;
 - non-iid sampling;
 - constraints such as shape, monotonicity, convexity, or boundary behavior.
 
-Hard-route output must include an assumption ledger and an unresolved-issues
-ledger, plus the maximal proof upper/lower ledgers.
+Hard-route output must include an assumption ledger and a regime ledger in
+addition to the upper/lower ledgers.
 
-## 5. Research route
+For nonlinear semiparametric functionals, also check:
 
-Use this route when no exact theorem is available.
+```text
+root-n regime versus nuisance-limited regime
+ordinary one-mixture versus two-mixture lower bound
+which nuisance functions must be perturbed together
+error rate versus squared-risk rate
+overlap, boundedness, and identification assumptions
+```
+
+Required output:
+
+```text
+Mode: Hard
+Assumption ledger:
+Rate-regime ledger:
+Candidate/final rate:
+Upper-bound ledger:
+Lower-bound ledger:
+Ledger alignment:
+Exactness:
+Proof completeness score:
+Caveats or gaps:
+```
+
+## 3. Research-Discovery route
+
+Use Research-Discovery Mode when no exact theorem is available, the problem is
+a new variant, or existing methods do not immediately produce matching bounds.
+
+The route should actively generate proof attempts from the model structure
+rather than stopping at "no theorem found".
+
+Required first-principles ledger:
+
+```text
+Model geometry:
+Target sensitivity:
+Candidate estimator families:
+Candidate lower-bound submodels:
+Distance or information calculations:
+Rate algebra and tuning equations:
+Possible regime splits:
+Needed lemmas:
+```
 
 Allowed status labels:
 
 ```text
+derived upper and lower bounds match
 candidate rate with proof strategy
 upper bound only
 lower bound only
-closest known result only
 open gap between upper and lower bounds
+closest known result only
 nonregular or not well-posed as stated
 ```
 
-Research route should not end with an unqualified minimax theorem unless the
-upper and lower bounds match under the same assumptions.
+Research-Discovery route should not end with an unqualified minimax theorem
+unless the upper and lower bounds match under the same assumptions.

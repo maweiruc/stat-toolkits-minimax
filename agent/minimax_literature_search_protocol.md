@@ -93,7 +93,7 @@ Useful rate:
 
 ## 5. Stop conditions
 
-Stop searching and switch to hard/research mode when:
+Stop searching and switch to Hard or Research-Discovery Mode when:
 
 - no theorem matches the loss;
 - the theorem uses a different parameter class;

@@ -39,6 +39,7 @@ For any minimax-rate task, read these files first:
 17. `theory/tsybakov_lower_bound_cards.md`
 18. `theory/wasserman_minimax_cards.md`
 19. `theory/random_vs_fixed_design_cards.md`
+20. `theory/robins_semiparametric_minimax_cards.md`
 
 Use `examples/minimax_rate_registry.yaml` only after checking that the
 observation model, parameter space, target, loss, and asymptotic regime match.
@@ -63,11 +64,13 @@ For default self-testing, use:
 1. `examples/minimax_benchmark_tasks.md`
 2. `examples/minimax_hard_benchmark_tasks.md`
 3. `examples/wasserman_lecture_case_studies.md`
+4. `examples/robins_paper_case_studies.md`
 
 For deeper source-specific audits, optional evaluation artifacts include:
 
 - `examples/audits/wasserman_lecture_full_check.md`
 - `examples/audits/ryantibs_lecture_full_check.md`
+- `examples/audits/robins_paper_full_check.md`
 
 For repository validation, run:
 
@@ -90,10 +93,11 @@ Treat that as sufficient instruction to follow the full workflow in this file
 and the relevant protocol files. Do not ask the user to paste the long reading
 list.
 
-Use maximal proof mode by default. That means every minimax-rate task should
-attempt both an upper-bound ledger and a lower-bound ledger, even when a known
-rate or registry entry appears to match. A quick lookup is allowed only when
-the user explicitly asks for a brief answer.
+Use the Maximal Proof Principle by default. That means every minimax-rate task
+should attempt both an upper-bound ledger and a lower-bound ledger, even when a
+known rate or registry entry appears to match. If the user asks for a brief
+answer, compress the proof record, but still name the upper/lower
+justification.
 
 When the user gives a statistical problem:
 
@@ -102,7 +106,7 @@ When the user gives a statistical problem:
 3. Define the parameter space exactly enough to support a rate statement.
 4. State the target and the loss.
 5. State the asymptotic regime and all growing dimensions.
-6. Triage the task as known-result, derivation, comparison, or hard/research.
+6. Triage the task as Known, Hard, or Research-Discovery.
 7. Propose a candidate rate using `theory/minimax_rate_heuristics.md`.
 8. Check danger zones before using a familiar rate.
 9. Build the upper-bound ledger from
@@ -140,11 +144,27 @@ should include:
 If `notes.md` already exists, read it and treat it as user/context guidance. Do
 not overwrite existing notes unless the user asks.
 
-## Core modes
+## Proof principle and core modes
 
-### Fast mode
+### Maximal Proof Principle
 
-Use fast mode when the problem exactly matches a standard result:
+This is not a separate mode. It is the proof standard for all modes:
+
+```text
+normalized problem -> candidate rate -> upper-bound ledger ->
+lower-bound ledger -> theorem or derivation comparison ->
+exactness, proof completeness, and caveats
+```
+
+Do not answer with only a formula. If the user asks for a short reply, provide
+a compact proof report with the rate, upper-bound reason, lower-bound reason,
+and caveats.
+
+### Known Mode
+
+Use Known Mode when the problem matches a standard theorem, source, or registry
+entry after full specification matching. Former fast lookup is the simplest
+Known Mode case; former comparison mode is the multi-candidate Known Mode case.
 
 - parametric mean estimation
 - Holder/Sobolev nonparametric regression
@@ -154,12 +174,12 @@ Use fast mode when the problem exactly matches a standard result:
 - low-rank matrix denoising
 - standard nonparametric testing or classification settings
 
-Fast mode can use the registry as a comparison source after matching the full
-problem specification.
+Known Mode can use the registry as a comparison source after matching the full
+problem specification, but must still report upper/lower proof ledgers.
 
-### Hard mode
+### Hard Mode
 
-Use hard mode when formula lookup is unsafe:
+Use Hard Mode when formula lookup is unsafe:
 
 - the loss is nonstandard or ambiguous
 - the target is a functional rather than the full object
@@ -167,18 +187,20 @@ Use hard mode when formula lookup is unsafe:
 - there are hidden design, margin, eigenvalue, overlap, or signal assumptions
 - the result is adaptive, sharp-constant, local minimax, or testing-related
 - the model is inverse, dependent, robust, causal, sequential, or network-based
+- the target is a nonlinear semiparametric functional with observed-data,
+  missing-data, or causal nuisance functions
 
-Hard mode requires an assumption ledger and separate upper/lower-bound ledgers.
+Hard Mode requires an assumption ledger and separate upper/lower-bound ledgers.
 
-### Research mode
+### Research-Discovery Mode
 
-Use research mode when no exact known theorem is available or the problem is a
-modified/new one. Build a derivation record instead of forcing a final theorem.
+Use Research-Discovery Mode when no exact known theorem is available or the
+problem is a modified/new one. Build a first-principles derivation record
+instead of forcing a final theorem.
 
-Research-mode answers must label status as one of:
+Research-Discovery answers must label status as one of:
 
 ```text
-known theorem matched
 derived upper and lower bounds match
 candidate rate with proof strategy
 upper bound only

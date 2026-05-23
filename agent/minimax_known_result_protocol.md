@@ -1,9 +1,13 @@
-# Known-result protocol
+# Known Mode protocol
 
 Use this protocol when the goal is to find a known minimax rate.
 
-Known-result mode still follows maximal proof mode. A theorem match does not
+Known Mode still follows the Maximal Proof Principle. A theorem match does not
 replace the proof ledger; it supplies or verifies the upper and lower ledgers.
+
+Former fast lookup is a simple Known Mode case. Former comparison mode is the
+Known Mode case where several standard rates are plausible and must be
+distinguished by assumptions.
 
 ## 1. Normalize first
 
@@ -101,15 +105,17 @@ The theorem applies only if these match:
 - same boundedness/eigenvalue/margin/overlap conditions;
 - same notion of risk, not merely the same estimator convergence rate.
 
-## 6. Final known-result format
+## 6. Final Known Mode format
 
 Use:
 
 ```text
+Mode: Known
 Known-result status: matched / partial match / no exact match
 Final rate:
-Upper bound:
-Lower bound:
+Upper-bound ledger:
+Lower-bound ledger:
+Applicability:
 Exactness:
 Reference:
 Proof completeness score:

@@ -110,38 +110,35 @@ Classify the requested deliverable:
 - full proof sketch;
 - exact theorem and citation;
 - comparison among plausible rates;
-- research-mode conjecture.
+- Research-Discovery conjecture.
 
 ## 2. Task classification
 
-Assign one of the following labels.
+Assign one of the three mode labels.
 
-### Type A: Known-result lookup
+### Known
 
-The problem matches a standard theorem after normalization.
+The problem matches a standard theorem after normalization. This also covers
+ambiguous standard problems where several known rates must be compared.
 
-Output should focus on theorem matching, assumptions, and exactness.
+Output should include theorem matching, upper/lower proof ledgers,
+assumptions, and exactness.
 
-### Type B: Derivation or proof
-
-The problem is new or modified, and the agent must derive upper and lower
-bounds.
-
-Output should include the estimator, the risk calculation, the lower-bound
-construction, and the balancing step.
-
-### Type C: Rate comparison
-
-Several rates are plausible because of ambiguous loss, target, or regime.
-
-Output should list the candidate rates and decide which one applies.
-
-### Type D: Hard/research problem
+### Hard
 
 The problem is nonstandard, adaptive, sharp-constant, irregular, inverse,
 dependent, robust, causal, network-based, or functional-estimation-heavy.
 
-Output should be conservative and label unresolved gaps.
+Output should include assumption and regime ledgers in addition to the
+upper/lower proof ledgers.
+
+### Research-Discovery
+
+The problem is new or modified, and no exact theorem matches.
+
+Output should derive as much as possible from first principles: estimator
+families, risk calculations, lower-bound submodels, distance calculations,
+balancing steps, missing lemmas, and unresolved gaps.
 
 ## 3. Required answer fields
 
@@ -151,8 +148,8 @@ Every answer should contain:
 1. Normalized problem
 2. Triage label
 3. Candidate rate
-4. Upper bound
-5. Lower bound
+4. Upper-bound ledger
+5. Lower-bound ledger
 6. Applicability checks
 7. Final minimax statement
 8. Exactness status
@@ -162,4 +159,3 @@ Every answer should contain:
 
 If any required input is missing, state a provisional assumption and mark the
 answer conditional on it.
-

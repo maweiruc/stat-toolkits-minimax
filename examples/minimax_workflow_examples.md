@@ -2,7 +2,7 @@
 
 These examples show the preferred answer shape.
 
-## Example 1: Fast known-result answer
+## Example 1: Known Mode answer
 
 Problem:
 
@@ -21,7 +21,7 @@ Normalized problem:
   Loss: squared error.
   Regime: n -> infinity, sigma fixed.
 
-Triage: fast known-result.
+Mode: Known.
 
 Rate:
   R_n^* asymp sigma^2 / n.
@@ -59,7 +59,7 @@ To give a final minimax statement I need the loss, design, noise class, domain
 dimension d, and parameter class.
 ```
 
-## Example 3: Research-mode answer
+## Example 3: Research-Discovery answer
 
 Problem:
 
@@ -71,7 +71,7 @@ weighted loss.
 Answer skeleton:
 
 ```text
-Triage: research mode.
+Mode: Research-Discovery.
 
 Candidate rate:
   Derived from local modulus/bias-variance reasoning, not yet a theorem.
@@ -88,4 +88,3 @@ Status:
   Candidate rate with proof strategy. Not a complete minimax theorem until the
   upper and lower bounds are verified under the same assumptions.
 ```
-

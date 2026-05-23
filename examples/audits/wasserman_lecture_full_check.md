@@ -175,9 +175,9 @@ source-specific unless the exact assumptions are supplied.
 | --- | --- | --- |
 | Classification under decision-set entropy | Under entropy exponent `rho`, rates include `n^{-1/2}` and, with margin exponent `alpha`, `n^{-(1+alpha)/(2+alpha+alpha rho)}` | Partial; assumptions differ from the smooth plug-in registry entry |
 | Banded/decaying covariance estimation | Operator-norm minimax rate has terms `n^{-2alpha/(2alpha+1)}`, `log d/n`, and `d/n` depending on regime | Future registry candidate; needs exact covariance class |
-| Semisupervised regression/classification | Multiple zones where unlabeled data may or may not improve the supervised rate | Research-mode example; no single universal rate |
+| Semisupervised regression/classification | Multiple zones where unlabeled data may or may not improve the supervised rate | Research-Discovery example; no single universal rate |
 | Graphical model selection | Sample complexity lower bounds depend on degree `r`, signal `lambda`, and dimension `d`; for `lambda` about `1/r`, order `r^2 log(d-r)` appears | Testing/model-selection benchmark candidate |
-| Deconvolution with Gaussian error | Density estimation can degrade to logarithmic rates such as powers of `1/log n` | Hard-mode warning; needs noise smoothness class |
+| Deconvolution with Gaussian error | Density estimation can degrade to logarithmic rates such as powers of `1/log n` | Hard Mode warning; needs noise smoothness class |
 
 ## Integration outcome
 

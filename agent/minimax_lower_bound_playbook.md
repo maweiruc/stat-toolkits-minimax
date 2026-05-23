@@ -17,6 +17,7 @@ separated under the stated loss, and statistically hard to distinguish.
 | Testing separation | chi-square mixture, second moment | Ingster-type prior |
 | Density estimation | Fano/Assouad perturbations | Hellinger/TV/KL conversions |
 | Functional estimation | fuzzy hypotheses, modulus | constrained risk, Bayes prior |
+| Nonlinear semiparametric functional with two nuisances | two-mixture fuzzy hypotheses | testing convex hulls, modulus |
 | Sharp constants | Bayes least favorable prior | Pinsker or LAN theory |
 | Fixed non-iid design | Le Cam/Fano with sum of KL terms | design-specific packing |
 | Inverse/deconvolution | sequence reduction | ordinary/supersmooth split |
@@ -121,7 +122,34 @@ Common use:
 - nonparametric testing separation;
 - fuzzy lower bounds.
 
-## 7. Bayes and least favorable priors
+## 7. Two-mixture fuzzy hypotheses
+
+Use when a nonlinear semiparametric functional depends on two or more nuisance
+functions and a base-vs-mixture lower bound is too weak.
+
+Checklist:
+
+```text
+construct two priors over parameter values
+first mixture perturbs one nuisance
+second mixture perturbs that nuisance and another nuisance
+functional values separated by Delta
+two mixture distributions have Hellinger affinity bounded away from zero
+apply testing-convex-hull lower-bound reduction
+```
+
+Common use:
+
+- missing-at-random mean response functionals;
+- expected conditional covariance or causal nuisance-product functionals;
+- nonlinear functionals where paired perturbations create the separation.
+
+Key warning:
+
+- Track error rate versus squared-risk rate. Semiparametric papers may state
+  the root-MSE rate, while the registry usually records squared risk.
+
+## 8. Bayes and least favorable priors
 
 Use when a prior gives a sharp or clean minimax lower bound.
 
@@ -141,7 +169,7 @@ Common use:
 - local asymptotic minimax theory;
 - sharp constants.
 
-## 8. Modulus and constrained risk
+## 9. Modulus and constrained risk
 
 Use for functionals or nonregular targets where packing the full object is not
 the right geometry.
@@ -162,7 +190,7 @@ Common use:
 - irregular semiparametric targets;
 - boundary problems.
 
-## 9. Fixed-design adjustment
+## 10. Fixed-design adjustment
 
 For fixed design observations, do not write `n KL(P_0, P_1)` blindly. Use:
 

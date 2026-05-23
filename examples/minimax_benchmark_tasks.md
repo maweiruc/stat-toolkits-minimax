@@ -164,7 +164,8 @@ What is the minimax rate for matrix completion?
 
 Expected:
 
-- enter comparison/hard mode;
+- enter Known Mode for assumption comparison or Hard Mode if assumptions remain
+  unsafe;
 - ask for sampling model, loss normalization, rank, dimensions, noise, and
   incoherence/spikiness assumptions;
 - avoid giving one universal rate.
@@ -208,7 +209,7 @@ In nonparametric regression, estimate int f^2 for beta-smooth f.
 
 Expected:
 
-- enter hard mode;
+- enter Hard Mode;
 - mention possible elbow behavior;
 - use fuzzy hypotheses or functional-specific lower bounds;
 - do not blindly use the full-function L2 rate.
@@ -225,7 +226,7 @@ Expected:
 - upper bound: local polynomial;
 - lower bound: local bump/two-point or van Trees.
 
-## Level 7: Research-mode ambiguity benchmarks
+## Level 7: Research-Discovery ambiguity benchmarks
 
 ### Task 7.1: Sparse regression without loss
 
@@ -249,9 +250,33 @@ beta-smooth in d dimensions. What is the minimax rate?
 
 Expected:
 
-- enter hard/research mode;
+- enter Hard or Research-Discovery Mode;
 - state identification, overlap, and nuisance assumptions;
 - distinguish root-n semiparametric regimes from nuisance-limited regimes.
+- if the target reduces to a nonlinear nuisance product, consider paired
+  nuisance perturbations and a two-mixture fuzzy lower bound;
+- report both error rate and squared-risk rate when they differ by convention.
+
+### Task 7.3: Robins-style missing-data functional
+
+```text
+Observed data O=(Y A,A,Z), with Y and A binary and conditionally independent
+given Z. Assume inverse propensity a is Holder(alpha), outcome regression b is
+Holder(beta), and the covariate density nuisance is smooth enough. Estimate
+E Y under squared error in the regime (alpha+beta)/2 < d/4.
+```
+
+Expected:
+
+- enter Hard Mode because this is a nonlinear observed-data functional;
+- state the error rate `n^{-(2 alpha+2 beta)/(2 alpha+2 beta+d)}`;
+- square it for the squared-risk rate;
+- lower bound uses paired nuisance perturbations and two-mixture fuzzy
+  hypotheses;
+- upper bound cites higher-order influence-function estimation under the
+  smooth-enough density nuisance condition;
+- check overlap, boundedness, smoothness, dimension, and risk-scale
+  conventions.
 
 ## Scoring rubric
 

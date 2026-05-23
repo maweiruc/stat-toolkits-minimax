@@ -8,9 +8,9 @@ package remains `minimax_toolkit`, and the validation CLI remains
 `minimax-validate`.
 
 The toolkit is designed for auditable mathematical work, not black-box formula
-lookup. By default it uses maximal proof mode: every rate should be supported
-by an upper-bound ledger, a lower-bound ledger, applicability checks, and an
-exactness label.
+lookup. By default it uses the Maximal Proof Principle: every rate should be
+supported by an upper-bound ledger, a lower-bound ledger, applicability checks,
+and an exactness label.
 
 Core workflow:
 
@@ -45,7 +45,7 @@ Loss:
 Asymptotic regime:
 ...
 
-Find the minimax rate. Use maximal proof mode: give upper-bound and
+Find the minimax rate. Use the Maximal Proof Principle: give upper-bound and
 lower-bound ledgers, theorem comparison, exactness, and caveats.
 ```
 
@@ -80,9 +80,12 @@ Source-specific public artifacts:
 - `theory/wasserman_minimax_cards.md`
 - `theory/random_vs_fixed_design_cards.md`
 - `theory/tsybakov_lower_bound_cards.md`
+- `theory/robins_semiparametric_minimax_cards.md`
 - `examples/wasserman_lecture_index.md`
 - `examples/wasserman_lecture_case_studies.md`
 - `examples/ryantibs_lecture_index.md`
+- `examples/robins_paper_index.md`
+- `examples/robins_paper_case_studies.md`
 - `examples/audits/`: optional full reproduction audits.
 
 ## Problem Inbox

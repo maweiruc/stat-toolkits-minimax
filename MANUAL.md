@@ -54,7 +54,7 @@ Loss:
 Asymptotic regime:
 ...
 
-Find the minimax rate. Use maximal proof mode: build upper-bound and
+Find the minimax rate. Use the Maximal Proof Principle: build upper-bound and
 lower-bound ledgers, cite the closest theorem, and state whether the result is
 exact or up to log factors.
 ```
@@ -62,7 +62,7 @@ exact or up to log factors.
 For a research problem, add:
 
 ```text
-This may not match a standard theorem. Use research mode.
+This may not match a standard theorem. Use Research-Discovery Mode.
 Give a candidate rate, an upper-bound strategy, a lower-bound strategy, and
 clearly mark unresolved assumptions or gaps.
 ```
@@ -100,7 +100,8 @@ For ordinary use:
 13. `theory/minimax_worked_derivations.md`
 14. `theory/wasserman_minimax_cards.md`
 15. `theory/random_vs_fixed_design_cards.md`
-16. `agent/minimax_answer_rubric.md`
+16. `theory/robins_semiparametric_minimax_cards.md`
+17. `agent/minimax_answer_rubric.md`
 
 For proof-heavy lower-bound tasks, also read:
 
@@ -108,7 +109,8 @@ For proof-heavy lower-bound tasks, also read:
 2. `theory/tsybakov_lower_bound_cards.md`
 3. `theory/wasserman_minimax_cards.md`
 4. `theory/random_vs_fixed_design_cards.md`
-5. `theory/minimax_references.md`
+5. `theory/robins_semiparametric_minimax_cards.md`
+6. `theory/minimax_references.md`
 
 For registry maintenance, read:
 
@@ -122,19 +124,27 @@ For using a new source or citation to improve the public toolkit, read:
 
 ## Modes
 
-### Maximal proof mode
+### Maximal Proof Principle
 
-This is the default. Use it unless the user explicitly asks for a quick lookup.
-The agent must try to fill both an upper-bound ledger and a lower-bound ledger.
-If a complete proof is not possible, it should report the strongest justified
-status and the remaining gaps.
+This is not a separate mode. It is the default proof standard for every mode.
+Every minimax answer should attempt a complete proof record:
 
-### Fast mode
+```text
+normalized problem -> candidate rate -> upper-bound ledger ->
+lower-bound ledger -> applicability -> exactness -> caveats
+```
 
-Use when the problem exactly matches a known standard rate. The agent may use
-the registry after checking the full problem specification.
+If a complete proof is not possible, report the strongest justified status and
+the remaining gaps instead of returning only a rate.
 
-Good fits:
+### Known Mode
+
+Use when a textbook theorem, paper theorem, registry entry, or standard result
+matches after checking the full problem specification. Former "fast lookup" is
+the simplest Known Mode case; former "comparison mode" is the multi-candidate
+Known Mode case.
+
+Good fits include:
 
 - normal mean estimation
 - Holder regression or density estimation
@@ -143,9 +153,10 @@ Good fits:
 - sparse normal means
 - low-rank matrix denoising
 
-### Comparison mode
+Known Mode still needs upper-bound and lower-bound ledgers. A theorem match is
+evidence, not a replacement for proof structure.
 
-Use when several rates are plausible. Common ambiguities include:
+Common comparisons inside Known Mode include:
 
 - error rate vs squared risk rate
 - pointwise vs global loss
@@ -155,15 +166,18 @@ Use when several rates are plausible. Common ambiguities include:
 - exact sparsity vs weak sparsity
 - known support vs unknown support
 
-### Hard mode
+### Hard Mode
 
-Use when a familiar-looking theorem may not apply. Hard mode should include an
-assumption ledger and a method ledger for upper and lower bounds.
+Use when a familiar-looking theorem may not apply. Hard Mode should include an
+assumption ledger, a regime ledger, and separate upper/lower-bound ledgers.
 
-### Research mode
+### Research-Discovery Mode
 
-Use when no exact theorem is found. The result should be a derivation record,
-not an overconfident final formula.
+Use when no exact theorem is found, or when the problem is a new variant. The
+agent should work from first principles: model geometry, candidate estimators,
+candidate lower-bound submodels, distance calculations, rate optimization, and
+missing lemmas. The result should be a derivation record, not an overconfident
+final formula.
 
 ## A good final answer
 

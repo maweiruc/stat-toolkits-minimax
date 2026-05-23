@@ -128,11 +128,9 @@ Do not overwrite existing `notes.md` unless the user explicitly asks.
 Only after normalization, assign one of:
 
 ```text
-fast known-result
-comparison
-proof
-hard
-research
+Known
+Hard
+Research-Discovery
 ```
 
 Then continue with the matching protocol.

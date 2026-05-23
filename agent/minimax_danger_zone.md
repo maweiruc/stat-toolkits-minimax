@@ -115,7 +115,7 @@ Examples:
 Safer behavior:
 
 ```text
-Enter hard/research mode. Check whether the functional is regular, whether a
+Enter Hard or Research-Discovery Mode. Check whether the functional is regular, whether a
 parametric n^{-1} risk regime appears, and whether an elbow occurs.
 ```
 
@@ -270,8 +270,8 @@ check.
 
 If any danger-zone item is active:
 
-1. Stop fast-mode lookup.
+1. Stop formula lookup.
 2. Normalize the problem.
 3. State the ambiguity.
 4. Give candidate rates by scenario.
-5. Label the final status as partial, conditional, or research-mode.
+5. Label the final status as partial, conditional, or Research-Discovery.

@@ -2,17 +2,21 @@
 
 Use this template for final answers to minimax-rate tasks.
 
-## Short report
+## Compact proof report
 
 ```text
 Status:
+Mode: Known / Hard / Research-Discovery
 Normalized problem:
 Candidate/final rate:
-Upper bound:
-Lower bound:
-Exactness:
-Caveats:
+Upper-bound ledger:
+Lower-bound ledger:
+Theorem comparison or first-principles derivation:
+Exactness and proof completeness:
+Caveats or gaps:
 ```
+
+Even the compact report should show the proof route. Do not return only a rate.
 
 ## Full report
 
@@ -25,7 +29,7 @@ Caveats:
    Asymptotic regime:
 
 2. Triage
-   Mode:
+   Mode: Known / Hard / Research-Discovery
    Reason:
    Danger zones:
 
@@ -46,17 +50,30 @@ Caveats:
 5. Lower bound
    Method:
    Construction/prior/packing:
+   Mixture 1, if using a fuzzy lower bound:
+   Mixture 2, if using a two-mixture fuzzy lower bound:
+   Perturbed nuisances, if applicable:
+   Perturbation sizes, if applicable:
    Membership check:
    Separation:
    Distributional closeness:
+   Affinity/testing-distance bound:
    Testing/Bayes inequality:
    Optimized construction parameters:
+   Risk-scale conversion:
    Result:
 
-6. Known theorem or reference
+6. Theorem comparison or first-principles derivation
    Source:
    Match quality:
    Mismatches:
+   If no theorem matches:
+   - model geometry:
+   - candidate estimators:
+   - candidate lower-bound submodels:
+   - distance calculations:
+   - rate optimization:
+   - missing lemmas:
 
 7. Final statement
    Minimax rate:
@@ -87,12 +104,13 @@ Common cases:
 I would not state a single minimax rate until these are fixed.
 ```
 
-## Research-mode response
+## Research-Discovery response
 
 When no exact theorem is available:
 
 ```text
 Status: candidate rate with proof strategy
+Mode: Research-Discovery
 
 Candidate rate:
 
@@ -101,6 +119,8 @@ Upper-bound plan:
 Lower-bound plan:
 
 Known nearby results:
+
+First-principles derivation:
 
 Main unresolved gaps:
 ```
@@ -120,6 +140,7 @@ Candidate rate:
 Upper-bound ledger:
 
 Lower-bound ledger:
+Two-mixture/fuzzy details, if applicable:
 
 Ledger alignment:
 - same model?

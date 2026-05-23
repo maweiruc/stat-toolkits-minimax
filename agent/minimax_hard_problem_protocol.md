@@ -1,15 +1,15 @@
 # Hard-problem protocol
 
-Use hard mode for minimax-rate problems where a familiar formula can easily be
+Use Hard Mode for minimax-rate problems where a familiar formula can easily be
 misapplied.
 
-Hard mode is a specialization of maximal proof mode: it must still attempt
-both upper and lower proof ledgers, but it also keeps explicit assumption and
-regime ledgers.
+Hard Mode is a specialization of the Maximal Proof Principle: it must still
+attempt both upper and lower proof ledgers, but it also keeps explicit
+assumption and regime ledgers.
 
-## 1. Hard-mode triggers
+## 1. Hard Mode triggers
 
-Enter hard mode if any item applies:
+Enter Hard Mode if any item applies:
 
 - The loss is not one of the standard losses.
 - The target is a functional, support, threshold, argmax, or classifier.
@@ -19,6 +19,8 @@ Enter hard mode if any item applies:
 - The result is adaptive or sharp-constant.
 - The model is inverse, deconvolution, network, robust, sequential, causal,
   missing-data, dependent, or non-iid.
+- The target is a nonlinear semiparametric functional with multiple nuisance
+  functions, especially a product or covariance-style target.
 - The problem asks for testing separation rather than estimation risk.
 - The statement includes "up to log factors", "adaptive", "local minimax", or
   "exact constant".
@@ -60,7 +62,7 @@ Examples:
 
 ## 4. Upper/lower method ledger
 
-Hard-mode answers must separate:
+Hard Mode answers must separate:
 
 ```text
 Upper-bound method:
@@ -90,6 +92,8 @@ Do they cover the same regime?
 - Using a fixed-dimensional theorem when p grows.
 - Claiming adaptivity without accounting for possible adaptation cost.
 - Using a full-data theorem for missing-data or causal observed-data models.
+- Using a one-mixture lower bound when the hard semiparametric alternative
+  needs two mixtures or paired nuisance perturbations.
 
 ## 6. Conservative final status
 
