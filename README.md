@@ -1,11 +1,12 @@
 # stat-toolkits-minimax
 
+Current version: **v0.3.0**. See `VERSION.md` and `CHANGELOG.md`.
+
 A documentation-first toolkit for finding, checking, and deriving minimax rates
 in statistical theory.
 
-This repository is part of the `stat-toolkits-*` series. The Python import
-package remains `minimax_toolkit`, and the validation CLI remains
-`minimax-validate`.
+This repository is part of the `stat-toolkits-*` series: documentation-first
+toolkits for statistical research workflows.
 
 The toolkit is designed for auditable mathematical work, not black-box formula
 lookup. By default it uses the Maximal Proof Principle: every rate should be
@@ -113,9 +114,9 @@ Optional exports:
 - `solution.pdf`: generated only on request and ignored by default as a
   compiled artifact, except explicitly tracked worked-example exports.
 
-## Registry Validation
+## Engineering Checks
 
-Run:
+A small Python validator is included for checking the rate registry. Run:
 
 ```bash
 python3 scripts/validate_rate_registry.py --strict
@@ -129,6 +130,11 @@ If installed as a package:
 ```bash
 minimax-validate --strict
 ```
+
+The Python distribution is `stat-toolkits-minimax`, and the import package is
+`minimax_toolkit`. This Python layer is only for validation utilities; it is
+not a minimax-rate computation API, theorem prover, or replacement for the
+proof workflow.
 
 GitHub Actions runs the same checks on pushes and pull requests.
 
