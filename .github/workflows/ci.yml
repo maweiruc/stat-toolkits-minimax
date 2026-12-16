@@ -28,6 +28,11 @@ jobs:
       - name: Validate registry through package module
         run: python -m minimax_toolkit.registry_validation --strict
 
+      - name: Check installed console entry point
+        run: |
+          minimax-validate --strict
+          minimax-validate knowledge/registry.yaml --strict
+
       - name: Validate project hygiene
         run: python scripts/validate_project_hygiene.py
 

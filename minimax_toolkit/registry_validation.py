@@ -1,309 +1,168 @@
-"""Validate the minimax rate registry YAML file.
-
-Default mode checks the fields required for v0.2.0 and later. Strict mode also
-requires recommended metadata fields used for mature registry entries.
-"""
+"""Structural checks only. Mathematical regression and proof review are separate."""
 
 from __future__ import annotations
 
 import argparse
+from pathlib import Path
 import re
 import sys
-from pathlib import Path
 
 import yaml
 
 
-REQUIRED_FIELDS = {
-    "model",
-    "parameter_class",
-    "target",
-    "loss",
-    "upper_bound",
-    "lower_bound",
-    "exactness",
-    "warnings",
-}
-
-RATE_FIELDS = {"risk_rate", "error_rate", "separation_rate", "regret_rate"}
-
-STRICT_FIELDS = {
-    "tags",
-    "risk_scale",
-    "source_status",
-    "theorem_anchor",
-    "applicability_checks",
-    "references",
-    "upper_blueprint",
-    "lower_blueprint",
-}
-
-LIST_FIELDS = {
-    "warnings",
-    "references",
-    "tags",
-    "applicability_checks",
-    "upper_blueprint",
-    "lower_blueprint",
-}
-
-VALID_RISK_SCALES = {"risk", "error", "separation", "regret", "mixed"}
-VALID_SOURCE_STATUS = {
-    "standard",
-    "textbook",
-    "paper",
-    "survey",
-    "heuristic",
-    "partial",
-}
-
-KEY_RE = re.compile(r"^[a-z][a-z0-9_]*$")
-
-LOWER_CONSTRUCTION_TERMS = {
-    "construct",
-    "packing",
-    "prior",
-    "submodel",
-    "perturb",
-    "mixture",
-    "points",
-    "hypercube",
-    "path",
-    "embed",
-    "place",
-    "build",
-    "bump",
-    "alternative",
-    "alternatives",
-}
-
-LOWER_SEPARATION_TERMS = {
-    "separation",
-    "separated",
-    "separate",
-    "target",
-    "loss",
-    "hamming",
-    "risk",
-    "error",
-    "differ",
-}
-
-LOWER_DISTANCE_TERMS = {
-    "kl",
-    "chi-square",
-    "hellinger",
-    "affinity",
-    "tv",
-    "total variation",
-    "information",
-    "likelihood",
-    "testing",
-    "bayes",
-    "fano",
-    "assouad",
-    "le cam",
-    "van trees",
-    "second moment",
-    "close",
-    "distance",
-}
-
-PARTIAL_CAVEAT_TERMS = {
-    "partial",
-    "depends",
-    "gap",
-    "assumption",
-    "heuristic",
-    "model-dependent",
-    "not a complete",
-    "check",
-}
-
-FUNCTIONAL_CAVEAT_TERMS = {
-    "risk",
-    "error",
-    "elbow",
-    "root-mse",
-    "squared",
-    "functional",
-    "regime",
-    "nonlinear",
-}
+DEFAULT_REGISTRY = Path("knowledge/registry.yaml")
+REQUIRED = {"model", "parameter_class", "target", "loss", "regime", "status"}
+RATE_FOR = {"estimation": "risk_rate", "testing": "separation_rate"}
+RATE_FIELDS = set(RATE_FOR.values())
+COMPLETE = {"exact", "order"}
+PARTIAL = {"gap", "reported", "upper_only", "lower_only"}
+STATUSES = COMPLETE | PARTIAL | {"infinite"}
+SIDES = {"upper", "lower"}
 
 
-def is_nonempty_string(value: object) -> bool:
+class RegistryLoader(yaml.SafeLoader):
+    """Prevent a later record or nested key from silently replacing evidence."""
+
+    def construct_mapping(self, node, deep=False):
+        keys = set()
+        for key_node, _ in node.value:
+            key = self.construct_object(key_node)
+            if not isinstance(key, str) or key in keys:
+                raise ValueError(f"invalid or duplicate key {key!r} at line {key_node.start_mark.line + 1}")
+            keys.add(key)
+        return super().construct_mapping(node, deep=deep)
+
+
+def load_registry(path: Path) -> dict:
+    data = yaml.load(path.read_text(encoding="utf-8"), Loader=RegistryLoader)
+    if not isinstance(data, dict) or not data:
+        raise ValueError("expected a nonempty mapping of records")
+    return data
+
+
+def _text(value: object) -> bool:
     return isinstance(value, str) and bool(value.strip())
 
 
-def contains_any(text: str, terms: set[str]) -> bool:
-    return any(term in text for term in terms)
+def proof_exists(directory: Path, link: str) -> bool:
+    name, marker, anchor = link.partition("#")
+    base = directory.resolve()
+    if re.fullmatch(r"topics/[a-z0-9_-]+\.md", name) and marker:
+        path = base / name
+    elif re.fullmatch(r"\.\./examples/problem_[0-9]{3}/solution\.md", name):
+        path = base.parent / name[3:]
+    else:
+        return False
+    # A symlink in any component would change the public proof location.
+    if path.resolve() != path or not path.is_file():
+        return False
+    if not marker:
+        return True
+    headings = re.findall(r"^#+ +(.+)$", path.read_text(encoding="utf-8"), re.M)
+    return bool(anchor) and any(
+        re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-") == anchor
+        for title in headings
+    )
 
 
-def validate_entry(key: str, entry: object, *, strict: bool) -> list[str]:
-    errors: list[str] = []
-
-    if not KEY_RE.match(key):
-        errors.append(f"{key}: key must be snake_case")
-
+def validate_entry(key: str, entry: object, *, strict: bool,
+                   directory: Path = DEFAULT_REGISTRY.parent) -> list[str]:
+    if not isinstance(key, str) or not re.fullmatch(r"[a-z][a-z0-9_]*", key):
+        return [f"{key}: invalid ID"]
     if not isinstance(entry, dict):
-        return [f"{key}: entry must be a mapping"]
+        return [f"{key}: expected a mapping"]
+    errors = []
+    for field in sorted(REQUIRED):
+        if not _text(entry.get(field)):
+            errors.append(f"missing or blank {field}")
+    status = entry.get("status")
+    if not isinstance(status, str) or status not in STATUSES:
+        return [f"{key}: invalid status"]
+    known = entry.get("known")
+    if not isinstance(known, list) or not all(map(_text, known)):
+        errors.append("known must list available information (possibly empty)")
+    kind = entry.get("kind")
+    if not isinstance(kind, str) or kind not in RATE_FOR:
+        return [f"{key}: invalid kind"]
+    field = RATE_FOR[kind]
+    rates = RATE_FIELDS.intersection(entry)
+    if status == "exact":
+        if not _text(entry.get("exactness")):
+            errors.append("exact status needs a constant-matching justification")
+    elif "exactness" in entry:
+        errors.append("exactness belongs only to exact results")
+    if status in COMPLETE:
+        if rates != {field} or not _text(entry.get(field)):
+            errors.append(f"{kind} requires only {field} as a nonempty rate")
+        elif entry[field].strip().lower() == "infinite":
+            errors.append("infinite risk requires infinite status")
+    elif status == "infinite":
+        if kind != "estimation" or rates != {"risk_rate"} or entry["risk_rate"] != "infinite":
+            errors.append("infinite status requires infinite risk")
+    elif rates or not _text(entry.get("gap")):
+        errors.append("unresolved records need a gap and no final rate")
+    if status not in PARTIAL and "gap" in entry:
+        errors.append("resolved status conflicts with gap")
 
-    missing = sorted(REQUIRED_FIELDS - entry.keys())
-    for field in missing:
-        errors.append(f"{key}: missing required field `{field}`")
-
-    if not any(field in entry for field in RATE_FIELDS):
-        errors.append(
-            f"{key}: must include at least one of "
-            + ", ".join(f"`{field}`" for field in sorted(RATE_FIELDS))
-        )
-
-    for field, value in entry.items():
-        if field in LIST_FIELDS:
-            if not isinstance(value, list) or not value:
-                errors.append(f"{key}: `{field}` must be a nonempty list")
-            elif not all(is_nonempty_string(item) for item in value):
-                errors.append(f"{key}: `{field}` must contain nonempty strings")
-        elif field in RATE_FIELDS or field in REQUIRED_FIELDS or field in STRICT_FIELDS:
-            if field not in LIST_FIELDS and not is_nonempty_string(value):
-                errors.append(f"{key}: `{field}` must be a nonempty string")
-
-    if strict:
-        for field in sorted(STRICT_FIELDS - entry.keys()):
-            errors.append(f"{key}: strict mode missing `{field}`")
-
-        risk_scale = entry.get("risk_scale")
-        if risk_scale is not None and risk_scale not in VALID_RISK_SCALES:
-            errors.append(
-                f"{key}: `risk_scale` must be one of "
-                + ", ".join(sorted(VALID_RISK_SCALES))
-            )
-
-        source_status = entry.get("source_status")
-        if source_status is not None and source_status not in VALID_SOURCE_STATUS:
-            errors.append(
-                f"{key}: `source_status` must be one of "
-                + ", ".join(sorted(VALID_SOURCE_STATUS))
-            )
-
-        risk_scale = entry.get("risk_scale")
-        if risk_scale == "mixed":
-            for field in ("risk_rate", "error_rate"):
-                if field not in entry:
-                    errors.append(f"{key}: mixed risk scale requires `{field}`")
-        elif risk_scale == "risk" and "risk_rate" not in entry:
-            errors.append(f"{key}: risk scale requires `risk_rate`")
-        elif risk_scale == "error" and "error_rate" not in entry:
-            errors.append(f"{key}: error scale requires `error_rate`")
-        elif risk_scale == "separation":
-            if "separation_rate" not in entry:
-                errors.append(f"{key}: separation scale requires `separation_rate`")
-            for field in ("risk_rate", "error_rate", "regret_rate"):
-                if field in entry:
-                    errors.append(
-                        f"{key}: separation scale should not include `{field}`"
-                    )
-        elif risk_scale == "regret" and "regret_rate" not in entry:
-            errors.append(f"{key}: regret scale requires `regret_rate`")
-
-        lower_text = " ".join(entry.get("lower_blueprint", [])).lower()
-        if lower_text:
-            if not contains_any(lower_text, LOWER_CONSTRUCTION_TERMS):
-                errors.append(
-                    f"{key}: lower_blueprint should name a construction, prior, "
-                    "packing, submodel, or perturbation"
-                )
-            if not contains_any(lower_text, LOWER_SEPARATION_TERMS):
-                errors.append(
-                    f"{key}: lower_blueprint should mention separation, loss, "
-                    "risk, error, target, or Hamming distance"
-                )
-            if not contains_any(lower_text, LOWER_DISTANCE_TERMS):
-                errors.append(
-                    f"{key}: lower_blueprint should mention a testing, Bayes, "
-                    "or distribution-distance control"
-                )
-
-        caveat_text = " ".join(
-            str(item)
-            for field in ("exactness", "warnings", "applicability_checks")
-            for item in (
-                entry.get(field, [])
-                if isinstance(entry.get(field), list)
-                else [entry.get(field, "")]
-            )
-        ).lower()
-        if source_status in {"partial", "heuristic"} and not contains_any(
-            caveat_text, PARTIAL_CAVEAT_TERMS
-        ):
-            errors.append(
-                f"{key}: partial or heuristic entries must state their caveat "
-                "in exactness, warnings, or applicability checks"
-            )
-
-        tags = set(entry.get("tags", []))
-        if "functional" in tags and not contains_any(
-            caveat_text, FUNCTIONAL_CAVEAT_TERMS
-        ):
-            errors.append(
-                f"{key}: functional entries should warn about risk scale, "
-                "error scale, elbow/regime behavior, or nonlinear structure"
-            )
-
-    return errors
-
-
-def load_registry(path: Path) -> dict[str, object]:
-    data = yaml.safe_load(path.read_text())
-    if not isinstance(data, dict):
-        raise ValueError(f"{path}: registry must be a mapping")
-    return data
+    required = {"upper_only": {"upper"}, "lower_only": {"lower"},
+                "infinite": {"lower"}}.get(status, SIDES)
+    if SIDES.intersection(entry) != required:
+        errors.append(f"expected evidence for {sorted(required)}")
+    reported = False
+    for side in sorted(required):
+        item = entry.get(side)
+        if not isinstance(item, dict) or not _text(item.get("method")):
+            errors.append(f"missing {side} method")
+            continue
+        evidence = item.get("evidence")
+        if evidence not in ("derived", "cited", "reported"):
+            errors.append(f"invalid {side} evidence")
+        if evidence == "reported":
+            reported = True
+        if evidence in ("cited", "reported") or "source" in item:
+            source = item.get("source")
+            if not _text(source) or re.search(r"\b(todo|tbd|unknown)\b", source, re.I):
+                errors.append(f"missing {side} source")
+            elif strict and not re.search(r"\b(?:theorem|proposition|lemma|corollary|page|p\.)\s*\d", source, re.I):
+                errors.append(f"missing {side} theorem or page locator")
+        if status in PARTIAL and not _text(item.get("bound")):
+            errors.append(f"missing {side} bound")
+        if status not in PARTIAL and "bound" in item:
+            errors.append(f"avoid duplicating the final rate under {side}")
+        proof = item.get("proof")
+        if not _text(proof) or (strict and not proof_exists(directory, proof)):
+            errors.append(f"missing or invalid {side} proof")
+        if strict and item.keys() - {"method", "proof", "evidence", "source", "bound"}:
+            errors.append(f"unexpected {side} fields")
+    if reported != (status == "reported"):
+        errors.append("reported evidence requires reported status and vice versa")
+    if strict and entry.keys() - REQUIRED - RATE_FIELDS - SIDES - {"kind", "known", "gap", "exactness"}:
+        errors.append("unexpected record fields")
+    return [f"{key}: {error}" for error in errors]
 
 
 def validate_registry(path: Path, *, strict: bool) -> list[str]:
     try:
         data = load_registry(path)
-    except Exception as exc:  # pragma: no cover - CLI error path
-        return [f"{path}: failed to parse YAML: {exc}"]
-
-    errors: list[str] = []
-    for key, entry in data.items():
-        if str(key).startswith("_"):
-            continue
-        errors.extend(validate_entry(str(key), entry, strict=strict))
-    return errors
-
-
-def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "path",
-        nargs="?",
-        default="examples/minimax_rate_registry.yaml",
-        help="Path to the registry YAML file.",
-    )
-    parser.add_argument(
-        "--strict",
-        action="store_true",
-        help="Require recommended metadata fields as well as required fields.",
-    )
-    return parser
+        return [
+            message for key, entry in data.items()
+            for message in validate_entry(key, entry, strict=strict, directory=path.parent)
+        ]
+    except (OSError, ValueError, RuntimeError, yaml.YAMLError) as exc:
+        return [f"{path}: {exc}"]
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = build_parser()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("path", nargs="?", type=Path, default=DEFAULT_REGISTRY)
+    parser.add_argument("--strict", action="store_true", help="check fields and proof paths")
     args = parser.parse_args(argv)
-
-    path = Path(args.path)
-    errors = validate_registry(path, strict=args.strict)
+    errors = validate_registry(args.path, strict=args.strict)
     if errors:
         for error in errors:
             print(f"ERROR: {error}", file=sys.stderr)
         return 1
-
-    mode = "strict" if args.strict else "default"
-    print(f"OK: {path} passed {mode} validation")
+    print(f"OK: {args.path} passed structural validation")
     return 0
 
 

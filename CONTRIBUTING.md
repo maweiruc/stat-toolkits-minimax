@@ -1,93 +1,54 @@
 # Contributing
 
-Thanks for improving the minimax rate toolkit. The project is
-documentation-first: the main contribution is a clearer, more auditable path
-from a statistical problem to an upper bound, a lower bound, and an exactness
-label.
+Maintain one authoritative proof per claim. Link to it from examples,
+methods and the [registry](knowledge/registry.yaml). Keep public examples
+separate from the private inbox. Run commands from the checkout root.
 
-## Contribution Types
+## New sources
 
-Useful contributions include:
+1. Keep personal working materials private. Record bibliographic details,
+   precise theorem locations and an independent summary in the
+   [source map](knowledge/sources.md). Do not copy long passages or add
+   personal filenames, paths or processing instructions.
+2. Reconstruct the experiment, available information, class, target, loss,
+   regime and quantifiers. Try each important example independently.
+   Compare the proof with the source, noting unsupported transfers,
+   differences in scale and missing assumptions. For long sources retain
+   a compact numbered index with method, theorem or open-question roles.
+3. Put reusable calculations under knowledge/topics, general methods under
+   methods, and only checked examples under examples. Follow the
+   [schema](knowledge/schema.md) for records. Label each side separately.
+   A conjecture does not qualify as a final rate.
+4. Add a targeted regression check or development task. Prefer an independent
+   numeric or algebraic calculation using real data from the registry and
+   a negative control that changes one condition or coefficient.
+5. Report what was checked, what was changed and what remains open.
 
-- new or corrected registry entries in `examples/minimax_rate_registry.yaml`;
-- proof blueprints for existing registry entries;
-- benchmark tasks in `examples/`;
-- theorem or method cards in `theory/`;
-- agent protocols, rubrics, or danger-zone checks in `agent/`;
-- worked inbox examples under `problems/latex_inbox/`.
+## Verification
 
-## Registry Entries
-
-When adding or editing a registry entry:
-
-1. Match the model, parameter class, target, loss, and regime exactly.
-2. Include at least one rate field: `risk_rate`, `error_rate`,
-   `separation_rate`, or `regret_rate`.
-3. Include both `upper_blueprint` and `lower_blueprint`.
-4. Add applicability checks and warnings.
-5. Use `source_status: partial` or `source_status: heuristic` when a theorem is
-   not a complete minimax result.
-
-Run:
+Use Python 3.10+ in a virtual environment:
 
 ```bash
+python3 -m pip install -e .
 python3 scripts/validate_rate_registry.py --strict
 python3 -m minimax_toolkit.registry_validation --strict
-python3 -m unittest discover -s tests
-```
-
-## Proof Standard
-
-A minimax-rate contribution should not stop at a formula. It should say:
-
-```text
-Observation model:
-Parameter class:
-Target:
-Loss:
-Rate:
-Upper-bound method:
-Lower-bound method:
-Applicability checks:
-Exactness:
-Proof completeness score:
-```
-
-Use `agent/minimax_maximal_proof_protocol.md` and
-`agent/minimax_lower_bound_playbook.md` for the expected proof ledger format.
-
-## Sources and References
-
-Public project files should cite papers, books, and lecture notes
-bibliographically. Do not depend on private working files, generated parsing
-outputs, or tool-specific local processing steps.
-
-If you use a new source to improve the toolkit:
-
-1. Add independently written summaries, derivations, examples, or cards.
-2. Cite the source in `theory/minimax_references.md` when useful.
-3. Do not copy long passages.
-4. Do not add private source files to the repository.
-
-The `references/` folder is a private local workspace. Only
-`references/README.md` should be tracked.
-
-## Privacy and Hygiene
-
-Before opening a pull request or pushing publicly, check:
-
-```bash
+minimax-validate --strict
+minimax-validate knowledge/registry.yaml --strict
+python3 scripts/validate_project_hygiene.py
+python3 -m unittest discover -s tests -v
+git diff --check
 git status --short --ignored
 git ls-files references
 ```
 
-Expected behavior:
+Structural validation checks records and links. Mathematical tests check
+selected formulas, scales and assumptions. Review each proof manually.
+Measure solver performance separately with [independent evaluation](benchmarks/README.md).
+The console script validates a checkout file; the wheel does not bundle
+the knowledge directory. Use an explicit path outside the repository.
 
-- only `references/README.md` is tracked under `references/`;
-- local PDFs, notes, converted files, and historical projects stay ignored;
-- no secrets, tokens, private paths, or personal data are committed.
-
-## CI
-
-GitHub Actions runs the registry validator and unit tests on pushes and pull
-requests. A contribution should keep CI green.
+Preserve the original worked questions. For the public 003 export, update
+Markdown and standalone TeX together, compile twice with pdflatex in a
+temporary output directory and inspect the resulting pages. Do not add
+personal exports. Only the reference guide and the inbox guide and templates
+are public in their respective workspaces. Review staged changes before sharing.

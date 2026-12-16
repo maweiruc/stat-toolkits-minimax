@@ -21,15 +21,24 @@ build/
 dist/
 *.egg-info/
 
-# Optional compiled solution artifacts.
-problems/latex_inbox/**/*.aux
-problems/latex_inbox/**/*.out
-problems/latex_inbox/**/*.toc
-problems/latex_inbox/**/*.fls
-problems/latex_inbox/**/*.fdb_latexmk
-problems/latex_inbox/**/*.synctex.gz
-problems/latex_inbox/**/solution.pdf
-!problems/latex_inbox/problem_003/solution.pdf
+# Personal problems and all generated outputs are private by default.
+problems/**
+!problems/latex_inbox/
+!problems/latex_inbox/README.md
+!problems/latex_inbox/_templates/
+!problems/latex_inbox/_templates/problem.tex
+!problems/latex_inbox/_templates/notes.md
+!problems/latex_inbox/_templates/solution.md
+
+# Public examples have exactly one reviewed PDF export.
+*.aux
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+solution.pdf
+!examples/problem_003/solution.pdf
 
 # Optional local source/reference archives.
 references/*

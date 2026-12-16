@@ -1,258 +1,117 @@
 #!/usr/bin/env python3
-"""Validate public-repository hygiene for the minimax toolkit."""
+"""Check the prospective public tree without reading ignored personal files."""
 
-from __future__ import annotations
-
+from pathlib import Path
+from urllib.parse import unquote
+import re
 import subprocess
 import sys
-from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-
-PUBLIC_DIRS = [
-    "agent",
-    "examples",
-    "theory",
-    "problems",
-    "minimax_toolkit",
-    "scripts",
-    "tests",
-    ".github",
-]
-
-PUBLIC_FILES = [
-    ".gitignore",
-    "AGENTS.md",
-    "CHANGELOG.md",
-    "CONTRIBUTING.md",
-    "LICENSE",
-    "MANUAL.md",
-    "README.md",
-    "TRIAL_GUIDE.md",
-    "VERSION.md",
-    "pyproject.toml",
+INBOX = "problems/latex_inbox/"
+PUBLIC_INPUTS = {
     "references/README.md",
-]
-
-BANNED_PUBLIC_STRINGS = [
-    "references/robins_paper",
-    "references/wasserman_lecture",
-    "references/ryantibs_lecture",
-    "references/tsybakov_book",
-    "references/eif_toolkit_reference",
-    "Download.pdf",
-    "PyMuPDF",
-    "MinerU",
-    "OCR",
-    "/Users/wma",
-]
-
-OLD_MODE_STRINGS = [
-    "Fast mode",
-    "Comparison mode",
-    "Research mode",
-    "Maximal proof mode",
-    "fast known-result",
-    "hard/research mode",
-    "comparison/hard mode",
-    "research mode",
-    "maximal proof mode",
-]
-
-REQUIRED_FILES = [
-    "agent/minimax_problem_artifacts.md",
-    "agent/minimax_rate_triage.md",
-    "agent/minimax_maximal_proof_protocol.md",
-    "agent/minimax_final_report_template.md",
-    "agent/minimax_research_problem_protocol.md",
-    "examples/minimax_rate_registry.yaml",
-    "examples/research_discovery_worked_example.md",
-    "theory/robins_semiparametric_minimax_cards.md",
-    "problems/latex_inbox/_templates/notes.md",
-    "problems/latex_inbox/_templates/solution.md",
-    "problems/latex_inbox/problem_003/solution.tex",
-    "problems/latex_inbox/problem_003/solution.pdf",
-    "references/README.md",
-]
-
-WORKED_PROBLEMS = {
-    "problems/latex_inbox/problem_001": "Known",
-    "problems/latex_inbox/problem_002": "Hard",
-    "problems/latex_inbox/problem_003": "Research-Discovery",
+    INBOX + "README.md",
+    *(INBOX + "_templates/" + name for name in ("problem.tex", "notes.md", "solution.md")),
 }
-
-PROBLEM_TEMPLATE_TRACKED_FILES = ["problems/latex_inbox/problem_004/problem.tex"]
-
-ALLOWED_SOLUTION_PDFS = {
-    "problems/latex_inbox/problem_003/solution.pdf",
+EXPORT = "examples/problem_003/solution.pdf"
+REQUIRED = PUBLIC_INPUTS | {
+    "README.md", "AGENTS.md", "CONTRIBUTING.md", "knowledge/registry.yaml",
+    "knowledge/schema.md", "knowledge/sources.md", "benchmarks/tasks.md",
+    EXPORT, "examples/problem_003/solution.tex",
+    *(f"examples/problem_{i:03d}/{name}" for i in range(1, 4)
+      for name in ("problem.tex", "notes.md", "solution.md")),
 }
-
-NOTES_REQUIRED_STRINGS = [
-    "Solution file:",
-    "solution.md",
-    "Optional TeX file:",
-    "Optional PDF file:",
-    "Candidate/final rate",
-    "Upper-bound route",
-    "Lower-bound route",
-    "Danger zones",
-    "Final statement snapshot",
-]
-
-SOLUTION_REQUIRED_STRINGS = [
-    "Problem solution",
-    "Normalized problem",
-    "Minimax risk",
-    "Upper-bound",
-    "Lower-bound",
-    "Theorem",
-    "Final statement",
-    "Optional exports",
-]
+PRIVATE = re.compile(
+    r"(?:/(?:Users|home)/[^/\s]+/|[A-Za-z]:\\Users\\[^\\\s]+\\|"
+    r"references/(?!README\.md\b)[a-zA-Z0-9_.-]+|"
+    r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|"
+    r"\b(?:gh[pousr]_|sk-)[A-Za-z0-9_-]{20,})"
+)
+LINK = re.compile(r"\]\(([^)\n]+)\)")
 
 
-def public_text_files() -> list[Path]:
-    files: list[Path] = []
-    for name in PUBLIC_FILES:
-        path = ROOT / name
-        if path.exists():
-            files.append(path)
-    for dirname in PUBLIC_DIRS:
-        base = ROOT / dirname
-        if not base.exists():
-            continue
-        for path in base.rglob("*"):
-            if path.is_file() and path.suffix in {".md", ".py", ".yaml", ".yml", ".tex", ".toml"}:
-                files.append(path)
-    return sorted(set(files))
+def git_files(*args: str) -> set[str]:
+    result = subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True)
+    return set(result.stdout.decode().rstrip("\0").split("\0")) - {""}
 
 
-def git_ls_files(*args: str) -> list[str]:
-    result = subprocess.run(
-        ["git", "ls-files", *args],
-        cwd=ROOT,
-        check=True,
-        text=True,
-        stdout=subprocess.PIPE,
+def allowed(name: str) -> bool:
+    if name.startswith(("references/", "problems/")):
+        return name in PUBLIC_INPUTS
+    return not name.lower().endswith(".pdf") or name == EXPORT
+
+
+def valid_link(path: Path, link: str) -> bool:
+    if link.startswith(("https://", "http://", "mailto:")):
+        return True
+    name, marker, anchor = unquote(link).partition("#")
+    target = (path.parent / name).resolve() if name else path
+    if not target.is_relative_to(ROOT) or not target.exists():
+        return False
+    if not allowed(target.relative_to(ROOT).as_posix()):
+        return False
+    if not marker:
+        return True
+    if target.suffix != ".md":
+        return False
+    headings = re.findall(r"^#+ +(.+)$", target.read_text(encoding="utf-8"), re.M)
+    return bool(anchor) and any(
+        re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-") == anchor
+        for title in headings
     )
-    return [line for line in result.stdout.splitlines() if line]
 
 
 def main() -> int:
-    errors: list[str] = []
-
-    for relpath in REQUIRED_FILES:
-        if not (ROOT / relpath).is_file():
-            errors.append(f"missing required public file: {relpath}")
-
-    tracked_references = git_ls_files("references")
-    if tracked_references != ["references/README.md"]:
-        errors.append(
-            "references tracking mismatch: expected only references/README.md, "
-            f"got {tracked_references}"
-        )
-
-    tracked_solution_pdfs = [
-        path
-        for path in git_ls_files("problems/latex_inbox")
-        if path.endswith("/solution.pdf")
-    ]
-    unexpected_pdfs = [
-        path for path in tracked_solution_pdfs if path not in ALLOWED_SOLUTION_PDFS
-    ]
-    if unexpected_pdfs:
-        errors.append(
-            "solution.pdf files should not be tracked by default: "
-            f"{unexpected_pdfs}"
-        )
-    for relpath in ALLOWED_SOLUTION_PDFS:
-        path = ROOT / relpath
-        if not path.exists():
-            errors.append(f"missing allowed solution PDF: {relpath}")
-        elif path.stat().st_size == 0:
-            errors.append(f"{relpath}: solution.pdf is empty")
-
-    existing_solution_tex = sorted(
-        ROOT.glob("problems/latex_inbox/problem_*/solution.tex")
-    )
-    for path in existing_solution_tex:
-        relpath = path.relative_to(ROOT).as_posix()
-        text = path.read_text(errors="replace")
-        if not text.strip():
-            errors.append(f"{relpath}: solution.tex is empty")
-        if "\\begin{document}" not in text:
-            errors.append(f"{relpath}: solution.tex should be standalone")
-
-    tracked_solution_tex = [
-        path
-        for path in git_ls_files("problems/latex_inbox")
-        if path.endswith("/solution.tex")
-    ]
-    for relpath in tracked_solution_tex:
-        text = (ROOT / relpath).read_text(errors="replace")
-        if not text.strip():
-            errors.append(f"{relpath}: tracked solution.tex is empty")
-        if "\\begin{document}" not in text:
-            errors.append(f"{relpath}: tracked solution.tex should be standalone")
-
-    for path in public_text_files():
-        rel = path.relative_to(ROOT).as_posix()
-        if rel == "scripts/validate_project_hygiene.py":
+    errors = []
+    files = git_files("ls-files", "-z", "--cached", "--others", "--exclude-standard")
+    files -= git_files("ls-files", "-z", "--deleted")
+    for name in sorted(REQUIRED - files):
+        errors.append(f"missing public file: {name}")
+    for name in sorted(files):
+        path = ROOT / name
+        if not allowed(name) or path.is_symlink():
+            errors.append("unexpected personal workspace file, PDF or symlink in public tree")
             continue
-        text = path.read_text(errors="replace")
-        for needle in BANNED_PUBLIC_STRINGS:
-            if needle in text:
-                errors.append(f"{rel}: banned private/tool string `{needle}`")
-        for needle in OLD_MODE_STRINGS:
-            if needle in text:
-                errors.append(f"{rel}: old mode wording `{needle}`")
-
-    tracked_problem_004 = git_ls_files("problems/latex_inbox/problem_004")
-    if tracked_problem_004 != PROBLEM_TEMPLATE_TRACKED_FILES:
-        errors.append(
-            "problem_004 tracking mismatch: expected only "
-            f"{PROBLEM_TEMPLATE_TRACKED_FILES}, got {tracked_problem_004}"
-        )
-
-    for problem_dir, mode in WORKED_PROBLEMS.items():
-        notes_path = ROOT / problem_dir / "notes.md"
-        solution_path = ROOT / problem_dir / "solution.md"
-        if not notes_path.exists():
-            errors.append(f"missing worked problem notes: {notes_path.relative_to(ROOT)}")
+        if name == EXPORT:
+            data = path.read_bytes()
+            if not data.startswith(b"%PDF-") or b"%%EOF" not in data[-1024:]:
+                errors.append(f"{name}: invalid PDF export")
             continue
-        if not solution_path.exists():
-            errors.append(
-                f"missing worked problem solution: {solution_path.relative_to(ROOT)}"
-            )
+        if path.suffix not in {".md", ".py", ".yaml", ".yml", ".tex", ".toml"} and path.name != ".gitignore":
             continue
+        text = path.read_text(encoding="utf-8")
+        if PRIVATE.search(text):
+            errors.append(f"{name}: possible private path or credential")
+        if path.suffix == ".md":
+            for link in LINK.findall(text):
+                if not valid_link(path, link):
+                    errors.append(f"{name}: broken or private document link")
+        if name.endswith("/solution.tex"):
+            for token in (r"\documentclass", r"\begin{document}", r"\end{document}"):
+                if token not in text:
+                    errors.append(f"{name}: expected standalone LaTeX")
+                    break
+        if name.startswith("examples/") and name.endswith("/solution.md"):
+            for keyword in ("upper bound", "lower bound", "sources"):
+                if keyword not in text.lower():
+                    errors.append(f"{name}: missing {keyword}")
+        if name.startswith("examples/") and name.endswith("/notes.md") and "(solution.md)" not in text:
+            errors.append(f"{name}: missing solution link")
 
-        text = notes_path.read_text(errors="replace")
-        if f"```text\n{mode}\n```" not in text:
-            errors.append(
-                f"{notes_path.relative_to(ROOT)}: expected mode block `{mode}`"
-            )
-        if "Maximal Proof Principle" not in text:
-            errors.append(
-                f"{notes_path.relative_to(ROOT)}: missing Maximal Proof Principle"
-            )
-        for needle in NOTES_REQUIRED_STRINGS:
-            if needle not in text:
-                errors.append(f"{notes_path.relative_to(ROOT)}: missing `{needle}`")
-
-        solution_text = solution_path.read_text(errors="replace")
-        for needle in SOLUTION_REQUIRED_STRINGS:
-            if needle not in solution_text:
-                errors.append(
-                    f"{solution_path.relative_to(ROOT)}: missing `{needle}`"
-                )
-
+    probes = {str(Path("references") / "local" / "sample.pdf"), INBOX + "problem_004/problem.tex",
+              INBOX + "problem_099/solution.md", INBOX + "problem_099/notes.md"}
+    result = subprocess.run(["git", "check-ignore", "--no-index", "-z", "--stdin"],
+                            cwd=ROOT, input="\0".join(sorted(probes)) + "\0",
+                            text=True, capture_output=True)
+    if result.returncode or set(result.stdout.rstrip("\0").split("\0")) != probes:
+        errors.append("personal problem or reference paths not ignored")
+    for error in errors:
+        print(f"ERROR: {error}", file=sys.stderr)
     if errors:
-        for error in errors:
-            print(f"ERROR: {error}", file=sys.stderr)
         return 1
-
-    print("OK: project hygiene checks passed")
+    print("OK: public files, local links, example exports and ignore rules")
     return 0
 
 

@@ -1,0 +1,408 @@
+# One record per experiment and conclusion. See schema.md.
+normal_mean_known_variance:
+  kind: estimation
+  model: iid Gaussian location with variance sigma^2
+  known: [sigma]
+  parameter_class: all real means
+  target: theta
+  loss: squared error
+  regime: n >= 1, sigma > 0
+  risk_rate: sigma^2 / n
+  status: exact
+  exactness: The Gaussian prior risk tends to the constant sample mean risk as prior variance diverges.
+  upper: {method: constant sample mean risk, evidence: derived, proof: topics/estimation.md#gaussian-location}
+  lower: {method: diffuse normal prior, evidence: derived, proof: topics/estimation.md#gaussian-location}
+
+parametric_d_dimensional_mean:
+  kind: estimation
+  model: iid Gaussian location with covariance sigma^2 I_d
+  known: [sigma, d]
+  parameter_class: unrestricted R^d
+  target: theta
+  loss: squared Euclidean norm
+  regime: n >= 1, d >= 1 may grow, sigma > 0
+  risk_rate: sigma^2 d / n
+  status: exact
+  exactness: The Gaussian prior risk tends to the constant sample mean risk as prior variance diverges.
+  upper: {method: sample mean and trace, evidence: derived, proof: topics/estimation.md#gaussian-location}
+  lower: {method: diffuse product normal prior, evidence: derived, proof: topics/estimation.md#gaussian-location}
+
+holder_regression_global_l2:
+  kind: estimation
+  model: iid uniform design or equally spaced full Cartesian grid of right endpoints on unit cube with independent Gaussian noise
+  known: [design, beta]
+  parameter_class: isotropic Holder ball of fixed positive radius
+  target: f
+  loss: expected integrated squared Lebesgue error
+  regime: fixed beta > 0 and d, fixed positive variance, n = N^d on grid
+  risk_rate: n^{-2 beta / (2 beta + d)}
+  status: order
+  upper: {method: cell polynomials with stable Gram matrices, evidence: derived, proof: ../examples/problem_001/solution.md}
+  lower: {method: Assouad neighbor KL or Fano whole-code KL, evidence: derived, proof: ../examples/problem_001/solution.md}
+
+holder_regression_pointwise:
+  kind: estimation
+  model: iid uniform design on unit cube with independent Gaussian noise
+  known: [design, beta, x0]
+  parameter_class: isotropic Holder ball of fixed positive radius
+  target: f(x0) at a fixed interior point
+  loss: squared error
+  regime: fixed beta > 0 and d, fixed positive variance
+  risk_rate: n^{-2 beta / (2 beta + d)}
+  status: order
+  upper: {method: local projection at x0, evidence: derived, proof: topics/estimation.md#pointwise-and-uniform-regression}
+  lower: {method: single local bump versus zero, evidence: derived, proof: topics/estimation.md#pointwise-and-uniform-regression}
+
+holder_regression_sup_norm:
+  kind: estimation
+  model: iid uniform design on unit cube with independent Gaussian noise
+  known: [design, beta]
+  parameter_class: isotropic Holder ball of fixed positive radius
+  target: f
+  loss: expected squared sup norm
+  regime: fixed beta > 0 and d, fixed positive variance
+  risk_rate: (log n / n)^{2 beta / (2 beta + d)}
+  status: order
+  upper: {method: Bernstein maximum over cell coefficients, evidence: derived, proof: topics/estimation.md#pointwise-and-uniform-regression}
+  lower: {method: Fano over possible locations of one bump, evidence: derived, proof: topics/estimation.md#pointwise-and-uniform-regression}
+
+quadratic_regression_uniform_known_variance:
+  kind: estimation
+  model: iid uniform design on unit cube and independent iid Gaussian noise
+  known: [uniform_design, variance, weight]
+  parameter_class: bounded Holder ball containing small constants
+  target: integral w f^2 dx
+  loss: squared error
+  regime: fixed d and beta > 0, fixed positive variance, fixed bounded nonnegative w with positive integral
+  risk_rate: n^{-1}
+  status: order
+  upper: {method: average weighted debiased squares, evidence: derived, proof: ../examples/problem_003/solution.md}
+  lower: {method: local constant path, evidence: derived, proof: ../examples/problem_003/solution.md}
+
+quadratic_null_weight:
+  kind: estimation
+  model: regression on unit cube
+  known: [weight]
+  parameter_class: bounded measurable f
+  target: integral w f^2 dx
+  loss: squared error
+  regime: bounded w zero Lebesgue almost everywhere
+  risk_rate: "0"
+  status: exact
+  exactness: The target vanishes identically and zero attains the nonnegative lower bound.
+  upper: {method: zero estimator, evidence: derived, proof: ../examples/problem_003/solution.md}
+  lower: {method: nonnegative loss, evidence: derived, proof: ../examples/problem_003/solution.md}
+
+quadratic_grid_integral:
+  kind: estimation
+  model: fixed equally spaced Cartesian grid of right endpoints on the unit cube with iid Gaussian noise
+  known: [grid, variance, weight, beta]
+  parameter_class: bounded Holder ball containing small constants
+  target: integral w f^2 dx
+  loss: squared error
+  regime: n=N^d, fixed d and beta > 0, fixed positive variance, fixed bounded nonnegative w with positive integral and known cell polynomial integrals
+  risk_rate: n^{-1} vee n^{-2 beta / d}
+  status: order
+  upper: {method: local tensor interpolation of debiased squares, evidence: derived, proof: ../examples/problem_003/solution.md}
+  lower: {method: invisible grid perturbation and constant path, evidence: derived, proof: ../examples/problem_003/solution.md}
+
+quadratic_grid_average:
+  kind: estimation
+  model: fixed equally spaced Cartesian grid of right endpoints on the unit cube with iid Gaussian noise
+  known: [grid, variance]
+  parameter_class: bounded Holder ball containing small constants
+  target: grid average of f(x_i)^2
+  loss: squared error
+  regime: n=N^d, fixed d and beta > 0, fixed positive variance
+  risk_rate: n^{-1}
+  status: order
+  upper: {method: average debiased squares, evidence: derived, proof: ../examples/problem_003/solution.md}
+  lower: {method: constant path, evidence: derived, proof: ../examples/problem_003/solution.md}
+
+quadratic_random_unknown_variance:
+  kind: estimation
+  model: iid random design and noise over the full P_cv class of Shen et al.
+  known: [class_bounds, beta]
+  parameter_class: their univariate Holder ball, unknown design and variance
+  target: integral f^2 dP_X
+  loss: squared error
+  regime: >-
+    d=1, beta > 0, w=1, Section 2 on [0,1], bounded variance, standardized
+    fourth moment cap >= 3 admitting Gaussian errors, fixed bounds admitting
+    the Section 5 lower submodels including the varying designs for beta < 1/4
+  risk_rate: n^{-1} vee n^{-8 beta / (4 beta + 1)}
+  status: order
+  upper: {method: empirical second moment minus variance estimate, evidence: cited, source: "Shen et al. (2020), Theorem 1 and Proposition 9", proof: ../examples/problem_003/solution.md}
+  lower: {method: variance reduction plus constant submodel, evidence: cited, source: "Shen et al. (2020), Theorem 2 (Section 5) and Proposition 9", proof: ../examples/problem_003/solution.md}
+
+density_estimation_l2:
+  kind: estimation
+  model: iid density on unit cube
+  known: [beta, d]
+  parameter_class: bounded Holder densities with room around the uniform density
+  target: density
+  loss: integrated squared Lebesgue error
+  regime: fixed radius > 1, beta > 0 and d fixed
+  risk_rate: n^{-2 beta / (2 beta + d)}
+  status: order
+  upper: {method: empirical projection coefficients, evidence: derived, proof: topics/estimation.md#density-estimation}
+  lower: {method: Assouad with mass-preserving bumps, evidence: derived, proof: topics/estimation.md#density-estimation}
+
+sobolev_white_noise_l2_pinsker:
+  kind: estimation
+  model: independent Gaussian sequence with standard deviation epsilon
+  known: [epsilon, beta]
+  parameter_class: sum j^{2 beta} theta_j^2 <= L^2
+  target: sequence
+  loss: squared l2 norm
+  regime: epsilon tends to zero, fixed positive L and beta, no sharp constant claimed
+  risk_rate: epsilon^{4 beta / (2 beta + 1)}
+  status: order
+  upper: {method: frequency cutoff, evidence: derived, proof: topics/estimation.md#ellipsoid-estimation}
+  lower: {method: signs on retained frequencies, evidence: derived, proof: topics/estimation.md#ellipsoid-estimation}
+
+sobolev_regression_random_x_l2:
+  kind: estimation
+  model: iid uniform torus design and independent Gaussian noise
+  known: [uniform_design, s]
+  parameter_class: periodic Fourier Sobolev ball
+  target: f
+  loss: integrated squared Lebesgue error
+  regime: fixed s > 0 and d, fixed positive radius and variance
+  risk_rate: n^{-2 s / (2 s + d)}
+  status: order
+  upper: {method: unbiased Fourier series, evidence: derived, proof: topics/estimation.md#sobolev-design}
+  lower: {method: orthogonal sign hypercube, evidence: derived, proof: topics/estimation.md#sobolev-design}
+
+sobolev_regression_fixed_grid_l2:
+  kind: estimation
+  model: full regular torus lattice and independent Gaussian noise
+  known: [grid, s]
+  parameter_class: periodic Fourier Sobolev ball with continuous representative
+  target: f
+  loss: integrated squared Lebesgue error
+  regime: 2s > d, n=N^d, fixed positive radius and variance, fixed s and d
+  risk_rate: n^{-2 s / (2 s + d)}
+  status: order
+  upper: {method: discrete Fourier transform with alias bias, evidence: derived, proof: topics/estimation.md#sobolev-design}
+  lower: {method: signs below Nyquist, evidence: derived, proof: topics/estimation.md#sobolev-design}
+
+sobolev_grid_low_smoothness:
+  kind: estimation
+  model: full regular torus lattice and independent Gaussian noise
+  known: [grid, s]
+  parameter_class: continuous periodic functions in a Fourier Sobolev ball
+  target: f
+  loss: integrated squared Lebesgue error
+  regime: 0 < 2s <= d, n=N^d, fixed positive radius and variance, fixed s and d
+  risk_rate: "1"
+  status: order
+  upper: {method: zero estimator, evidence: derived, proof: topics/estimation.md#sobolev-design}
+  lower: {method: invisible high-frequency trigonometric polynomials, evidence: derived, proof: topics/estimation.md#sobolev-design}
+
+sparse_normal_means_l2:
+  kind: estimation
+  model: independent Gaussian coordinates with common variance sigma^2
+  known: [s, p]
+  parameter_class: vectors with at most s nonzeros
+  target: theta
+  loss: squared Euclidean norm
+  regime: 1 <= s <= p, sigma > 0
+  risk_rate: sigma^2 s log(ep/s)
+  status: order
+  upper: {method: "apply 002 to sqrt(p) times the observations with X=sqrt(p) I, n=p, variance p sigma^2", evidence: derived, proof: ../examples/problem_002/solution.md}
+  lower: {method: same rescaling and block packing or known support, evidence: derived, proof: ../examples/problem_002/solution.md}
+
+sparse_linear_regression_parameter_l2:
+  kind: estimation
+  model: fixed design with iid Gaussian noise of variance sigma^2
+  known: [X, s]
+  parameter_class: at most s nonzeros and unrestricted amplitudes
+  target: coefficients
+  loss: squared Euclidean norm
+  regime: 1 <= s <= p, two-sided 2s-sparse isometry with fixed positive constants
+  risk_rate: sigma^2 s log(ep/s) / n
+  status: order
+  upper: {method: best subsets plus lower sparse eigenvalue, evidence: derived, proof: ../examples/problem_002/solution.md}
+  lower: {method: block packing and upper sparse eigenvalue, evidence: derived, proof: ../examples/problem_002/solution.md}
+
+sparse_linear_regression_prediction:
+  kind: estimation
+  model: fixed design with iid Gaussian noise of variance sigma^2
+  known: [X, s]
+  parameter_class: at most s nonzeros and unrestricted amplitudes
+  target: X beta
+  loss: squared Euclidean prediction error divided by n
+  regime: 1 <= s <= p, two-sided 2s-sparse isometry with fixed positive constants
+  risk_rate: sigma^2 s log(ep/s) / n
+  status: order
+  upper: {method: best subsets and maximum projected noise moment, evidence: derived, proof: ../examples/problem_002/solution.md}
+  lower: {method: block packing with prediction separation, evidence: derived, proof: ../examples/problem_002/solution.md}
+
+low_rank_matrix_denoising_frobenius:
+  kind: estimation
+  model: all entries observed with additive iid centered Gaussian noise of variance sigma^2
+  known: [r, dimensions]
+  parameter_class: d1 by d2 matrices of rank at most r
+  target: matrix
+  loss: squared Frobenius norm without normalization
+  regime: 1 <= r <= min(d1,d2), sigma > 0, dimensions may grow
+  risk_rate: sigma^2 r (d1 + d2)
+  status: order
+  upper: {method: rank truncation and Gaussian spectral norm, evidence: derived, proof: topics/estimation.md#low-rank}
+  lower: {method: unrestricted rectangular subspace, evidence: derived, proof: topics/estimation.md#low-rank}
+
+matrix_completion_frobenius_normalized:
+  kind: estimation
+  model: m iid uniform entry draws with replacement and independent Gaussian noise
+  known: [locations, B, r]
+  parameter_class: rank at most r and entries bounded in absolute value by B
+  target: matrix
+  loss: squared Frobenius norm divided by D=d1*d2
+  regime: D > 1, r >= 1, B > 0, no incoherence
+  status: gap
+  upper: {method: zero estimator, bound: B^2, evidence: derived, proof: topics/estimation.md#completion}
+  lower: {method: unseen spike, bound: B^2 (1-1/D)^m / (4D), evidence: derived, proof: topics/estimation.md#completion}
+  gap: Need bounds tracking rank and noisy sampling beyond the invisible spike event.
+
+nonparametric_testing_sobolev_l2:
+  kind: testing
+  model: independent d-dimensional Gaussian sequence with noise variance 1/n
+  known: [noise, beta, radius]
+  parameter_class: Sobolev ellipsoid with weights ||j||^{2 beta}
+  target: test zero against alternatives separated in l2 norm
+  loss: both testing errors at most 1/4
+  regime: fixed beta > 0 and d, fixed positive radius
+  separation_rate: n^{-2 beta / (4 beta + d)}
+  status: order
+  upper: {method: threshold truncated energy, evidence: derived, proof: topics/testing.md#sobolev-sequence}
+  lower: {method: second moment of sign mixture, evidence: derived, proof: topics/testing.md#sobolev-sequence}
+
+multinomial_uniformity_testing_l1:
+  kind: testing
+  model: iid categorical on d cells
+  known: [d]
+  parameter_class: probability simplex
+  target: test uniformity against L1 alternatives
+  loss: both testing errors at most 1/4
+  regime: d >= 2, sqrt(d)/n tends to zero
+  separation_rate: d^{1/4} / sqrt(n)
+  status: order
+  upper: {method: pair collisions, evidence: derived, proof: topics/testing.md#discrete-uniformity}
+  lower: {method: paired signs against uniform, evidence: derived, proof: topics/testing.md#discrete-uniformity}
+
+holder_density_uniformity_testing_l1:
+  kind: testing
+  model: iid density on unit cube
+  known: [s, d]
+  parameter_class: Holder densities of fixed radius > 1
+  target: test uniformity against L1 alternatives
+  loss: both testing errors at most 1/4
+  regime: fixed s > 0 and d
+  separation_rate: n^{-2 s / (4 s + d)}
+  status: order
+  upper: {method: cell polynomial projection U-statistic, evidence: derived, proof: topics/testing.md#continuous-uniformity}
+  lower: {method: mixture of mean-zero bumps, evidence: derived, proof: topics/testing.md#continuous-uniformity}
+
+classification_margin_smoothness:
+  kind: estimation
+  model: iid binary classification over the full strong density class P_Sigma
+  known: [beta, d, class_bounds]
+  parameter_class: Holder regression and margin condition of Audibert and Tsybakov
+  target: Bayes classifier
+  loss: expected excess misclassification risk
+  regime: fixed alpha and beta positive, alpha beta <= d, fixed d, class constants admitting the nondegenerate hypercube
+  risk_rate: n^{-beta (1 + alpha) / (2 beta + d)}
+  status: order
+  upper: {method: local polynomial plug-in with exponential tail, evidence: cited, source: "Audibert and Tsybakov (2007), Theorem 3.3", proof: topics/estimation.md#classification}
+  lower: {method: hypercube with varying marginal support, evidence: derived, source: "Audibert and Tsybakov (2007), Theorem 3.5", proof: topics/estimation.md#classification}
+
+epsilon_contaminated_mean:
+  kind: estimation
+  model: iid from (1-epsilon)P + epsilon Q
+  known: [epsilon, covariance_bound]
+  parameter_class: clean covariance bounded above, unrestricted mean and Q
+  target: clean mean
+  loss: expected squared Euclidean error
+  regime: each finite n with 0 < epsilon < 1
+  risk_rate: infinite
+  status: infinite
+  lower: {method: all observations from identical contaminant, evidence: derived, proof: topics/estimation.md#contamination}
+
+mar_known_propensity:
+  kind: estimation
+  model: "iid (Z,A,AY), A independent of Y given Z"
+  known: [propensity]
+  parameter_class: uniformly bounded Y including constant Bernoulli regression
+  target: E Y
+  loss: squared error
+  regime: fixed positive lower bound on propensity
+  risk_rate: n^{-1}
+  status: order
+  upper: {method: inverse weighting, evidence: derived, proof: topics/semiparametric.md#known-propensity}
+  lower: {method: Bernoulli submodel and data processing, evidence: derived, proof: topics/semiparametric.md#known-propensity}
+
+missing_at_random_mean_response_holder_nuisance:
+  kind: estimation
+  model: "iid (Z,A,AY), binary Y and A independent given Z, unknown propensity"
+  known: [smoothness, class_bounds]
+  parameter_class: "unit cube, inverse propensity a, regression b and g=f_Z/a in Holder balls of orders alpha,beta,gamma, interior probabilities and g bounded away from zero"
+  target: E Y
+  loss: squared error
+  regime: fixed d and positive orders, alpha + beta < d/2, strict (3.1) gamma/(2 gamma + d) > max(alpha,beta)/d times (d - 2 alpha - 2 beta)/(d + 2 alpha + 2 beta), fixed bounds admitting the mixture submodel
+  risk_rate: n^{-4 (alpha + beta) / (2 alpha + 2 beta + d)}
+  status: order
+  upper: {method: sample-split block inverse with truncated high pairs, evidence: derived, proof: topics/semiparametric.md#upper-conditions}
+  lower: {method: paired mixtures with g=1/2, evidence: cited, source: "Robins et al. (2009), Theorem 3.1", proof: topics/semiparametric.md#missing-response}
+
+expected_conditional_covariance_holder_nuisance:
+  kind: estimation
+  model: "iid (Z,A,Y), binary with unrestricted conditional association"
+  known: [smoothness, class_bounds]
+  parameter_class: "unit cube, both regression means and design density in Holder balls of orders alpha,beta,gamma, interior means and density bounded away from zero"
+  target: E cov(Y,A given Z)
+  loss: squared error
+  regime: fixed d and positive orders, alpha + beta < d/2, strict (3.1) gamma/(2 gamma + d) > max(alpha,beta)/d times (d - 2 alpha - 2 beta)/(d + 2 alpha + 2 beta), fixed bounds admitting the mixture submodel
+  risk_rate: n^{-4 (alpha + beta) / (2 alpha + 2 beta + d)}
+  status: order
+  upper: {method: empirical AY minus sample-split block inverse with truncated high pairs, evidence: derived, proof: topics/semiparametric.md#upper-conditions}
+  lower: {method: transfer from product integral on uniform submodel, evidence: cited, source: "Robins et al. (2009), Theorem 4.1", proof: topics/semiparametric.md#conditional-covariance}
+
+multinomial_estimation_l2:
+  kind: estimation
+  model: iid categorical on K cells
+  known: [K]
+  parameter_class: full probability simplex
+  target: probability vector
+  loss: expected squared Euclidean error
+  regime: K >= 2 may grow
+  risk_rate: n^{-1}
+  status: order
+  upper: {method: sum of empirical variances, evidence: derived, proof: topics/estimation.md#multinomial-estimation}
+  lower: {method: two-category submodel, evidence: derived, proof: topics/estimation.md#multinomial-estimation}
+
+mar_fixed_density_factor:
+  kind: estimation
+  model: "iid (Z,A,AY), binary A and Y independent given Z, g=f_Z/a=1/2"
+  known: [g, alpha, beta]
+  parameter_class: inverse propensity a and outcome regression b in Holder balls of orders alpha and beta, interior probabilities and integral a g = 1
+  target: E Y
+  loss: squared error
+  regime: fixed positive alpha and beta, alpha + beta < d/2, fixed d and radii allowing small perturbations
+  risk_rate: n^{-4 (alpha + beta) / (2 alpha + 2 beta + d)}
+  status: order
+  upper: {method: projection pairs with multipliers 1 and AY, evidence: derived, proof: topics/semiparametric.md#matching-upper-bound-with-a-fixed-density-factor}
+  lower: {method: shared signs at g=1/2, evidence: derived, proof: topics/semiparametric.md#mixture-proof}
+
+conditional_covariance_uniform_design:
+  kind: estimation
+  model: "iid (Z,A,Y), uniform Z on unit cube, binary A and Y, arbitrary conditional association"
+  known: [uniform_design, alpha, beta]
+  parameter_class: interior conditional means of A and Y in Holder balls of orders alpha and beta
+  target: E cov(Y,A given Z)
+  loss: squared error
+  regime: fixed positive alpha and beta, alpha + beta < d/2, fixed d and radii allowing small perturbations
+  risk_rate: n^{-4 (alpha + beta) / (2 alpha + 2 beta + d)}
+  status: order
+  upper: {method: empirical AY minus projection pairs with multipliers A and Y, evidence: derived, proof: topics/semiparametric.md#matching-upper-bound-with-a-fixed-density-factor}
+  lower: {method: shared signs with fixed conditional cross moment, evidence: derived, proof: topics/semiparametric.md#mixture-proof}
