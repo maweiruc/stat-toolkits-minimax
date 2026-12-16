@@ -23,8 +23,8 @@ cp -n problems/latex_inbox/_templates/problem.tex problems/latex_inbox/problem_0
 Replace the template text in the private copy, then ask:
 
 ```text
-请读取 problems/latex_inbox/problem_004/problem.tex，使用 minimax toolkit
-求 minimax rate，将详细证明写入 solution.md。请用中文回答。
+Read problems/latex_inbox/problem_004/problem.tex and use the minimax
+toolkit to derive the minimax rate. Write the detailed proof to solution.md.
 ```
 
 No mode selection is needed. The [workflow](AGENTS.md) checks what the
