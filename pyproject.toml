@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "stat-toolkits-minimax"
-version = "0.4.0"
+version = "0.5.0"
 description = "Documentation-first toolkit for finding, checking, and deriving minimax rates."
 readme = "README.md"
 license = "MIT"

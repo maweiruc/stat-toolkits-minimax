@@ -18,7 +18,8 @@ apply the testing or Bayes inequality and optimize.
 ## Checks and gaps
 
 Compare the two sides for the same problem. Include counterexamples, boundary
-cases, exactness, unresolved assumptions and missing lemmas.
+cases, exactness, unresolved assumptions and missing lemmas. On revision
+explain which steps still apply and what changed the conclusion.
 
 ## Sources
 

@@ -31,9 +31,11 @@ No mode selection is needed. The [workflow](AGENTS.md) checks what the
 estimator observes, constructs upper and lower bounds, and tries to disprove
 the proposed answer. When the bounds differ, the solution states the gap.
 
-File tasks produce a detailed `solution.md`. A short `notes.md` preserves
-work in progress or can be requested explicitly. Add "Also export standalone
-LaTeX and compile a PDF" for paper-style output. See the [inbox guide](problems/latex_inbox/README.md).
+Solving a problem in the inbox produces a detailed `solution.md`. A short
+`notes.md` preserves work in progress or can be requested explicitly.
+See [how to review or resume a proof](problems/latex_inbox/README.md).
+Reviews are read-only by default. For paper-style output, add
+"Also export standalone LaTeX and compile a PDF."
 
 ## Worked examples
 
@@ -45,9 +47,10 @@ LaTeX and compile a PDF" for paper-style output. See the [inbox guide](problems/
 
 ## Research materials
 
-- [Estimator construction](methods/upper.md), [lower bounds](methods/lower.md),
-  [reductions](methods/reduction.md), [checks](methods/verification.md)
-  and [theorem search](methods/literature.md).
+- [Estimators](methods/upper.md), [lower bounds](methods/lower.md),
+  [reductions](methods/reduction.md) and [theorem search](methods/literature.md).
+- [Joint constructions](methods/construction.md) and
+  [gap diagnosis and counterexamples](methods/verification.md).
 - [Registry](knowledge/registry.yaml) and [evidence rules](knowledge/schema.md).
   Each result links to its derivation or theorem mapping.
 - [Source index](knowledge/sources.md), [semiparametric examples](knowledge/topics/semiparametric.md)

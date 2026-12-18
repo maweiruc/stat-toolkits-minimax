@@ -17,6 +17,13 @@ a disjoint small-loss condition first. Optimize $\Delta$ over statistically
 close pairs (a modulus). Try a local parametric path, a constrained boundary
 or an invisible high-frequency perturbation.
 
+**Work backward from a gap.** For scalar MSE at scale $r$, look for
+two legal endpoints separated by at least $c\sqrt r$ at TV bounded
+away from one. In a linear Gaussian problem [reverse the bias calculation](construction.md#from-residual-bias-to-a-hard-pair).
+If a single coordinate falls short, try a [joint shift](construction.md#when-a-single-scale-misses-a-logarithm)
+for a sum, or Fano if locations separate the target. For additive losses try decoding
+bits. Failure to find a matching pair does not prove a faster rate.
+
 Use $\mathrm{TV}=\|p-q\|_1/2\le\sqrt{\mathrm{KL}/2}$,
 $\mathrm{TV}\le\sqrt{\chi^2}/2$ and affinity $\rho=\int\sqrt{pq}$ with
 $1-\rho\le\mathrm{TV}\le\sqrt{1-\rho^2}$.
@@ -27,12 +34,13 @@ can be averaged out of conditional KL only at the same marginal law.
 
 ## Many alternatives
 
-- **Fano.** For $M$ equally likely alternatives with gap $\Delta$, nearest
+- **Fano.** For $M\ge2$ equally likely alternatives with pairwise
+  **target** gap at least $\Delta$, nearest
   decoding costs $(\Delta/2)^q$ on error. Average error is at least
   $1-(M^{-1}\sum_i \mathrm{KL}(P_i,Q)+\log 2)/\log M$ for any common
   reference $Q$. Choose a small information fraction. Greedily delete
   Hamming balls (Varshamov-Gilbert) for sparse supports or separated
-  multi-bump codewords. For maxima try moving one spike among many sites.
+  multi-bump codewords.
 - **Assouad.** Decode $m$ coordinates. If loss dominates $\delta$ times
   bit errors and neighboring TV is at most $v<1$, uniform averaging
   gives $m\delta(1-v)/2$. Compare one bit with a constant, never with
@@ -51,10 +59,26 @@ For one prior mix the **product laws**. With likelihood ratios $L_v$
 against a null, use $E_{v,v'}E_0[L_vL_{v'}]-1$ for chi-square divergence
 of the mixture. Ensure the prior has the required signal strength and
 choose constants to force the desired testing error. See [three calculations](../knowledge/topics/testing.md).
+
+**Maximum value versus location.** For $Y\sim N_M(\theta,I/n)$,
+$M\ge2$, spikes $a e_i$ all have the same maximum $a>0$:
+they cannot form a Fano packing for that scalar. If zero and the spikes
+are admissible, test zero against their uniform mixture instead.
+Since $L_i=\exp(naY_i-na^2/2)$, $E_0 L_iL_j$ is $e^{na^2}$ on
+the diagonal and one elsewhere. Hence $\chi^2=(e^{na^2}-1)/M$.
+At $na^2=\log(1+M/4)$, TV is at most $1/4$. Decoding between target
+values $0,a$ gives worst MSE at least $3a^2/32$ since maximum risk
+dominates average risk over the spikes.
+
 For two priors establish separated functional values on their supports
 or subtract exceptional probabilities. Compare the induced mixtures
 directly. In [nonlinear nuisance problems](../knowledge/topics/semiparametric.md)
 shared signs and asymmetric perturbations cancel a first-order discrepancy.
+When matching moments, [check what the data identify](construction.md#from-failed-moment-equations-to-indistinguishable-laws).
+For approximate matching bound the unmatched part: for iid observations
+with single-observation chi-square $u$, product chi-square is
+$(1+u)^n-1$ by independence of likelihood ratios. This calculation
+does not apply to a shared random parameter mixed after taking products.
 
 ## Bayes and sharp risks
 

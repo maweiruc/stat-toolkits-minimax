@@ -54,10 +54,13 @@ $h^{-1}$ per order, and the final Holder seminorm costs $h^{-(\beta-r)}$.
 Thus small fixed $a$ ensures membership uniformly in $v,h$. One changed
 bit contributes exactly $\delta^2=a^2 h^{2\beta+d}\int B^2$ to squared loss.
 
-Random-design KL is $n\|f_v-f_u\|_2^2/(2\sigma^2)$ by conditioning and
-averaging. Fixed-design KL is $\sum_i(f_v(x_i)-f_u(x_i))^2/(2\sigma^2)$.
-Counting at most $Cnh^d$ points per changed cell bounds either KL by
-$Cna^2 h^{2\beta+d} H(v,u)$, with $H$ Hamming distance.
+For iid uniform design, average the conditional Gaussian KL over the
+common design law. The joint KL is exactly
+$n\|f_v-f_u\|_2^2/(2\sigma^2)=n\delta^2 H(v,u)/(2\sigma^2)$,
+where $H$ is Hamming distance. For the fixed grid, KL is
+$\sum_i(f_v(x_i)-f_u(x_i))^2/(2\sigma^2)$. Only here do we count at
+most $Cnh^d$ points per changed cell, each with squared difference at
+most $Ca^2h^{2\beta}$. Both KLs are bounded by $Cna^2h^{2\beta+d}H(v,u)$.
 
 - **Assouad.** For neighbors the KL is at most $Cna^2h^{2\beta+d}$.
   Choose $a$ small so TV is at most $1/2$ by Pinsker. Decode each cell by

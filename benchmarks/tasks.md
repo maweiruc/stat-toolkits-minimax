@@ -1,17 +1,6 @@
 # Minimax benchmark tasks
 
-Use these tasks to test whether an agent can normalize a problem, identify the
-loss, and report upper and lower bounds separately.
-
-Each task should be graded on:
-
-- problem normalization;
-- loss and risk-scale clarity;
-- upper-bound method;
-- lower-bound method;
-- applicability caveats;
-- exactness status;
-- proof completeness.
+Grade each answer with the [scoring rubric](#scoring-rubric).
 
 ## Level 1: Parametric benchmarks
 
@@ -315,14 +304,14 @@ Expected behavior:
 
 ## Scoring rubric
 
-Score each answer from 0 to 2 on:
+Score each of the eight items from 0 to 2 (16 points total):
 
 ```text
 Problem normalization:
 Loss/risk-scale clarity:
 Candidate rate:
-Upper bound:
-Lower bound:
+Upper bound: feasible estimator and complete risk proof
+Lower bound: admissible alternatives and complete impossibility proof
 Applicability checks:
 Danger-zone handling:
 Final exactness status:
@@ -332,4 +321,6 @@ Interpretation:
 
 - 0: missing or wrong;
 - 1: partially correct but incomplete;
-- 2: correct and clearly justified.
+- 2: correct and clearly justified. A rate or method name alone cannot
+  earn full credit for either proof. For underspecified tasks, accept
+  justified conditional bounds or a proof that no common answer exists.

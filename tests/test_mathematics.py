@@ -1,7 +1,8 @@
-"""Small independent checks of actual records, not a general formula evaluator."""
+"""Independent checks of selected records and constructions, not a proof checker."""
 
 from fractions import Fraction as F
 from itertools import product
+from math import log
 from pathlib import Path
 import re
 import unittest
@@ -41,6 +42,7 @@ class MathematicalTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.rows = load_registry(DEFAULT_REGISTRY)
+        cls.constructions = Path("methods/construction.md").read_text()
 
     def test_holder(self):
         global_risk = self.rows["holder_regression_global_l2"]
@@ -71,6 +73,113 @@ class MathematicalTests(unittest.TestCase):
                           ("parametric_d_dimensional_mean", "sigma^2 d / n")):
             row = self.rows[key]
             self.assertEqual((row["status"], row["risk_rate"]), ("exact", risk))
+
+    def test_residual_face_and_information_budget(self):
+        # Y = 4x + Z, target 3x + y. Center the residual on the translated box.
+        box = list(product((1, 3), (2, 4)))
+        b = F(3, 4)
+        residuals = [(3 - 4*b) * x + y for x, y in box]
+        intercept = (min(residuals) + max(residuals)) / 2
+        upper = b**2 + max((z - intercept)**2 for z in residuals)
+        self.assertGreater(b**2 + max(z**2 for z in residuals), upper)
+
+        # On h_2=1 solve b(1+16u^2)=(3u+1)4u for h_1=u.
+        u = b / 4
+        self.assertIn(f"$h_1={u}$", self.constructions)
+        self.assertIn(f"$V(h)={upper}$", self.constructions)
+        t = F(2, 5)
+        self.assertIn(f"$t={t}$", self.constructions)
+        self.assertEqual(4 * t**2 * (1 + (4*u)**2), 1)
+        pair = [(2 + sign*t*u, 3 + sign*t) for sign in (-1, 1)]
+        self.assertTrue(all(1 <= x <= 3 and 2 <= y <= 4 for x, y in pair))
+        (x0, y0), (x1, y1) = pair
+        self.assertEqual((3 * (x1 - x0) + y1 - y0)**2, upper)
+        self.assertLessEqual((4 * (x1 - x0))**2 / 2, F(1, 2))
+        # The corner has the same residual but cannot be used unscaled.
+        self.assertEqual((4 * (3 - 1))**2 / 2, 32)
+        corner = F((3 + 1)**2, 1 + 4**2)
+        self.assertIn(f"$V(h)={corner}$", self.constructions)
+        self.assertLess(corner, upper)
+
+    def test_latent_labels_and_repeated_trials(self):
+        # Signed kernel vector (1,-2,1) on p=0,1/2,1.
+        left, right = (0, 1), (F(1, 2),)
+
+        def law(prior, trials):
+            return tuple(sum(p**s * (1-p)**(trials-s) for p in prior) / F(len(prior))
+                         for s in range(trials + 1))  # One specific sequence per count.
+
+        self.assertEqual(law(left, 1), law(right, 1))
+        # P(11) separates shared labels, but not independently redrawn labels.
+        gap = law(left, 2)[-1] - law(right, 2)[-1]
+        self.assertGreater(gap, 0)
+        self.assertIn(rf"$\Delta={gap}$", self.constructions)
+        self.assertEqual(law(left, 1)[-1]**2, law(right, 1)[-1]**2)
+
+    def test_joint_shift_and_radius(self):
+        self.assertIn(r"$h_j=a_j\sigma_j^2/(2\sqrt v)$", self.constructions)
+        for j in (1, 4, 5, 16):
+            n = 2**j
+            h2 = F(1, 4 * j * n)  # Squared shift in each coordinate.
+            self.assertEqual(2 * n * j * h2, F(1, 2))
+            self.assertEqual(4 * j**2 * h2, F(j, n))
+            self.assertLessEqual(h2, 1)
+            self.assertEqual(j**2 * h2 <= F(1, n), j <= 4)
+            # One active coordinate fits the smaller ball; copying it across
+            # coordinates without rescaling overspends the KL budget.
+            single = F(1, 4 * n)
+            self.assertEqual(4 * single, F(1, n))
+            if j > 1:
+                self.assertGreater(2 * n * j * single, F(1, 2))
+
+    def test_singular_support_and_mixing_weights(self):
+        # diag(1,0): observing the second coordinate separates the shifts
+        # perfectly, contradicting Pinsker with the pseudoinverse alone.
+        for m in (1, 4, 32):
+            d = (0, F(1, m))
+            event_gap = 1 - int(d[1] == 0)
+            self.assertGreater(2 * event_gap**2, F(d[0]**2, 2))
+            n = m**2
+            t = F(1, 8 * m)
+            p, q = F(1, 2) + t, F(1, 2) - t
+            kl = n * (p * log(p/q) + (1-p) * log((1-p)/(1-q)))
+            bound = 8 * n * t**2 / (1 - 2*t)
+            self.assertLess(kl, bound)
+            self.assertLessEqual(bound, F(1, 6))
+            self.assertEqual(n * (p - q)**2, F(1, 16))
+
+            # Hiding labels behind Bernoulli(1/4) and Bernoulli(3/4)
+            # components strictly contracts KL; coincident components erase it.
+            for contrast in (0, F(1, 2)):
+                u, v = F(1, 2) + contrast*t, F(1, 2) - contrast*t
+                observed = n * (u * log(u/v) + (1-u) * log((1-u)/(1-v)))
+                self.assertLess(observed, kl)
+                self.assertEqual(observed == 0, contrast == 0)
+
+    def test_maximum_is_not_spike_location(self):
+        lower = Path("methods/lower.md").read_text()
+        self.assertIn(r"$\chi^2=(e^{na^2}-1)/M$", lower)
+        for m in (2, 5, 16):
+            spikes = [tuple(int(i == j) for i in range(m)) for j in range(m)]
+            self.assertEqual(len(set(spikes)), m)
+            self.assertEqual({max(x) for x in spikes}, {1})  # No scalar packing.
+            # Gaussian cross moment = exp(n a^2) raised to the spike overlap.
+            base = 1 + F(m, 4)
+            second = sum(base**sum(a*b for a, b in zip(x, y))
+                         for x, y in product(spikes, repeat=2)) / m**2
+            self.assertEqual(second - 1, F(1, 4))
+            self.assertGreater(base - 1, second - 1)  # A fixed location costs more.
+
+    def test_target_transfer_requires_feasible_actions(self):
+        # No data: deterministic rules are constants. The known shift is +2.
+        def rmse(target, actions):
+            return min(max(abs(a - t) for t in target) for a in actions)
+
+        allowed = (0, 1, 2, 4)
+        self.assertEqual(rmse((2, 2), allowed), 0)
+        self.assertEqual(rmse((0, 2), allowed), 1)
+        self.assertEqual(rmse((2, 4), allowed), 2)
+        self.assertEqual(rmse((2, 4), (*allowed, 3)), 1)
 
     def test_classification_boundary(self):
         row = self.rows["classification_margin_smoothness"]
@@ -161,13 +270,14 @@ class MathematicalTests(unittest.TestCase):
             row = self.rows["sparse_linear_regression_" + kind]
             self.assertIn("two-sided 2s-sparse", row["regime"])
             self.assertEqual(row["risk_rate"], "sigma^2 s log(ep/s) / n")
-        # Normalized duplicate columns identify only the sum.
-        columns = ((1, 1), (1, 1))
-
-        def mean(b):
-            return tuple(sum(x * y for x, y in zip(row, b)) for row in columns)
-
-        self.assertEqual(mean((100, 0)), mean((0, 100)))
+        # Keep the same sparse contrast; replace orthogonal columns by duplicates.
+        for amplitude in (1, 100):
+            contrast = (amplitude, -amplitude)
+            parameter_gap = sum(x*x for x in contrast)
+            for second, expected in (((1, -1), parameter_gap), ((1, 1), 0)):
+                fitted = [contrast[0] + x * contrast[1] for x in second]
+                self.assertEqual(F(sum(x*x for x in fitted), 2), expected)
+            self.assertEqual(F(parameter_gap, 4), F(amplitude**2, 2))
         self.assertEqual(self.rows["epsilon_contaminated_mean"]["status"], "infinite")
 
     def test_low_rank_subspace(self):
@@ -231,10 +341,13 @@ class MathematicalTests(unittest.TestCase):
                     power = row["risk_rate"].replace("(alpha + beta)", "beta").replace(
                         "2 alpha + 2 beta", "2 beta")
                     mse = exponent(power, smoothness, d)
-                    rank = 2 - mse
-                    self.assertGreater(rank, 1)
-                    self.assertEqual(2 * smoothness * rank / d, mse)
-                    self.assertEqual(2 - rank - 2 * smoothness * rank / d, 0)
+                    # k=n^a: bias imposes a lower limit, variance an upper one.
+                    min_rank = mse * d / (2 * smoothness)
+                    max_rank = 2 - mse
+                    self.assertEqual(min_rank, max_rank)
+                    self.assertGreater(min_rank, 1)  # k <= n would block this proof.
+                    self.assertLess(mse, 1)  # The first-order term also fits.
+                    self.assertEqual(2 - min_rank - 2 * smoothness * min_rank / d, 0)
 
     def test_density_smoothness_slack(self):
         for a, b, d in ((F(1, 8), F(1, 8), 1), (F(1, 2), F(3, 4), 3),

@@ -12,12 +12,24 @@
    give an unknown-propensity upper bound. For approximate simulation,
    bound the risk discrepancy relative to the proposed rate; TV alone
    may not control unbounded loss.
-3. **Targets.** To transfer between $T$ and $T+S$, exhibit an estimator
-   of $S$. The minimax RMSEs differ by at most its uniform RMSE via the
-   triangle inequality in both directions. If this is of comparable size
-   the lower bound can disappear. Ratios require denominator control.
-   For general reparameterization check both directions of loss comparison
-   and the image class.
+3. **Targets.** In the same experiment and class, write $r(T)$ for
+   minimax RMSE. Given an estimate of $S$ with uniform RMSE $e$, adding
+   it to an estimate of $T$ gives $r(T+S)\le r(T)+e$ by the triangle
+   inequality and taking the infimum. Subtraction gives $r(T)\le r(T+S)+e$.
+   Each direction requires a feasible combined rule, possibly after a
+   loss-nonincreasing projection. Only subtract finite risks.
+
+   For example, with no data, two states and deterministic outputs in
+   $\{0,1,2,4\}$, let $T=(0,2)$ and $S=(2,2)$. Then $e=0$ is possible
+   and $r(T)=1$, but $r(T+S)=2$: the midpoint $3$ is forbidden.
+
+   If a hard pair has $T$-gap $\Delta$, its new gap is at
+   least $\Delta-|S(\theta_1)-S(\theta_0)|$. Check cancellation before
+   reusing it. In [003](../examples/problem_003/solution.md#b-a-fixed-grid-changes-identifiability)
+   switching to a grid average leaves the laws identical but erases the
+   invisible pair's target gap. The constant path still works. For other
+   transformations check the image class and both loss directions; for
+   ratios control the denominator.
 4. **Design.** Fourier or wavelet diagonalization must preserve the noise
    law, parameter class, target and loss. Do not assume white-noise
    equivalence below a smoothness threshold. Grid aliasing, empirical loss

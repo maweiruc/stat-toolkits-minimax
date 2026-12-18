@@ -39,10 +39,10 @@ branches without waiting for clarification when possible.
   Keep a valid one-sided result and search for the missing side. A reported
   result or analogy is not verified evidence.
 
-When no theorem matches, decompose the target, derive candidate estimators
-and build hard alternatives from scratch. Consider [experiment and class
-reductions](methods/reduction.md). Avoid giving independent attempts a
-guessed exponent in advance. No parallel tooling is required.
+When no theorem matches, decompose the target and derive both bounds
+from scratch. Try [reductions](methods/reduction.md) or, if stuck,
+[joint constructions](methods/construction.md). Do not prime independent
+attempts with a guessed exponent. No parallel tooling is required.
 
 ## Challenge the result
 
@@ -51,8 +51,8 @@ Attack the lower bound with a simpler estimator and the upper bound with
 an adverse submodel. [Check](methods/verification.md) degenerate inputs,
 changed information, critical cases, units, logs, and uniform moment bounds.
 A conflict stops certification: reconcile constants, ranges, loss and model.
-Improve the weaker side, stating the missing inequality. If no new evidence
-emerges, preserve the best bounds and explain the obstacle and next step.
+Use the [gap](methods/verification.md#locate-the-gap) to improve the weaker
+bound. If stuck, keep the best bounds and name the missing inequality.
 
 ## Deliver the proof
 
@@ -70,17 +70,19 @@ and an ill-posed problem. Even a short reply should identify both justifications
 An exact theorem match can discharge a step; spell out what it proves,
 its assumptions and why the transfer works.
 
-## Files
+## Existing work and files
 
-- For chat, answer in chat unless asked to write files.
-- For an inbox task, read the original problem and existing notes and
-  solution first. Preserve the user's question, guidance and work. By
-  default write a detailed, self-contained `solution.md` beside the problem.
-  Do not shorten the proof to fit a template.
-- Maintain `notes.md` for work spanning turns, unresolved proofs, existing
-  checkpoints or explicit requests. When requested first, create it before
-  solving. Keep it concise: assumptions, best bounds, excluded routes, gaps,
-  next lemma and solution link. Preserve unique user detail.
+- Answer chat and hypothetical questions without editing files unless asked.
+  [Reviews](methods/verification.md#review-a-proof) are read-only by default.
+  Lead with findings.
+- For inbox tasks read the problem, existing notes and solution. Preserve
+  user inputs and work. On [continuation](methods/verification.md#resume-a-proof)
+  check the current question against the proof before reusing either bound.
+- For inbox solutions and revisions write a detailed, self-contained
+  `solution.md` beside the problem. Do not shorten it to fit a template.
+  Maintain a compact [checkpoint](problems/latex_inbox/_templates/notes.md)
+  for multi-turn work, unresolved proofs, existing notes or explicit requests.
+  Create `notes.md` before solving when asked.
 - Export standalone TeX or compile PDF only on request. Keep requested
   exports synchronized and report compilation failures. Never publish
   private inputs or outputs. See [inbox](problems/latex_inbox/README.md).

@@ -1,15 +1,70 @@
 # Adversarial checks
 
-Try to falsify the most fragile inference. Use an explicit counterexample
-or calculation rather than a self-assigned score.
+## Review a proof
 
-- Upper too slow? Check a direct moment, conditioning, known variance,
-  unbiased correction, sample splitting, rank truncation and the zero
-  estimator. Lower too weak? Search for indistinguishable pairs, many
-  locations, null directions, unknown support or joint perturbations.
-- Can a declared lower bound exceed the risk of a feasible estimator?
-  Can an upper bound violate nesting? Check aligned constants, normalization
-  and asymptotic ranges before continuing. Label the unresolved side.
+Reconstruct the claim from the question. Recompute the decisive inequality
+on each side in scope: estimator feasibility and uniform risk; alternative
+membership, target separation and information cost. Check [cited hypotheses](literature.md).
+
+Lead with the most consequential defect. Locate the first unsupported
+step, show why it fails and identify the affected conclusions. A failed
+proof does not disprove the rate. To refute a uniform claim give an
+admissible counterexample; a changed model tests only transfer. Report
+surviving bounds, the smallest repair or missing lemma, and any unchecked
+steps. Do not silently replace the proof.
+
+## Resume a proof
+
+Use notes as pointers, not evidence. Compare the latest request and original
+problem with the solution. Keep hypothetical changes in a separate branch
+of the argument. If records disagree, rederive the disputed step or leave
+it open. Never combine bounds across branches.
+
+Trace changed assumptions and failed lemmas to their uses. Keep verified
+steps, withdraw unsupported conclusions and attack the first missing
+inequality. Explain what a new attempt changes. On revision, reconcile
+the checkpoint with the full proof: best bounds, what changed and the next
+lemma if open. Flag stale exports. No progress does not promote a candidate.
+
+**Example.** In [002](../examples/problem_002/solution.md) replace sparse
+isometry by column normalization alone. The projection argument still
+bounds in-sample prediction risk. The parameter upper bound loses its
+curvature guarantee. Two identical columns already give infinite parameter
+risk; with **all** columns identical, normalized prediction risk is
+$\sigma^2/n$. For another design, check both prediction separation and
+KL to zero for the support code before reusing its lower bound.
+
+## Locate the gap
+
+| Symptom | Calculation to try |
+| --- | --- |
+| $L_n>U_n$ | Align constants, experiment, loss and ranges. Evaluate the proposed estimator on the lower submodel. Stop certification until reconciled. |
+| Different powers | At $L_n$, [solve the tuning inequalities](upper.md#approximation-and-variance); at $U_n$, [price the required separation](lower.md#invisible-directions-and-two-points). Identify the first failing term, not just the ratio. |
+| Extra logarithm | Check the union bound: identical scores cost no log. Distinguish [sup-norm packing](../knowledge/topics/estimation.md#pointwise-and-uniform-regression), [estimating a maximum](lower.md#composite-alternatives) and [sums across scales](construction.md#when-a-single-scale-misses-a-logarithm). |
+| Boundary mismatch | Check clipping and feasible cutoffs on both sides. If zero is an allowed estimate of a target in $[-B,B]$, its MSE is at most $B^2$. |
+| Different assumptions | Check [transfer direction](reduction.md). Remove oracle information from the estimator or fit the submodel inside the narrower class; otherwise report separate statements. |
+
+## Attack the observation law
+
+For finite-dimensional Gaussian shifts with common covariance $\Sigma$, project the
+mean difference $d$ onto the null space **before** using a pseudoinverse.
+A nonzero projection gives different deterministic observations, TV one
+and infinite KL. Otherwise diagonalizing on the positive eigenspace gives
+KL $d^\top\Sigma^+d/2$. For $\Sigma=\mathrm{diag}(1,0)$ and
+$d=(0,\epsilon)$, $\epsilon\ne0$, the quadratic form alone gives zero.
+
+For iid mixtures of two **fixed** components, check that both weights
+$p_\pm=1/2\pm t$, $t=1/(8\sqrt n)$ are admissible. Reveal the
+independent Bernoulli labels. Conditional laws given the labels
+are unchanged, so the joint KL is
+$2nt\log[(1+2t)/(1-2t)]\le8nt^2/(1-2t)\le1/6$.
+Hiding labels cannot increase KL. If the original target gap is at
+least $c t$, this gives an MSE lower bound of order $1/n$. The label
+average need not be observable; no upper bound transfers automatically.
+This route is unavailable for a class restricted to deterministic shifts.
+
+## Stress the claim
+
 - For squared loss RMSE is the square root of MSE. Neither expected absolute
   error nor a probability bound can simply be squared. Example:
   $Z_n=n$ with probability $1/n$ and zero otherwise has $n Z_n\to0$
@@ -18,17 +73,14 @@ or calculation rather than a self-assigned score.
 - Change one assumption: iid versus fixed grid, integral versus sample
   average, known versus estimated propensity, zero weights, repeated
   columns, bounded versus unbounded signals, iid contamination versus
-  a deterministic outlier budget. Re-derive the impacted step.
-- Pointwise and integrated risks may have the same exponent with different
-  lower constructions. Uniform loss can introduce a log. Check sparse
-  versus dense ranges, fixed versus growing dimensions, critical smoothness,
-  saturation, ties and adaptation penalties. Never discard a logarithm
-  silently or infer a sharp constant from order bounds.
+  a deterministic outlier budget. Recheck both membership and target
+  separation. For example, [a fourth-moment cap](../examples/problem_003/solution.md#why-the-fourth-moment-bound-matters)
+  can exclude the noise laws needed for the converse.
+- Recompute exponents on both sides of a boundary and at equality.
+  Track dimension, radius, noise, smoothness, ties and adaptation costs.
+  Equal exponents need not justify the same proof or a sharp constant.
 - For tests specify both errors or their sum, the norm and whether the radius
   is squared. For regret specify horizon, information and comparator.
   For classification specify excess loss, margin and marginal support.
   For support recovery specify signals and set loss. For matrices distinguish
   spectral, normalized Frobenius and unnormalized errors.
-- Recompute powers at two interior points and a boundary. State where
-  smoothness, radius, sample size and noise enter. If a gap remains,
-  name the exact unproved inequality and what resolving it would imply.

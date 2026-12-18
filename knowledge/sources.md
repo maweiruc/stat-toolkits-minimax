@@ -32,9 +32,11 @@ and the three [worked examples](../README.md#worked-examples).
   estimation of nonlinear functionals](https://arxiv.org/pdf/0805.3040#page=58).
   Theorem 4.6: compare the strict smoothness condition and high-order
   corrections. Do not square an in-probability claim to infer MSE.
-- [Robins, Li, Mukherjee, Tchetgen Tchetgen and van der Vaart, Higher Order
-  Estimating Equations for High-dimensional Models](https://arxiv.org/pdf/1512.02174#page=29)
-  (arXiv v3). Assumption 3.1, Theorem 9.1 and Corollary 9.1: missing
+- [Robins, Li, Liu, Mukherjee, Tchetgen Tchetgen and van der Vaart, Minimax
+  Estimation of a Functional on a Structured High-dimensional Model](https://arxiv.org/pdf/1512.02174v3)
+  (corrected PDF). The [arXiv v3 abstract](https://arxiv.org/abs/1512.02174v3)
+  uses *Higher Order Estimating Equations for High-dimensional Models*
+  and omits Lin Liu. Assumption 3.1, Theorem 9.1 and Corollary 9.1: missing
   response, conditional error control and restricted projection pairs.
   Equation (9.11) corresponds to (3.1) in the 2009 paper. The toolkit's
   block-inverse proof below the fixed-factor case is a separate argument.

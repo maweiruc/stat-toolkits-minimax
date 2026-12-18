@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.5.0 (2026-12-18)
+
+- Added [joint constructions](methods/construction.md) for linear Gaussian
+  targets, finite mixtures and sums across scales, with applicability limits.
+- Linked [gap diagnosis](methods/verification.md) to tuning, information
+  and counterexamples. Added read-only proof review and a way to resume
+  from the existing solution and checkpoint when assumptions change.
+- Separated random-design KL from fixed-grid counting in example 001,
+  clarified when RMSE transfers between targets, and distinguished
+  spike location from maximum value. Added regression checks for these
+  constructions and for failed transfers.
+- Unified [benchmark scoring](benchmarks/tasks.md#scoring-rubric) and
+  identified the v0.4.0 comparison snapshot. Registry rates and the
+  schema are unchanged.
+
 ## v0.4.0 (2026-12-16)
 
 ### Proofs and workflow

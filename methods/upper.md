@@ -24,6 +24,11 @@ over all nuisance parameters as well as the target.
   between each pair of successive centered vertices.
 - Compare a constant predictor, known-support oracle and full-dimensional
   estimate. Only feasible competitors give upper bounds, even at boundaries.
+- For linear targets, fit the target by the expectation of a statistic.
+  A large inverse can inflate variance: allow residual bias. In finite
+  [mixture models](construction.md#from-failed-moment-equations-to-indistinguishable-laws)
+  control the score range; in a [Gaussian shift](construction.md#from-residual-bias-to-a-hard-pair)
+  a hard direction can determine the estimator itself.
 
 ## Approximation and variance
 
@@ -36,6 +41,16 @@ For inverse sequences with singular values $\lambda_j$, truncated inversion
 with independent noise of variance $1/n$ per coordinate has total variance
 $n^{-1}\sum_{j\le m}\lambda_j^{-2}$.
 Compare polynomial and exponential decay before optimizing the cutoff.
+
+**Work backward from a gap.** Suppose the MSE bound is
+$C(k^{-p}+k^q/N+v)$ with fixed $C,p,q>0$ and $N>0,v\ge0$ independent of $k$.
+To certify order at most $r>0$ this expression needs $v\lesssim r$ and
+an allowed integer $r^{-1/p}\lesssim k\lesssim (Nr)^{1/q}$.
+For a pair statistic with $q=1,N=n^2$, a rank cap $k\le n$ blocks
+this proof at $r=o(n^{-p})$. Is the cap intrinsic, or needed only to
+invert an empirical Gram matrix? A known projection kernel can avoid
+that inversion. An empty interval refutes the tuning argument, not
+the rate. Check the first-order variance even after removing the cap.
 
 For $n\ge2$ iid observations, average a square-integrable symmetric kernel
 $K$ equally over all unordered pairs. With $X,Y$ independent copies, let

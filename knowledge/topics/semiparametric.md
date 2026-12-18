@@ -144,7 +144,7 @@ The 2009 paper reports upper results before Theorems 3.1 and 4.1;
 those theorems themselves give lower bounds. Compare the higher-order
 construction in [Robins et al. (2008), Theorem 4.6](https://arxiv.org/pdf/0805.3040#page=58)
 and the missing-response conditional bias and variance in
-[Robins et al., Theorem 9.1 and Corollary 9.1](https://arxiv.org/pdf/1512.02174#page=29).
+[Robins et al., Theorem 9.1 and Corollary 9.1](https://arxiv.org/pdf/1512.02174v3#page=29).
 Their (9.11) is the displayed condition; their (9.9) uses rank
 $n^{1+\lambda}$. Neither a conditional stochastic order alone nor
 the name of an influence function proves an unconditional uniform MSE.
