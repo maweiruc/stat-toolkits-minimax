@@ -16,10 +16,10 @@ and the three [worked examples](../README.md#worked-examples).
 - [Shen, Gao, Witten and Han (2020), Optimal estimation of variance in
   nonparametric regression with random design](https://arxiv.org/pdf/1902.10822#page=21).
   Theorems 1 and 2, Section 4.3, Proposition 9. In [003](../examples/problem_003/solution.md)
-  take w=1 and integrate against the univariate design law. The Section 2
-  bounds must admit the [Section 5 submodels](https://arxiv.org/pdf/1902.10822#page=24),
-  including Gaussian errors and the varying designs. A fourth-moment
-  cap of one instead forces sign noise.
+  take w=1 and integrate against the univariate design law. Allow Gaussian
+  errors and, for $0<\beta<1/4$, the varying designs and perturbations in
+  [Section 5](https://arxiv.org/pdf/1902.10822#page=24). A fourth-moment cap
+  of one instead forces sign noise.
 - [Audibert and Tsybakov (2007), Fast learning rates for plug-in classifiers](https://arxiv.org/pdf/0708.2321#page=10).
   Theorems 3.3 and 3.5 for the strong density class. Check support and
   [class richness](topics/estimation.md#classification) for the Section 6.2

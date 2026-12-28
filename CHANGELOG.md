@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.6.0 (2026-12-28)
+
+- Strengthened proof review and continuation: rederive decisive steps from
+  the observation law, check lemma ranges and distinguish a repaired proof
+  from a changed rate.
+- Added counterexamples and regression checks for data-dependent priors,
+  conditional dependence, likelihood support and nonuniform approximations.
+- Corrected the duplicate-column checkpoint and clarified assumptions for
+  quadratic functionals, density estimation and fixed-grid Sobolev regression.
+  Tests now check branch-specific rates in both the proof and summary across
+  Markdown and TeX. Registry rates are unchanged.
+
 ## v0.5.0 (2026-12-18)
 
 - Added [joint constructions](methods/construction.md) for linear Gaussian

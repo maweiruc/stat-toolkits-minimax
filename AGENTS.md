@@ -50,7 +50,7 @@ Maintain proved $L_n\le R_n^*\le U_n$. List a conjectured rate separately.
 Attack the lower bound with a simpler estimator and the upper bound with
 an adverse submodel. [Check](methods/verification.md) degenerate inputs,
 changed information, critical cases, units, logs, and uniform moment bounds.
-A conflict stops certification: reconcile constants, ranges, loss and model.
+State lemmas only on justified ranges. A conflict stops certification.
 Use the [gap](methods/verification.md#locate-the-gap) to improve the weaker
 bound. If stuck, keep the best bounds and name the missing inequality.
 
@@ -64,20 +64,20 @@ Report the following in the user's language:
 4. Checks, exactness, unresolved assumptions and specific gaps.
 5. Sources with theorem locations and condition mapping, or direct derivation.
 
-Only claim minimax order when both sides match for the same question.
-Distinguish sharp constants, order, a log gap, one-sided results, conjectures
-and an ill-posed problem. Even a short reply should identify both justifications.
-An exact theorem match can discharge a step; spell out what it proves,
-its assumptions and why the transfer works.
+Claim minimax order only for matching bounds on the same problem. Check
+the summary and each special case against the proved bounds by substitution.
+Distinguish sharp constants, order, log gaps, one-sided bounds, conjectures
+and ill-posedness. Even a short answer needs both justifications. For a
+theorem, state what it proves and why its assumptions apply.
 
 ## Existing work and files
 
 - Answer chat and hypothetical questions without editing files unless asked.
   [Reviews](methods/verification.md#review-a-proof) are read-only by default.
   Lead with findings.
-- For inbox tasks read the problem, existing notes and solution. Preserve
-  user inputs and work. On [continuation](methods/verification.md#resume-a-proof)
-  check the current question against the proof before reusing either bound.
+- In the inbox, read the problem, existing notes and solution. Preserve user work.
+  On [continuation](methods/verification.md#resume-a-proof), rederive the
+  decisive step from the current observation law before reusing a bound.
 - For inbox solutions and revisions write a detailed, self-contained
   `solution.md` beside the problem. Do not shorten it to fit a template.
   Maintain a compact [checkpoint](problems/latex_inbox/_templates/notes.md)

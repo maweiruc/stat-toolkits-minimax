@@ -17,9 +17,9 @@ apply the testing or Bayes inequality and optimize.
 
 ## Checks and gaps
 
-Compare the two sides for the same problem. Include counterexamples, boundary
-cases, exactness, unresolved assumptions and missing lemmas. On revision
-explain which steps still apply and what changed the conclusion.
+Match both sides on their proved ranges. Check special cases by substitution.
+Report exactness, counterexamples, unresolved assumptions and missing lemmas.
+On revision distinguish a repaired argument from a changed rate.
 
 ## Sources
 

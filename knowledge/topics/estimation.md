@@ -119,8 +119,12 @@ $\sigma^2r\max(d_1,d_2)$. These are **unnormalized** squared Frobenius risks.
 For $m$ independent uniform entry draws with replacement and $D=d_1d_2>1$,
 a rank-one spike of height $B$ and zero give identical conditional laws
 when its cell is unseen. By the midpoint identity the worst expected
-normalized squared error is at least $B^2(1-1/D)^m/(4D)$. The zero
-estimator gives upper bound $B^2$ under entrywise boundedness.
+normalized squared error is at least $B^2(1-1/D)^m/(4D)$. Keep the
+exact miss probability: for $D\ge2$ the log series gives
+$m/(2D^2)\le -m\log(1-1/D)-m/D\le m/D^2$.
+Thus replacing it by $e^{-m/D}$ costs a bounded factor for $m=O(D^2)$,
+but overstates this lower bound by an unbounded factor for $m=D^3$.
+The zero estimator gives upper bound $B^2$ under entrywise boundedness.
 These bounds leave a gap. Unrestricted amplitudes give infinite risk
 for every finite $m$. Incoherence and other sampling schemes change the class.
 

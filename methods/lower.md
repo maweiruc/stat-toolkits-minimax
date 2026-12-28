@@ -55,10 +55,13 @@ can be averaged out of conditional KL only at the same marginal law.
 
 ## Composite alternatives
 
-For one prior mix the **product laws**. With likelihood ratios $L_v$
-against a null, use $E_{v,v'}E_0[L_vL_{v'}]-1$ for chi-square divergence
-of the mixture. Ensure the prior has the required signal strength and
-choose constants to force the desired testing error. See [three calculations](../knowledge/topics/testing.md).
+Mix the **joint laws** (products for conditionally independent data).
+Check $P_v\ll P_0$ for prior-almost every $v$ before using
+$L_v=dP_v/dP_0$. For independent prior draws $v,v'$ the
+mixture chi-square divergence is $E_{v,v'}E_0[L_vL_{v'}]-1$. Without
+domination compare the full laws directly: summing only over cells with
+positive null probability can miss singular mass. Check signal strength
+and testing error. See [three calculations](../knowledge/topics/testing.md).
 
 **Maximum value versus location.** For $Y\sim N_M(\theta,I/n)$,
 $M\ge2$, spikes $a e_i$ all have the same maximum $a>0$:
@@ -82,11 +85,21 @@ does not apply to a shared random parameter mixed after taking products.
 
 ## Bayes and sharp risks
 
-Supremum risk dominates any supported Bayes risk. A constant-risk Bayes
-rule is minimax. With an approximate least favorable prior, control risk
-outside the class before conditioning, especially for unbounded losses.
-For a smooth scalar submodel and a differentiable prior vanishing at
-endpoints, van Trees gives squared Bayes risk at least
+Supremum risk dominates any supported Bayes risk. Draw the parameter
+**before** the data. Conditional priors must come from one joint law
+$\pi(d\theta)P_\theta(dx)$, not a new worst case for each observation.
+
+For $\theta\in\{\pm e_j:1\le j\le d\}$, hide one coordinate chosen uniformly
+independently of $\theta$. Observe its index and all other coordinates.
+With actions in $\mathbb R^d$, zero fill gives worst squared Euclidean risk
+$1/d$. Equal prior mass on $\pm e_1$ matches it: only hiding coordinate 1
+leaves its sign unknown. Concentrating on the hidden coordinate **after**
+seeing the index would give risk one in a different experiment.
+
+A constant-risk Bayes rule is minimax. With an approximate least favorable
+prior, control risk outside the class before conditioning, especially for
+unbounded losses. For a smooth scalar submodel and a differentiable prior
+vanishing at endpoints, van Trees gives squared Bayes risk at least
 $(E_\pi T')^2/(E_\pi I_n+I_\pi)$ under differentiation and integrability
 conditions. Ordinary unbiased Cramer-Rao alone does not cover all estimators.
 A local asymptotic normal bound requires its own localization and limit;

@@ -2,7 +2,7 @@
 
 from fractions import Fraction as F
 from itertools import product
-from math import log
+from math import comb, log, log1p
 from pathlib import Path
 import re
 import unittest
@@ -115,6 +115,40 @@ class MathematicalTests(unittest.TestCase):
         self.assertGreater(gap, 0)
         self.assertIn(rf"$\Delta={gap}$", self.constructions)
         self.assertEqual(law(left, 1)[-1]**2, law(right, 1)[-1]**2)
+
+    def test_prior_precedes_random_design(self):
+        self.assertIn("$1/d$", Path("methods/lower.md").read_text())
+        # Hide uniform index i of +/- e_j. Zero fill costs one iff i=j;
+        # on that event the two signs give identical data and midpoint risk one.
+        for d in (2, 5, 16):
+            costs = [[int(i == j) for i in range(d)] for j in range(d)]
+            worst_fixed = max(sum(row) for row in costs) / F(d)
+            self.assertEqual(worst_fixed, F(1, d))
+            # Under the prior on +/- e_1 the observed vectors coincide only
+            # if the missing coordinate is the first one.
+            pair = [(sign,) + (0,) * (d - 1) for sign in (-1, 1)]
+            ambiguous = sum(len({x[:i] + x[i+1:] for x in pair}) == 1 for i in range(d))
+            self.assertEqual(F(ambiguous, d), worst_fixed)
+            after_reveal = sum(max(col) for col in zip(*costs)) / F(d)
+            self.assertEqual(after_reveal, 1)
+            self.assertGreater(after_reveal, worst_fixed)
+
+    def test_conditioning_can_restore_cross_terms(self):
+        self.assertIn(r"$E[(X+Y)^2\mid XY=1]=4$", Path("methods/upper.md").read_text())
+        signs = list(product((-1, 1), repeat=2))
+        for pairs, second in ((signs, 2), ([(x, y) for x, y in signs if x*y == 1], 4)):
+            self.assertEqual([sum(col) for col in zip(*pairs)], [0, 0])
+            self.assertEqual(sum((x+y)**2 for x, y in pairs) / F(len(pairs)), second)
+
+    def test_null_support_in_total_variation(self):
+        self.assertIn(r"$P_v\ll P_0$", Path("methods/lower.md").read_text())
+        # Moving mass to a null-impossible cell invalidates the density identity.
+        p = (F(1, 2), F(1, 2), 0)
+        for q in ((1, 0, 0), (F(1, 2), 0, F(1, 2))):
+            tv = sum(abs(x-y) for x, y in zip(p, q)) / 2
+            restricted = sum(x * abs(y/x - 1) for x, y in zip(p, q) if x) / 2
+            self.assertEqual(tv, F(1, 2))
+            self.assertEqual(tv - restricted, q[2] / 2)
 
     def test_joint_shift_and_radius(self):
         self.assertIn(r"$h_j=a_j\sigma_j^2/(2\sqrt v)$", self.constructions)
@@ -256,12 +290,33 @@ class MathematicalTests(unittest.TestCase):
 
         self.assertTrue(formulas(markdown))
         self.assertEqual(formulas(markdown), formulas(tex))
+        # A list of exponents cannot detect a swap between the two grid targets.
+        branches = {
+            "A, continuous integral": "regression_uniform_known_variance",
+            "B, continuous integral": "grid_integral",
+            "B, grid average": "grid_average",
+            "C, expectation under the design": "random_unknown_variance",
+        }
         for source in (markdown, tex):
             self.assertIn(r"C_\xi\ge3", source)
             self.assertIn(r"C_\xi=1", source)
             self.assertIn(r"n^{-8/9}", source)
-        for rate in (r"n^{-1}", r"n^{-1/4}", r"n^{-2/3}", r"n^{-3/5}"):
-            self.assertIn(rate, markdown.split("## Checks and limitations")[1])
+            proof, summary = source.split("Checks and limitations")
+            # Matching exports can still share an incorrect conclusion.
+            _, a, b, c = re.split(r"^(?:## |\\section\*\{)[ABC]\. ", proof, flags=re.M)
+            self.assertIn(r"$R_n^*\asymp n^{-1}$", a)
+            self.assertIn(r"$R_n^*\asymp n^{-1}\vee n^{-2\beta/d}$", b)
+            self.assertIn("$n^{-1}$", b.partition(r"$n^{-1}\sum_i f(x_i)^2$")[2])
+            self.assertIn(r"$n^{-1}\vee n^{-8\beta/(4\beta+1)}$", c)
+            first, second = " ".join(summary.split()).split(r"$d=5$, $\beta=3/2$")
+            self.assertIn(r"$d=1$, $\beta=1/8$, $w=1$", first)
+            for label, key in branches.items():
+                power = exponent(self.rows["quadratic_" + key]["risk_rate"], F(1, 8), 1)
+                self.assertIn(f"{label}: $n^{{-{power}}}$", first)
+            power = exponent(self.rows["quadratic_grid_integral"]["risk_rate"], F(3, 2), 5)
+            tokens = re.findall(r"\bB\b|\$[^$]+\$|\bintegral\b|\bgrid average\b", second)
+            self.assertEqual(tokens[:5], ["B", f"$n^{{-{power}}}$", "integral",
+                                          "$n^{-1}$", "grid average"])
 
     def test_design_and_identifiability(self):
         self.assertEqual(self.rows["sobolev_grid_low_smoothness"]["risk_rate"], "1")
@@ -269,7 +324,6 @@ class MathematicalTests(unittest.TestCase):
         for kind in ("parameter_l2", "prediction"):
             row = self.rows["sparse_linear_regression_" + kind]
             self.assertIn("two-sided 2s-sparse", row["regime"])
-            self.assertEqual(row["risk_rate"], "sigma^2 s log(ep/s) / n")
         # Keep the same sparse contrast; replace orthogonal columns by duplicates.
         for amplitude in (1, 100):
             contrast = (amplitude, -amplitude)
@@ -279,6 +333,51 @@ class MathematicalTests(unittest.TestCase):
                 self.assertEqual(F(sum(x*x for x in fitted), 2), expected)
             self.assertEqual(F(parameter_gap, 4), F(amplitude**2, 2))
         self.assertEqual(self.rows["epsilon_contaminated_mean"]["status"], "infinite")
+
+    def test_duplicate_columns_need_not_collapse_prediction(self):
+        self.assertIn(r"$\sigma^2\operatorname{rank}(X)/n$",
+                      Path("examples/problem_002/notes.md").read_text())
+        # Columns sqrt(n) e_j, s=n, unit noise. Every fitted mean in the
+        # column space is attainable, so projection risk is rank/n.
+        for n in (2, 8):
+            for axes, risk in (([0] * (n + 1), F(1, n)), ([0, *range(n)], 1)):
+                self.assertEqual(axes[0], axes[1])
+                self.assertEqual(F(len(set(axes)), n), risk)
+
+    def test_square_design_does_not_fix_sparsity(self):
+        # In 002 set p=n, X=sqrt(n) I. Unit noise gives variance 1/n
+        # after rescaling. Count supports independently of the rate formula.
+        means = self.rows["sparse_normal_means_l2"]["risk_rate"]
+        self.assertEqual(means, "sigma^2 s log(ep/s)")
+        self.assertIn(r"$\sigma^2 s\log(en/s)/n$", Path("methods/verification.md").read_text())
+        for kind in ("parameter_l2", "prediction"):
+            row = self.rows["sparse_linear_regression_" + kind]
+            self.assertEqual(row["risk_rate"], means + " / n")
+        for n in (16, 256, 4096):
+            for s in (1, n // 2, n):
+                rate = s * (1 + log(n/s)) / n
+                cost = (s + log(comb(n, s))) / n
+                self.assertLessEqual(rate, cost)
+                self.assertLessEqual(cost, 2 * rate)
+                if s == 1:
+                    self.assertGreater(rate / (s/n), log(n))
+                elif s == n:
+                    self.assertEqual(rate, 1)
+
+    def test_completion_miss_probability_is_not_uniformly_exponential(self):
+        row = self.rows["matrix_completion_frobenius_normalized"]
+        self.assertEqual(row["status"], "gap")
+        self.assertEqual(row["lower"]["bound"], "B^2 (1-1/D)^m / (4D)")
+        self.assertIn(r"$m/(2D^2)\le -m\log(1-1/D)-m/D\le m/D^2$",
+                      Path("knowledge/topics/estimation.md").read_text())
+        for d in (2, 4, 16, 64):
+            # Enumerate the miss event, then compare logs to avoid underflow.
+            misses = sum(0 not in draws for draws in product(range(d), repeat=2))
+            self.assertEqual(F(misses, d**2), (1 - F(1, d))**2)
+            for m in (d**2, d**3):
+                excess = -m * log1p(-1/d) - m/d
+                self.assertTrue(m/(2*d**2) <= excess <= m/d**2)
+                self.assertEqual(excess <= 1, m == d**2)
 
     def test_low_rank_subspace(self):
         row = self.rows["low_rank_matrix_denoising_frobenius"]

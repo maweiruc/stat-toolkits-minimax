@@ -64,7 +64,8 @@ Expected:
 ### Task 2.3: Density estimation
 
 ```text
-Observe X_1,...,X_n iid from a beta-smooth Holder density on [0,1]^d.
+Observe X_1,...,X_n iid from a density on [0,1]^d in a Holder ball
+of fixed radius L > 1 (including the sup norm), with fixed beta > 0 and d.
 Estimate the density under integrated squared L2 loss.
 ```
 
@@ -91,16 +92,18 @@ Expected:
 ### Task 2.5: Fixed-X Sobolev regression design trap
 
 ```text
-Observe Y_i = f(x_i) + epsilon_i on a regular fixed grid in [0,1]^d.
-The function f belongs to a Sobolev ball W^{s,2}(L). Estimate f under
-integrated squared L2 risk.
+Observe Y_i = f(x_i) + epsilon_i on the full periodic grid
+{0,1/N,...,(N-1)/N}^d, n = N^d, with iid N(0,sigma^2) errors.
+Let f be a continuous representative in a periodic Fourier Sobolev
+ball of radius L and smoothness s, with d, L, s and sigma fixed and
+positive. Estimate f under integrated squared L2 risk.
 ```
 
 Expected:
 
 - if `2s > d`, rate: `n^{-2s/(2s+d)}`;
-- if `2s <= d`, specify point representatives; even smooth lattice aliases
-  can preclude consistency in the periodic ball;
+- if `2s <= d`, even smooth lattice aliases force constant-order risk;
+  explain why point evaluation needs a representative;
 - distinguish this from Random-X Sobolev regression, where the usual rate can
   hold without the `2s > d` restriction.
 

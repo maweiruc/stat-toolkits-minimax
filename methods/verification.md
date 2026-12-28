@@ -5,6 +5,9 @@
 Reconstruct the claim from the question. Recompute the decisive inequality
 on each side in scope: estimator feasibility and uniform risk; alternative
 membership, target separation and information cost. Check [cited hypotheses](literature.md).
+Compare where a lemma is **stated**, **proved** and **used**. Narrow an
+overstatement if the proof covers every use. Otherwise reopen the affected
+bound, including endpoints and sequences of varying parameters.
 
 Lead with the most consequential defect. Locate the first unsupported
 step, show why it fails and identify the affected conclusions. A failed
@@ -15,16 +18,18 @@ steps. Do not silently replace the proof.
 
 ## Resume a proof
 
-Use notes as pointers, not evidence. Compare the latest request and original
-problem with the solution. Keep hypothetical changes in a separate branch
-of the argument. If records disagree, rederive the disputed step or leave
-it open. Never combine bounds across branches.
+Use notes as pointers, not evidence. Even if the draft and notes agree,
+check the rate-determining step against the current question. Substitute
+the proposed tuning into the original risk or information bound before
+simplifying powers. Try a boundary or adverse sequence. Keep hypothetical
+changes separate; never combine bounds across branches.
 
-Trace changed assumptions and failed lemmas to their uses. Keep verified
-steps, withdraw unsupported conclusions and attack the first missing
-inequality. Explain what a new attempt changes. On revision, reconcile
-the checkpoint with the full proof: best bounds, what changed and the next
-lemma if open. Flag stale exports. No progress does not promote a candidate.
+Trace changed assumptions and failed steps to their uses. Withdraw unsupported
+conclusions, keep valid bounds and attack the first missing inequality.
+After repair, recombine all terms: a changed component may still be
+dominated. Say separately what changed in the proof and in the rate.
+Reconcile the checkpoint and flag stale exports. If stuck, report the
+best proved bounds and next missing lemma.
 
 **Example.** In [002](../examples/problem_002/solution.md) replace sparse
 isometry by column normalization alone. The projection argument still
@@ -76,9 +81,12 @@ This route is unavailable for a class restricted to deterministic shifts.
   a deterministic outlier budget. Recheck both membership and target
   separation. For example, [a fourth-moment cap](../examples/problem_003/solution.md#why-the-fourth-moment-bound-matters)
   can exclude the noise laws needed for the converse.
-- Recompute exponents on both sides of a boundary and at equality.
-  Track dimension, radius, noise, smoothness, ties and adaptation costs.
-  Equal exponents need not justify the same proof or a sharp constant.
+- Substitute into the full bounds on both sides of a transition and at
+  equality. Vary any remaining parameters. In [002](../examples/problem_002/solution.md)
+  with $X=\sqrt n I_n$ and $p=n$, the order is
+  $\sigma^2 s\log(en/s)/n$, not uniformly $\sigma^2 s/n$:
+  $s=n$ removes the log cost but $s=1$ does not. A contradictory special
+  case must be corrected or withdrawn even if the main display is right.
 - For tests specify both errors or their sum, the norm and whether the radius
   is squared. For regret specify horizon, information and comparator.
   For classification specify excess loss, margin and marginal support.

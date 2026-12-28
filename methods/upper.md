@@ -57,13 +57,15 @@ $K$ equally over all unordered pairs. With $X,Y$ independent copies, let
 $\theta=EK(X,Y)$,
 $g(x)=E[K(x,Y)]-\theta$ and $D=K-\theta-g(x)-g(y)$.
 Conditioning kills cross terms. The variance of the pair average is
-$4E g^2/n+2E D^2/[n(n-1)]$. For dependence, unequal
-weights or nonidentical laws rederive the covariance sum. A projected
-product may trade approximation bias against a rank-dependent degenerate
-term. Verify the approximation
-for the actual weight. Do not treat an observed noisy square as two
-independent replicates. [Testing examples](../knowledge/topics/testing.md)
-use centered kernels and control both types of error.
+$4E g^2/n+2E D^2/[n(n-1)]$. For a projected product balance approximation
+under the actual weight against the rank-dependent degenerate term.
+A noisy square is not two independent replicates. See [testing examples](../knowledge/topics/testing.md).
+
+For dependence, unequal weights or nonidentical laws rederive the covariance
+sum. Condition only on information that preserves the needed cancellations.
+Even independent fair signs $X,Y$ remain marginally fair given $XY=1$,
+but $E[(X+Y)^2\mid XY=1]=4$, not 2. With adaptive data, try conditioning
+on the past rather than on future summaries.
 
 ## Structured and adaptive problems
 
