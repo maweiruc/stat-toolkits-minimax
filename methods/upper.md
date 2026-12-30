@@ -1,22 +1,20 @@
 # Constructing upper bounds
 
-Start with an estimator measurable from the actual observations. Specify
-whether tuning can use class parameters. Control expected loss uniformly
-over all nuisance parameters as well as the target.
+Use only observed data and permitted tuning information. Bound expected
+loss uniformly over the target and nuisance classes.
 
 ## Simple competitors
 
 - For conditional moments take expectations **before** smoothing. Subtract
   known noise terms, check weight integrability and the needed moments.
   Compare the target measure with the sampling law. See [003](../examples/problem_003/solution.md).
-- For missing observations use inverse probabilities only when available.
-  For unknown nuisances consider a sample-split pilot plus an empirical
-  influence-function correction. Conditional on training, bound the centered
-  term by its second moment over validation size and bound the remaining
-  drift. For an orthogonal score this may be a **product** of nuisance
-  errors. Prove that identity and integrate the product bound over training.
-  Check positivity, clipping bias and whether a higher-order correction
-  changes the leading remainder. See [paired nuisances](../knowledge/topics/semiparametric.md).
+- For missing data try inverse weighting with known probabilities.
+  For unknown nuisances try a split-sample pilot and influence-function
+  correction. Given training, bound variance by the score's second moment
+  divided by validation size for iid validation data. Derive the drift:
+  orthogonality may leave a **product** of nuisance errors. Average the
+  MSE bound over training. Check positivity, clipping bias and
+  [higher-order corrections](../knowledge/topics/semiparametric.md).
   For rank above sample size with an unknown weight, try a [low/high
   block inverse](../knowledge/topics/semiparametric.md#upper-conditions)
   and the [projection-chain variance lemma](../knowledge/topics/semiparametric.md#projection-chain-variance-lemma).
@@ -29,6 +27,28 @@ over all nuisance parameters as well as the target.
   [mixture models](construction.md#from-failed-moment-equations-to-indistinguishable-laws)
   control the score range; in a [Gaussian shift](construction.md#from-residual-bias-to-a-hard-pair)
   a hard direction can determine the estimator itself.
+
+## Check the estimator
+
+Before bounding a remainder, check the terms the rule must reproduce or
+cancel. A basis check proves $\sum_i w_i E_p Y_i=T(p)$ on the span
+when both sides are linear in $p$. Fixed weights alone do not ensure
+this. Include nuisance directions. For nonlinear dependence check the
+full bias, including interactions:
+if $E_\theta Y=\theta_1+\theta_2+\theta_1\theta_2$, using $Y$ for
+$\theta_1+\theta_2$ passes both axis checks but fails at $(1,1)$.
+For random weights take expectations of products; for nonlinear rules
+use $E[g(Y)]$, not $g(EY)$. Bound residual bias or repair the rule
+and recompute variance.
+
+**Overlapping averages.** At $x=\pm h,\pm 2h$ ($h>0$) observe independent
+readings with means $f(x)$ and variance $\sigma^2$. Estimate $f(0)$ by
+$aA+bB$, averaging the inner pair in $A$ and **all four** in $B$.
+On $1,x,x^2$ their expectations are $(1,0,h^2)$ and $(1,0,5h^2/2)$.
+Mistaking $B$ for the outer average gives $(4/3,-1/3)$, leaving bias
+$h^2/2$ on $x^2$. Solving $a+b=1$, $a+5b/2=0$ gives $(5/3,-2/3)$.
+Each inner reading gets weight $2/3$, each outer $-1/6$, so variance
+is $17\sigma^2/18$. Treating the averages as independent misses covariance.
 
 ## Approximation and variance
 

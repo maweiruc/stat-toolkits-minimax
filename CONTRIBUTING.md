@@ -41,8 +41,9 @@ git status --short --ignored
 git ls-files references
 ```
 
-Structural validation checks records and links. Mathematical tests check
-selected formulas, scales and assumptions. Review each proof manually.
+Stage new public link targets before running the hygiene check. Structural
+validation checks records and links. Mathematical tests check selected
+formulas, scales and assumptions. Review each proof manually.
 Measure solver performance separately with [independent evaluation](benchmarks/README.md).
 The console script validates a checkout file; the wheel does not bundle
 the knowledge directory. Use an explicit path outside the repository.

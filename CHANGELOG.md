@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.7.0 (2026-12-30)
+
+- Shortened the default workflow and clarified when to cite a theorem.
+  Added checks for nonlinear interactions, residual bias and covariance
+  under the actual observation law.
+- Linked proof revisions to the opening claim, rate branches and special
+  cases. Regression tests distinguish neighbor and whole-code KL, verify
+  overlapping averages and catch an invalid grid-rate simplification.
+- The hygiene check now requires Git to track mandatory files and local
+  link targets. Registry rates and schema are unchanged.
+
 ## v0.6.0 (2026-12-28)
 
 - Strengthened proof review and continuation: rederive decisive steps from

@@ -3,33 +3,30 @@
 ## Review a proof
 
 Reconstruct the claim from the question. Recompute the decisive inequality
-on each side in scope: estimator feasibility and uniform risk; alternative
-membership, target separation and information cost. Check [cited hypotheses](literature.md).
+on each side in scope: [estimator identities](upper.md#check-the-estimator),
+feasibility and uniform risk; alternative membership, target separation
+and information cost. Check [cited hypotheses](literature.md).
 Compare where a lemma is **stated**, **proved** and **used**. Narrow an
 overstatement if the proof covers every use. Otherwise reopen the affected
 bound, including endpoints and sequences of varying parameters.
 
-Lead with the most consequential defect. Locate the first unsupported
-step, show why it fails and identify the affected conclusions. A failed
-proof does not disprove the rate. To refute a uniform claim give an
-admissible counterexample; a changed model tests only transfer. Report
-surviving bounds, the smallest repair or missing lemma, and any unchecked
-steps. Do not silently replace the proof.
+Lead with the most consequential defect. Explain the first unsupported
+step and its consequences. A broken proof does not refute a rate.
+Counterexamples must satisfy the original assumptions. Report surviving
+bounds, the smallest repair or missing lemma, and unchecked steps.
+Do not silently replace the proof.
 
 ## Resume a proof
 
-Use notes as pointers, not evidence. Even if the draft and notes agree,
-check the rate-determining step against the current question. Substitute
-the proposed tuning into the original risk or information bound before
-simplifying powers. Try a boundary or adverse sequence. Keep hypothetical
-changes separate; never combine bounds across branches.
+Use notes as pointers, not evidence. Rederive the decisive step under
+the current law even if notes and draft agree. Test a boundary or adverse
+sequence. Never combine bounds across hypothetical branches.
 
-Trace changed assumptions and failed steps to their uses. Withdraw unsupported
-conclusions, keep valid bounds and attack the first missing inequality.
-After repair, recombine all terms: a changed component may still be
-dominated. Say separately what changed in the proof and in the rate.
-Reconcile the checkpoint and flag stale exports. If stuck, report the
-best proved bounds and next missing lemma.
+Trace changes to dependent claims. Withdraw unsupported conclusions,
+keep valid bounds and attack the first missing inequality. After repair,
+[recheck the conclusion](#stress-the-claim). Distinguish proof changes
+from rate changes. If stuck, give the best bounds and missing lemma.
+Update the checkpoint and flag stale exports.
 
 **Example.** In [002](../examples/problem_002/solution.md) replace sparse
 isometry by column normalization alone. The projection argument still
@@ -70,6 +67,18 @@ This route is unavailable for a class restricted to deterministic shifts.
 
 ## Stress the claim
 
+Substitute tuning into the **original** risk and information bounds.
+Recombine all terms: a corrected term may not dominate. Rebuild the
+summary and special cases from the final proof, including thresholds,
+logs and scope.
+
+Before rewriting a rate, prove both inequalities up to uniform constants
+on each branch. Test below, at and above transitions. In [003 B](../examples/problem_003/solution.md#b-a-fixed-grid-changes-identifiability)
+with $n=N^d$ and $\int w>0$, the integral MSE has order
+$n^{-1}\vee N^{-2\beta}=1/(n\wedge N^{2\beta})$. Replacing the minimum
+by a sum understates this by a factor $1+N^{|d-2\beta|}$: harmless at
+$2\beta=d$, unbounded for fixed $2\beta\ne d$.
+
 - For squared loss RMSE is the square root of MSE. Neither expected absolute
   error nor a probability bound can simply be squared. Example:
   $Z_n=n$ with probability $1/n$ and zero otherwise has $n Z_n\to0$
@@ -81,12 +90,10 @@ This route is unavailable for a class restricted to deterministic shifts.
   a deterministic outlier budget. Recheck both membership and target
   separation. For example, [a fourth-moment cap](../examples/problem_003/solution.md#why-the-fourth-moment-bound-matters)
   can exclude the noise laws needed for the converse.
-- Substitute into the full bounds on both sides of a transition and at
-  equality. Vary any remaining parameters. In [002](../examples/problem_002/solution.md)
+- Vary any remaining parameters. In [002](../examples/problem_002/solution.md)
   with $X=\sqrt n I_n$ and $p=n$, the order is
   $\sigma^2 s\log(en/s)/n$, not uniformly $\sigma^2 s/n$:
-  $s=n$ removes the log cost but $s=1$ does not. A contradictory special
-  case must be corrected or withdrawn even if the main display is right.
+  $s=n$ removes the log cost but $s=1$ does not.
 - For tests specify both errors or their sum, the norm and whether the radius
   is squared. For regret specify horizon, information and comparator.
   For classification specify excess loss, margin and marginal support.

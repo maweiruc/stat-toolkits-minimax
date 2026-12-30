@@ -19,7 +19,15 @@ class PublicFilesTests(unittest.TestCase):
 
     def test_local_links(self):
         readme = ROOT / "README.md"
-        self.assertTrue(valid_link(readme, "#quick-start"))
-        self.assertFalse(valid_link(readme, "#missing-heading"))
-        self.assertFalse(valid_link(readme, "missing.md"))
-        self.assertFalse(valid_link(readme, "../README.md"))
+        tracked = {"README.md", "methods/upper.md"}
+        self.assertTrue(valid_link(readme, "#quick-start", tracked))
+        self.assertTrue(valid_link(ROOT / "methods/upper.md", "../README.md", tracked))
+        for link in ("#missing-heading", "missing.md", "../README.md", ".git/", "methods/"):
+            with self.subTest(link=link):
+                self.assertFalse(valid_link(readme, link, tracked))
+
+    def test_existing_target_must_be_tracked(self):
+        readme = ROOT / "README.md"
+        link = "methods/upper.md#check-the-estimator"
+        self.assertFalse(valid_link(readme, link, {"README.md"}))
+        self.assertTrue(valid_link(readme, link, {"README.md", "methods/upper.md"}))

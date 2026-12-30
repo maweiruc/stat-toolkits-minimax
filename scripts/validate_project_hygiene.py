@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check the prospective public tree without reading ignored personal files."""
 
+from os.path import abspath
 from pathlib import Path
 from urllib.parse import unquote
 import re
@@ -43,14 +44,18 @@ def allowed(name: str) -> bool:
     return not name.lower().endswith(".pdf") or name == EXPORT
 
 
-def valid_link(path: Path, link: str) -> bool:
+def valid_link(path: Path, link: str, tracked: set[str]) -> bool:
     if link.startswith(("https://", "http://", "mailto:")):
         return True
     name, marker, anchor = unquote(link).partition("#")
-    target = (path.parent / name).resolve() if name else path
-    if not target.is_relative_to(ROOT) or not target.exists():
+    # Normalize '..' without following an untracked symlink to a public file.
+    target = Path(abspath(path.parent / name)) if name else path
+    if Path(name).is_absolute() or not target.is_relative_to(ROOT):
         return False
-    if not allowed(target.relative_to(ROOT).as_posix()):
+    relative = target.relative_to(ROOT).as_posix()
+    if relative not in tracked or not allowed(relative):
+        return False
+    if target.resolve() != target or not target.is_file():
         return False
     if not marker:
         return True
@@ -65,10 +70,10 @@ def valid_link(path: Path, link: str) -> bool:
 
 def main() -> int:
     errors = []
-    files = git_files("ls-files", "-z", "--cached", "--others", "--exclude-standard")
-    files -= git_files("ls-files", "-z", "--deleted")
-    for name in sorted(REQUIRED - files):
-        errors.append(f"missing public file: {name}")
+    tracked = git_files("ls-files", "-z", "--cached") - git_files("ls-files", "-z", "--deleted")
+    files = tracked | git_files("ls-files", "-z", "--others", "--exclude-standard")
+    for name in sorted(REQUIRED - tracked):
+        errors.append(f"missing or untracked public file: {name}")
     for name in sorted(files):
         path = ROOT / name
         if not allowed(name) or path.is_symlink():
@@ -86,8 +91,8 @@ def main() -> int:
             errors.append(f"{name}: possible private path or credential")
         if path.suffix == ".md":
             for link in LINK.findall(text):
-                if not valid_link(path, link):
-                    errors.append(f"{name}: broken or private document link")
+                if not valid_link(path, link, tracked):
+                    errors.append(f"{name}: broken, untracked or private document link")
         if name.endswith("/solution.tex"):
             for token in (r"\documentclass", r"\begin{document}", r"\end{document}"):
                 if token not in text:

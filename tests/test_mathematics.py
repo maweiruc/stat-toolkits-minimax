@@ -54,12 +54,35 @@ class MathematicalTests(unittest.TestCase):
         for row in (global_risk, self.rows["density_estimation_l2"]):
             self.assertEqual(row["status"], "order")
             check_global_balance(row)
-        self.assertEqual(exponent(global_risk["risk_rate"], F(2), 2), F(2, 3))
         point = self.rows["holder_regression_pointwise"]
         self.assertEqual(point["risk_rate"], global_risk["risk_rate"])
         self.assertNotEqual(point["lower"]["method"], global_risk["lower"]["method"])
         self.assertEqual(self.rows["holder_regression_sup_norm"]["risk_rate"],
                          "(log n / n)^{2 beta / (2 beta + d)}")
+
+    def test_regression_claim_matches_balance(self):
+        solution = Path("examples/problem_001/solution.md").read_text()
+        claim, upper, lower, checks = re.split(
+            r"^## (?:Upper bound|Lower bound|Checks and sources)\b", solution, flags=re.M)
+        common, comparisons = lower.split("**Assouad.**")
+        assouad, fano = comparisons.split("**Fano.**")
+        rate = self.rows["holder_regression_global_l2"]["risk_rate"]
+        reported = claim.split("$$")[1].split(r"\asymp")[1].strip().rstrip(".")
+        self.assertEqual(reported, rate.replace(" ", "").replace("beta", r"\beta"))
+        self.assertIn(r"$h\asymp n^{-1/(2\beta+d)}$", upper)
+        self.assertIn(r"$C(h^{2\beta}+1/(nh^d))$", upper)
+        self.assertIn(r"$Cna^2h^{2\beta+d}H(v,u)$", common)
+        self.assertIn(r"$Cna^2h^{2\beta+d}$", assouad)
+        self.assertIn(r"$Cna^2h^{2\beta}$", fano)
+        self.assertIn(r"$\log M\asymp h^{-d}$", fano)
+        self.assertIn(r"$m\delta^2\asymp h^{2\beta}$", checks)
+        beta, d = F(2), 2
+        t = 1 / (2 * beta + d)  # Keep neighbor KL bounded at h = n^{-t}.
+        power = 2 * beta * t
+        self.assertEqual(power, 1 - d * t)
+        self.assertEqual(power, exponent(rate, beta, d))
+        special_case = claim.split(rf"$\beta=d={d}$")[1].split(".")[0]
+        self.assertEqual(re.findall(r"\$([^$]+)\$", special_case), [str(power)])
 
     def test_wrong_denominator_fails_balance(self):
         original = self.rows["holder_regression_global_l2"]
@@ -132,6 +155,36 @@ class MathematicalTests(unittest.TestCase):
             after_reveal = sum(max(col) for col in zip(*costs)) / F(d)
             self.assertEqual(after_reveal, 1)
             self.assertGreater(after_reveal, worst_fixed)
+
+    def test_axis_checks_miss_interactions(self):
+        self.assertIn(r"$E_\theta Y=\theta_1+\theta_2+\theta_1\theta_2$",
+                      Path("methods/upper.md").read_text())
+        # Fixed rule Y, linear target x+y, nonlinear observation mean.
+        for x, y, bias in ((1, 0, 0), (0, 1, 0), (1, 1, 1)):
+            mean = x + y + x * y
+            self.assertEqual(mean - (x + y), bias)
+
+    def test_overlapping_average_moments(self):
+        section = Path("methods/upper.md").read_text().split("**Overlapping averages.**")[1]
+        example = section.partition("\n## ")[0]
+        wrong, fixed = re.findall(r"\$\((-?\d+/\d+),(-?\d+/\d+)\)\$", example)
+        formulas = re.findall(r"\$([^$]+)\$", example)
+        for term in (r"(1,0,h^2)", r"(1,0,5h^2/2)", r"h^2/2", "a+b=1", "a+5b/2=0"):
+            self.assertIn(term, formulas)
+        h = F(1, 3)
+        points = (-h, h, -2 * h, 2 * h)
+        for pair, residual in ((wrong, h**2 / 2), (fixed, 0)):
+            a, b = map(F, pair)
+            weights = (a / 2 + b / 4,) * 2 + (b / 4,) * 2
+            moments = [sum(w * x**k for w, x in zip(weights, points)) for k in range(3)]
+            self.assertEqual(moments, [1, 0, residual])
+            if pair == fixed:
+                # Independent unit-variance readings, not independent averages.
+                variance = sum(w**2 for w in weights)
+                self.assertNotEqual(variance, a**2 / 2 + b**2 / 4)
+                self.assertIn(f"weight ${weights[0]}$, each outer ${weights[-1]}$",
+                              " ".join(example.split()))
+                self.assertIn(rf"{variance.numerator}\sigma^2/{variance.denominator}", formulas)
 
     def test_conditioning_can_restore_cross_terms(self):
         self.assertIn(r"$E[(X+Y)^2\mid XY=1]=4$", Path("methods/upper.md").read_text())
@@ -252,6 +305,23 @@ class MathematicalTests(unittest.TestCase):
                 self.assertEqual(mse, min(1, 2 * beta / d))
         for key in ("quadratic_grid_integral", "quadratic_grid_average"):
             self.assertIn("equally spaced Cartesian grid", self.rows[key]["model"])
+
+    def test_grid_integral_equivalent_rate(self):
+        rate = self.rows["quadratic_grid_integral"]["risk_rate"]
+        checks = Path("methods/verification.md").read_text()
+        self.assertIn(r"$n^{-1}\vee N^{-2\beta}=1/(n\wedge N^{2\beta})$", checks)
+        self.assertIn(r"$1+N^{|d-2\beta|}$", checks)
+        d = 2
+        for twice_beta in (1, 2, 3):
+            power = d * exponent(rate, F(twice_beta, 2), d)
+            self.assertEqual(power, min(d, twice_beta))
+            for N in (2, 16, 256):
+                n, smooth = N**d, N**twice_beta
+                mse = max(F(1, n), F(1, smooth))
+                self.assertEqual(mse, F(1, N**int(power)))
+                # A sum in the denominator passes an elbow-only order check.
+                wrong = F(1, n + smooth)
+                self.assertEqual(mse / wrong, 1 + N**abs(d - twice_beta))
 
     def test_unknown_variance_lower_submodels(self):
         unknown = self.rows["quadratic_random_unknown_variance"]
