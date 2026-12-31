@@ -18,5 +18,4 @@ a degenerate statistic, a design-specific packing or mixture affinity.
 For a logarithmic gap check whether it enters via adaptation or a union
 bound. If a source only gives a nearby experiment, use an explicit
 [reduction](reduction.md) or keep it as motivation. Report unsuccessful
-coverage and access limitations honestly. For contribution rules see
-[CONTRIBUTING](../CONTRIBUTING.md).
+coverage and access limitations honestly.

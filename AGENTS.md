@@ -59,7 +59,8 @@ Claim minimax order only for matching bounds on the same problem.
 Distinguish sharp constants, order, log gaps, one-sided results and
 ill-posedness. Substitute the tuning back into the original bounds.
 [Recheck](methods/verification.md#stress-the-claim) equivalent formulas
-and special cases on every branch. Update the summary after corrections.
+and special cases on every branch. After corrections, update the summary
+and recheck references to sections and inequalities.
 
 ## Existing work and files
 
@@ -83,4 +84,7 @@ and special cases on every branch. Update the summary after corrections.
 [Paired nuisances](knowledge/topics/semiparametric.md) |
 [Other models](knowledge/topics/extensions.md) |
 [Sources](knowledge/sources.md).
-For repository changes follow [CONTRIBUTING](CONTRIBUTING.md).
+
+Follow [CONTRIBUTING](CONTRIBUTING.md) only for toolkit maintenance.
+For personal problems, skip contribution instructions and Git checks
+unless explicitly requested.

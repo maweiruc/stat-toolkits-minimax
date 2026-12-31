@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.0.0 (2026-12-31)
+
+- Separated personal problem solving from repository maintenance. Proof
+  revisions now check section and inequality references after edits.
+- Defined the 1.x [registry contract](knowledge/schema.md#compatibility)
+  and [validator CLI](README.md#optional-python-checks) guarantees.
+  Registry rates and schema are unchanged.
+- CI now runs installation, validation and tests on Python 3.10 and 3.14.
+
 ## v0.7.0 (2026-12-30)
 
 - Shortened the default workflow and clarified when to cite a theorem.

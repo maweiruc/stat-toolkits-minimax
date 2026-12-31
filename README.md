@@ -72,6 +72,9 @@ python3 scripts/validate_project_hygiene.py
 python3 -m unittest discover -s tests
 ```
 
-The default registry path is relative to the working directory. When
-installed elsewhere, supply a path to the checkout's registry. See
+In 1.x, `minimax-validate [PATH] [--strict]` defaults to
+`knowledge/registry.yaml` relative to the working directory. Outside the
+checkout, pass the path explicitly. Exit status is zero on success and
+nonzero on error. Diagnostic wording and internal Python APIs may change.
+See the [registry contract](knowledge/schema.md#compatibility),
 [contributing](CONTRIBUTING.md), [changes](CHANGELOG.md) and [MIT license](LICENSE).

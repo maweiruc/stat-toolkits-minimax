@@ -70,7 +70,9 @@ This route is unavailable for a class restricted to deterministic shifts.
 Substitute tuning into the **original** risk and information bounds.
 Recombine all terms: a corrected term may not dominate. Rebuild the
 summary and special cases from the final proof, including thresholds,
-logs and scope.
+logs and scope. After moving or replacing steps, follow each affected
+reference to its new target. Prefer "the variance bound" to "the first
+inequality" when the order can change.
 
 Before rewriting a rate, prove both inequalities up to uniform constants
 on each branch. Test below, at and above transitions. In [003 B](../examples/problem_003/solution.md#b-a-fixed-grid-changes-identifiability)
