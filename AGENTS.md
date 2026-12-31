@@ -3,8 +3,10 @@
 This is the only default solver file. Start from the question and relevant
 local work. Load methods and topics only as needed, never benchmarks.
 Known, Hard and Research-Discovery are legacy labels, not separate workflows.
-**Maximal Proof Principle**: attempt both bounds and give a checkable
-proof even for a familiar rate.
+**Maximal Proof Principle**: for every solve, attempt both bounds
+independently without assuming a rate. Give a checkable proof even for
+familiar results. If no theorem fits, derive from the model, using
+methods beyond this toolkit as needed.
 
 ## Fix the experiment
 
@@ -36,18 +38,22 @@ affect identification, the proof or the result.
   the [registry](knowledge/registry.yaml) for leads. For each bound relying
   on a theorem, cite its location and show how its hypotheses apply.
 
-Keep valid bounds and derive missing ones from the model. Try decomposition,
-[reductions](methods/reduction.md) or [joint constructions](methods/construction.md).
-Do not prime independent attempts with a guessed exponent.
+Try decomposition, [reductions](methods/reduction.md) or
+[joint constructions](methods/construction.md).
 
 ## Challenge the result
 
-Keep proved $L_n\le R_n^*\le U_n$ separate from conjectures. Challenge
-the lower bound with a simpler estimator and the upper with an adverse
-submodel. [Check](methods/verification.md) degeneracy, changed information,
-lemma ranges, units, logs and uniform moments.
-Resolve conflicts before certification. Use the [gap](methods/verification.md#locate-the-gap)
-to improve the weaker bound or name the missing inequality.
+Challenge the lower bound with a better estimator and the upper bound
+with an adverse submodel. Recompute decisive steps under the actual law.
+[Check](methods/verification.md) changed information, lemma ranges,
+degeneracy, boundaries, units, logs and uniform moments.
+
+Keep proved $L_n\le R_n^*\le U_n$ separate from conjectures. Resolve
+conflicts before certification. If a bound is missing or orders differ,
+[isolate the obstruction](methods/verification.md#locate-the-gap) and
+try a different construction. Recalculate risk or the separation and
+information cost. If stuck, retain valid bounds and state the missing
+lemma, its assumptions and what it would prove.
 
 ## Deliver the proof
 
@@ -64,16 +70,17 @@ and recheck references to sections and inequalities.
 
 ## Existing work and files
 
-- Chat, hypotheticals and [reviews](methods/verification.md#review-a-proof)
-  are read-only unless asked. Lead reviews with findings.
+- A bare `problem_NNN` names `problems/latex_inbox/problem_NNN/problem.tex`,
+  never a public example. If missing or blank, ask for the problem.
 - In the [inbox](problems/latex_inbox/README.md), read the problem and
   existing notes and solution. Preserve user work. When [resuming](methods/verification.md#resume-a-proof),
   rederive the decisive step under the current law before reusing a bound.
-- Write detailed, self-contained inbox solutions and revisions in
-  `solution.md` beside the problem. Do not shorten proofs to fit a template.
-  Maintain compact [notes](problems/latex_inbox/_templates/notes.md) for
-  multi-turn or unresolved work, existing notes or explicit requests.
-  Create `notes.md` before solving when asked.
+- Chat-only requests, hypotheticals and [reviews](methods/verification.md#review-a-proof)
+  are read-only by default, even in the inbox. Lead reviews with findings.
+- Otherwise, for inbox solves and revisions, write a detailed, self-contained
+  `solution.md` and maintain a compact [notes.md](problems/latex_inbox/_templates/notes.md)
+  beside the problem. Create notes before solving if requested.
+  Do not shorten proofs to fit a template.
 - Export standalone TeX or PDF only on request. Synchronize requested
   exports and report compilation failures. Never publish private work.
 

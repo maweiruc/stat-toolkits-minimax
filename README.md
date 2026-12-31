@@ -5,15 +5,8 @@ minimax rates in statistical problems. Part of the `stat-toolkits-*` series.
 
 ## Quick start
 
-Open the repository in a coding agent and try this prompt:
-
-```text
-Read AGENTS.md and examples/problem_001/problem.tex. Derive the minimax
-rate without reading the solution first. Give the full proof in chat, then compare
-with the worked solution.
-```
-
-For your own problem, paste the question in chat or create a private input:
+Open the repository in a coding agent that reads [AGENTS.md](AGENTS.md).
+Paste a question in chat or use a new private directory:
 
 ```bash
 mkdir -p problems/latex_inbox/problem_004
@@ -23,21 +16,26 @@ cp -n problems/latex_inbox/_templates/problem.tex problems/latex_inbox/problem_0
 Replace the template text in the private copy, then ask:
 
 ```text
-Read problems/latex_inbox/problem_004/problem.tex and use the minimax
-toolkit to derive the minimax rate. Write the detailed proof to solution.md.
+Solve problem_004.
 ```
 
-No mode selection is needed. The [workflow](AGENTS.md) checks what the
-estimator observes, constructs upper and lower bounds, and tries to disprove
-the proposed answer. When the bounds differ, the solution states the gap.
+No mode selection is needed. The solver attempts both bounds independently,
+looks for counterexamples and tries a different construction if stuck.
+Any remaining gap is stated separately from proved results.
 
-Solving a problem in the inbox produces a detailed `solution.md`. A short
-`notes.md` preserves work in progress or can be requested explicitly.
+Inbox solves produce a detailed `solution.md` and a short `notes.md` checkpoint.
 See [how to review or resume a proof](problems/latex_inbox/README.md).
 Reviews are read-only by default. For paper-style output, add
 "Also export standalone LaTeX and compile a PDF."
 
 ## Worked examples
+
+To try a public example without creating files, ask:
+
+```text
+Prove the rate in examples/problem_001/problem.tex in chat, then read
+the worked solution and compare the proofs.
+```
 
 | Problem | What to check | Proof |
 | --- | --- | --- |
